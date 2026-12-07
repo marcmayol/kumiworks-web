@@ -109,8 +109,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <header class="site-header wrap">
       <a class="brand" href="/" aria-label="Kumi Works, inicio">
         <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
-          <rect class="logo-bg" width="64" height="64" rx="14"></rect>
-          <path d="M20 16v32M20 32l16-16M26 26l14 22" class="logo-k" stroke-width="6" stroke-linecap="round" fill="none"></path>
+          <path class="logo" fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0ZM13 12H22V52H13ZM26 32L46 12H56L31 37ZM32 39L37 34L55 52H45Z"></path>
         </svg>
         <span>Kumi Works</span>
       </a>
@@ -190,12 +189,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     padding-block: 28px;
   }
 
-  .logo-bg {
-    fill: var(--surface);
-  }
-
-  .logo-k {
-    stroke: var(--accent);
+  .logo {
+    fill: var(--accent);
   }
 
   .brand {
