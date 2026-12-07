@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE } from '../../data/site';
+---
+
+<Legal title="Política de privacidad" description="Qué datos personales trata Kumi Works, para qué y cómo ejercer tus derechos." slug="privacidad" updated="2026-12-07">
+  <h2>Responsable</h2>
+  <p>Marc Mayol Orell (Kumi Works), NIF 41536542Z. Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>Qué datos tratamos</h2>
+  <p>Solo los que nos envías al escribirnos: nombre, empresa, correo y lo que nos cuentes en el mensaje. El formulario de contacto no guarda nada en la web; abre tu programa de correo con el mensaje preparado.</p>
+
+  <h2>Para qué</h2>
+  <p>Para responderte y, si nos lo pides, preparar una propuesta. La base legal es tu consentimiento al escribirnos y, si llegamos a trabajar juntos, la ejecución del contrato.</p>
+
+  <h2>Cuánto tiempo</h2>
+  <p>Guardamos los correos mientras haya relación comercial o hasta que nos pidas borrarlos, y después el tiempo que exija la ley.</p>
+
+  <h2>Con quién se comparten</h2>
+  <p>Con nadie para fines comerciales. El correo está alojado en DonDominio (servidores en España) y la web en GitHub Pages, que registra datos técnicos de las visitas, como la dirección IP, por seguridad.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Si crees que no los tratamos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+</Legal>

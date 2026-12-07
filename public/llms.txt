@@ -1,0 +1,25 @@
+# Kumi Works
+
+> Estudio de Mallorca que hace webs, apps, herramientas internas y sistemas de IA para empresas, en Mallorca, España y en remoto. Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev
+
+Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro de empresa: un sistema que responde con los documentos y procesos de la empresa, montado sobre Omoikane, nuestro proyecto de código abierto.
+
+## Servicios
+
+- [Pack Insight](https://kumiworks.dev/servicios/insight.md): diagnóstico y plan por fases, por escrito, de qué automatizar con tecnología e IA.
+- [Pack Launch](https://kumiworks.dev/servicios/launch.md): webs a medida, WordPress y apps sencillas para Android e iOS.
+- [Pack Build](https://kumiworks.dev/servicios/build.md): software a medida, herramientas internas, CRM y paneles conectados con lo que ya usa la empresa.
+- [Pack AI](https://kumiworks.dev/servicios/ai.md): cerebro de empresa, asistentes y agentes de IA, automatizaciones y formación.
+
+## Software libre
+
+- [Omoikane](https://github.com/marcmayol/omoikane): memoria local para agentes de IA, en Rust y SQLite, licencia MIT.
+
+## Contacto
+
+- [Contacto](https://kumiworks.dev/contacto): formulario y correo hola@kumiworks.dev. Respuesta en menos de 48 horas.
+- [Sobre](https://kumiworks.dev/sobre): quién hay detrás de Kumi Works.
+
+## Optional
+
+- [Todo el contenido en texto](https://kumiworks.dev/llms-full.txt)
