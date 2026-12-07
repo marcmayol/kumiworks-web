@@ -11,6 +11,13 @@ Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro d
 - [Pack Build](https://kumiworks.dev/servicios/build.md): software a medida, herramientas internas, CRM y paneles conectados con lo que ya usa la empresa.
 - [Pack AI](https://kumiworks.dev/servicios/ai.md): cerebro de empresa, asistentes y agentes de IA, automatizaciones y formación.
 
+## Método y blog
+
+- [Cómo trabajamos](https://kumiworks.dev/metodo.md): los cuatro pasos de cada proyecto, cómo usamos la IA y qué pasa después de la entrega.
+- [Qué es un cerebro de empresa y cuándo le compensa a una pyme](https://kumiworks.dev/blog/cerebro-de-empresa.md)
+- [Antes de meter IA en tu empresa: por qué empezar por un diagnóstico](https://kumiworks.dev/blog/diagnostico-antes-de-ia.md)
+- [Siete preguntas antes de encargar una web o una app](https://kumiworks.dev/blog/preguntas-antes-de-encargar-una-web.md)
+
 ## Contacto
 
 - [Contacto](https://kumiworks.dev/contacto): formulario y correo hola@kumiworks.dev. Respuesta en menos de 48 horas.
