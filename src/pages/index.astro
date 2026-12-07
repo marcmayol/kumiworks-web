@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, SITE } from '../data/site';
+
+const title = 'Kumi Works: software a medida y consultoría de IA en Mallorca';
+const description = SITE.description;
+---
+
+<Base title={title} description={description} markdown="/index.md">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="status">Abiertos a proyectos nuevos, en Mallorca y en remoto.</p>
+    <h1 id="hero-title">Software e <span class="accent">IA</span> para empresas, desde Mallorca.</h1>
+    <p class="lead">Hacemos webs, apps y sistemas de IA, y seguimos contigo después.</p>
+    <div class="actions">
+      <a class="btn" href="/contacto">Cuéntanos tu proyecto</a>
+      <a class="link" href="/servicios">Ver los packs</a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="packs-title">
+    <div class="section-head reveal">
+      <h2 id="packs-title">Cuatro packs, según dónde estés.</h2>
+    </div>
+    <ul class="rows">
+      {
+        PACKS.map((p) => (
+          <li class="row reveal">
+            <a href={`/servicios/${p.slug}`}>
+              <span class="row-name">{p.name}</span>
+              <span class="row-text">{p.row}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{MAINTENANCE}</p>
+  </section>
+
+  <section class="section omoikane" aria-labelledby="oss-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="oss-title">Nuestro código está en GitHub.</h2>
+        <p class="lead">
+          Omoikane es la memoria a largo plazo que usamos para montar los cerebros de empresa. Es código abierto y puedes
+          instalarlo hoy.
+        </p>
+      </div>
+    </div>
+    <figure class="banner">
+      <div class="banner-frame">
+        <img
+          class="parallax"
+          src="/img/omoikane-banner.webp"
+          width="1600"
+          height="678"
+          alt="Ilustración de Omoikane, el dios japonés que reúne los pensamientos, con hilos de luz ámbar que salen de su mano"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </figure>
+    <div class="wrap oss-grid">
+      <div class="oss-text reveal">
+        <h3><a href="/software-libre/omoikane">Omoikane</a></h3>
+        <p class="muted">
+          Memoria local para agentes de IA, en un solo binario de Rust y un archivo SQLite. Recuerda por sí sola lo que
+          importa y se calla cuando no hay nada relacionado.
+        </p>
+        <ul class="tags" aria-label="Tecnologías">
+          <li>Rust</li>
+          <li>SQLite</li>
+          <li>MCP</li>
+          <li>MIT</li>
+        </ul>
+        <p><a class="link" href="https://github.com/marcmayol/omoikane">Ver Omoikane en GitHub</a></p>
+      </div>
+      <figure class="demo reveal">
+        <video
+          src="/img/omoikane-demo.mp4"
+          poster="/img/omoikane-demo-poster.webp"
+          width="960"
+          height="360"
+          controls
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-describedby="demo-caption"></video>
+        <figcaption id="demo-caption" class="muted">
+          Omoikane recupera un aviso guardado al empezar una sesión nueva, y no dice nada cuando no hay nada relacionado.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap method" aria-labelledby="method-title">
+    <div class="method-intro reveal">
+      <h2 id="method-title">Cómo trabajamos.</h2>
+      <p class="lead">
+        Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.
+      </p>
+    </div>
+    <ol class="steps">
+      {
+        STEPS.map((s) => (
+          <li class="reveal">
+            <h3>{s.name}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap about" aria-labelledby="about-title">
+    <h2 id="about-title" class="reveal">Hablas con quien hace el trabajo.</h2>
+    <div class="about-text reveal">
+      <p class="lead">
+        Soy Marc Mayol. Trabajo con inteligencia artificial desde 2019 y antes ayudé a entre 30 y 40 empresas a medir su
+        negocio digital.
+      </p>
+      <a class="link" href="/sobre">Más sobre nosotros</a>
+    </div>
+  </section>
+
+  <section class="section wrap closing" aria-labelledby="closing-title">
+    <h2 id="closing-title" class="reveal">Cuéntanos qué necesitas.</h2>
+    <p class="lead reveal">{SCOPE_LINE} Respondemos en menos de 48 horas.</p>
+    <div class="actions reveal">
+      <a class="btn" href="/contacto">Cuéntanos tu proyecto</a>
+      <a class="link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 28px;
+    align-content: center;
+    min-height: min(calc(100svh - 104px), 880px);
+    padding-block: 48px;
+  }
+
+  .status {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8.6vw, 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    max-width: 13ch;
+  }
+
+  .banner {
+    margin: 0 0 clamp(40px, 6vw, 72px);
+  }
+
+  .banner-frame {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    height: clamp(240px, 42vw, 560px);
+  }
+
+  .banner-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  .oss-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .oss-text {
+    display: grid;
+    gap: 20px;
+  }
+
+  .oss-text h3 {
+    font-size: var(--step-2);
+  }
+
+  .oss-text h3 a {
+    text-decoration: none;
+  }
+
+  .demo {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .demo video {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .demo figcaption {
+    font-size: var(--step--1);
+  }
+
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .method-intro {
+    display: grid;
+    gap: 20px;
+    position: sticky;
+    top: 32px;
+  }
+
+  .method-intro h2 {
+    font-size: var(--step-3);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    border-top: 1px solid var(--line);
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 4px 16px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    grid-row: span 2;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    padding-top: 8px;
+  }
+
+  .steps h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--gap);
+    align-items: end;
+  }
+
+  .about h2 {
+    font-size: var(--step-3);
+  }
+
+  .about-text {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .closing {
+    display: grid;
+    gap: 28px;
+    border-top: 1px solid var(--line);
+    margin-top: var(--section);
+  }
+
+  .closing h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+
+  @media (max-width: 860px) {
+    .oss-grid,
+    .method,
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .method-intro {
+      position: static;
+    }
+  }
+</style>
