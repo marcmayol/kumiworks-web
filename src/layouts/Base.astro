@@ -76,6 +76,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -113,7 +114,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
         </svg>
         <span>Kumi Works</span>
       </a>
-      <nav aria-label="Principal">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label">Menú</span>
+      </button>
+      <nav id="menu" aria-label="Principal">
         <ul>
           {
             nav.map((item) => (
@@ -128,6 +133,25 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
         </ul>
       </nav>
     </header>
+
+    <script>
+      const header = document.querySelector('.site-header');
+      const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+      const label = toggle?.querySelector('.menu-label');
+      const setOpen = (open: boolean) => {
+        header?.toggleAttribute('data-open', open);
+        toggle?.setAttribute('aria-expanded', String(open));
+        if (label) label.textContent = open ? 'Cerrar' : 'Menú';
+      };
+      toggle?.addEventListener('click', () => setOpen(!header?.hasAttribute('data-open')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && header?.hasAttribute('data-open')) {
+          setOpen(false);
+          toggle?.focus();
+        }
+      });
+      matchMedia('(min-width: 901px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    </script>
 
     <main id="contenido">
       <slot />
@@ -236,6 +260,117 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .nav-cta {
     min-height: 44px;
     padding: 10px 18px;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--faint);
+  }
+
+  .menu-toggle:active {
+    background: var(--surface);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  .menu-icon,
+  .menu-icon::before {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.15s ease;
+  }
+
+  .menu-icon {
+    position: relative;
+    transform: translateY(-3px);
+  }
+
+  .menu-icon::before {
+    content: '';
+    position: absolute;
+    transform: translateY(6px);
+  }
+
+  .site-header[data-open] .menu-icon {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  .site-header[data-open] .menu-icon::before {
+    transform: rotate(-90deg);
+  }
+
+  @media (max-width: 900px) {
+    .js .menu-toggle {
+      display: inline-flex;
+    }
+
+    .site-header nav {
+      flex-basis: 100%;
+    }
+
+    .js .site-header nav {
+      display: none;
+    }
+
+    .js .site-header[data-open] nav {
+      display: block;
+    }
+
+    .site-header nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-header nav li {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header nav a:not(.btn) {
+      display: flex;
+      min-height: 56px;
+      font-size: var(--step-1);
+    }
+
+    .site-header nav li:last-child {
+      border-bottom: 0;
+      padding-top: 24px;
+    }
+
+    .nav-cta {
+      display: flex;
+      justify-content: center;
+      min-height: 52px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle,
+    .menu-icon,
+    .menu-icon::before {
+      transition: none;
+    }
   }
 
   .site-footer {
