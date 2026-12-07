@@ -116,7 +116,7 @@ export const PACKS: Pack[] = [
     hook: 'La IA trabajando con tus documentos y tus reglas.',
     row: 'Un cerebro de empresa que responde con los documentos de tu empresa, y asistentes que trabajan dentro de las reglas que pones tú.',
     intro:
-      'Nuestra pieza principal es el cerebro de empresa. Reúne documentos, procesos y lo que sabe tu equipo, para que cualquiera encuentre la respuesta en segundos. Está montado sobre Omoikane, nuestro proyecto de código abierto.',
+      'Nuestra pieza principal es el cerebro de empresa. Reúne documentos, procesos y lo que sabe tu equipo, para que cualquiera encuentre la respuesta en segundos.',
     forWho: 'Empresas que ya han probado la IA y quieren usarla en el trabajo de cada día.',
     includesLabel: 'Qué puede incluir',
     includes: [
@@ -151,3 +151,26 @@ export const MAINTENANCE =
 
 export const SCOPE_LINE =
   'Cada empresa es distinta, así que te damos el alcance y el presupuesto por escrito antes de empezar.';
+
+export const HOME_FAQ: Faq[] = [
+  {
+    q: '¿Cuánto cuesta un proyecto?',
+    a: 'No publicamos precios porque cada empresa es distinta. Te damos el alcance y el presupuesto por escrito antes de empezar.',
+  },
+  {
+    q: '¿Trabajáis solo en Mallorca?',
+    a: 'No. Estamos en Mallorca y trabajamos en remoto con empresas de cualquier parte de España.',
+  },
+  {
+    q: '¿Qué es un cerebro de empresa?',
+    a: 'Un sistema de IA que reúne los documentos, procesos y conocimiento de tu empresa, para que tu equipo encuentre la respuesta en segundos. Es la pieza principal del Pack AI.',
+  },
+  {
+    q: '¿Qué pasa cuando termina el proyecto?',
+    a: 'En los packs Launch, Build y AI, los primeros meses de mantenimiento y soporte van incluidos. Después puedes seguir con una cuota mensual.',
+  },
+  {
+    q: '¿De quién es lo que hacéis?',
+    a: 'Tuyo. El código que escribimos para tu empresa es de tu empresa.',
+  },
+];

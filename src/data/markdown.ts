@@ -1,4 +1,4 @@
-import { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, SITE, type Pack } from './site';
+import { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, SITE, HOME_FAQ, type Pack } from './site';
 
 export const packMd = (p: Pack) =>
   [
@@ -53,10 +53,9 @@ export const homeMd = () =>
     '',
     ...STEPS.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`),
     '',
-    '## Software libre',
+    '## Preguntas frecuentes',
     '',
-    '- [Omoikane](https://github.com/marcmayol/omoikane): memoria local para agentes de IA, en Rust y SQLite, licencia MIT. Es la base de nuestros cerebros de empresa.',
-    '',
+    ...HOME_FAQ.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
     '## Contacto',
     '',
     `${SCOPE_LINE} Respondemos en menos de 48 horas: ${SITE.email} o ${SITE.url}/contacto`,

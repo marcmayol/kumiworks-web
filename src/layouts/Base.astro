@@ -64,8 +64,7 @@ const graphs = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
 
 const nav = [
   { href: '/servicios', label: 'Servicios' },
-  { href: '/software-libre', label: 'Software libre' },
-  { href: '/sobre', label: 'Sobre' },
+  { href: '/sobre', label: 'Sobre nosotros' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -144,8 +143,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <p class="footer-title">Secciones</p>
           <ul>
             <li><a href="/servicios">Servicios</a></li>
-            <li><a href="/software-libre">Software libre</a></li>
-            <li><a href="/sobre">Sobre</a></li>
+            <li><a href="/sobre">Sobre nosotros</a></li>
             <li><a href="/contacto">Contacto</a></li>
           </ul>
         </nav>
@@ -164,6 +162,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
             <li><a href="/legal/aviso-legal">Aviso legal</a></li>
             <li><a href="/legal/privacidad">Privacidad</a></li>
             <li><a href="/legal/cookies">Cookies</a></li>
+            <li><a href="/software-libre">Software libre</a></li>
             <li><a href={SITE.github} rel="me">GitHub</a></li>
             <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
           </ul>
@@ -216,6 +215,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   .site-header nav a:not(.btn) {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     min-height: 48px;
@@ -274,6 +274,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   .site-footer nav a {
+    white-space: nowrap;
     color: var(--muted);
     text-decoration: none;
   }
