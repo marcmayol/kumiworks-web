@@ -64,6 +64,8 @@ const graphs = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
 
 const nav = [
   { href: '/servicios', label: 'Servicios' },
+  { href: '/metodo', label: 'Método' },
+  { href: '/blog', label: 'Blog' },
   { href: '/sobre', label: 'Sobre nosotros' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
@@ -143,6 +145,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <p class="footer-title">Secciones</p>
           <ul>
             <li><a href="/servicios">Servicios</a></li>
+            <li><a href="/metodo">Método</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="/sobre">Sobre nosotros</a></li>
             <li><a href="/contacto">Contacto</a></li>
           </ul>
