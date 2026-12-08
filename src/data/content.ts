@@ -3,7 +3,7 @@ import { MAINTENANCE } from './site';
 export type Section = { h: string; p?: string[]; list?: string[] };
 
 export const METHOD = {
-  title: 'Cómo trabajamos: método, uso de la IA y soporte después de la entrega',
+  title: 'Cómo trabajamos: método, uso de la IA y soporte',
   description:
     'Los cuatro pasos de cada proyecto de Kumi Works, cómo usamos la IA con reglas y supervisión humana, y qué pasa después de entregar.',
   hook: 'Sabes qué vas a recibir, cuánto cuesta y cómo va en cada momento.',
@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'diagnostico-antes-de-ia',
-    title: 'Antes de meter IA en tu empresa: por qué empezar por un diagnóstico',
+    title: 'Antes de meter IA en tu empresa, haz un diagnóstico',
     description:
       'Comprar una herramienta de IA y buscar después dónde usarla sale caro. Cómo detectar qué tareas automatizar primero, con IA o sin ella.',
     published: '2026-12-07',
