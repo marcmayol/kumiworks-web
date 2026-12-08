@@ -59,8 +59,9 @@ const schema = [
     <p class="lead">{copy.lead} {SCOPE_LINE}</p>
   </section>
 
-  <section class="wrap" aria-label={t.packs}>
-    <PackCards lang={lang} />
+  <section class="wrap" aria-labelledby="packs-title">
+    <h2 id="packs-title" class="sr-only">{t.packs}</h2>
+    <PackCards lang={lang} eager />
     <p class="note">{MAINTENANCE}</p>
   </section>
 

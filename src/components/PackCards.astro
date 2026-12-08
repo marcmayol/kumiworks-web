@@ -5,9 +5,10 @@ import { UI, r, packPath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  eager?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, eager = false } = Astro.props;
 const { PACKS } = data(lang);
 const t = UI[lang];
 ---
@@ -17,7 +18,7 @@ const t = UI[lang];
     PACKS.map((p) => (
       <li class="pack-card reveal">
         <a class="pack-card-photo" href={packPath(lang, p.slug)} tabindex="-1" aria-hidden="true">
-          <PackPhoto pack={p} sizes="(max-width: 860px) 100vw, 380px" />
+          <PackPhoto pack={p} sizes="(max-width: 860px) 100vw, 380px" eager={eager} />
         </a>
         <h3>
           <a href={packPath(lang, p.slug)}>{p.name}</a>
