@@ -26,6 +26,19 @@ const schema = [
         <span class="muted">Si prefieres escribirnos directamente:</span>
         <a class="mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </p>
+      <figure class="photo">
+        <img
+          src="/img/costa-960.webp"
+          srcset="/img/costa-960.webp 960w, /img/costa-1920.webp 1920w"
+          sizes="(max-width: 860px) 100vw, 40vw"
+          width="1920"
+          height="1440"
+          alt="La costa nordeste de Mallorca, con el mar azul y los acantilados"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Costa nordeste de Mallorca.</figcaption>
+      </figure>
     </div>
 
     <form class="form" id="contacto-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" data-email={SITE.email}>
@@ -102,6 +115,25 @@ const schema = [
 
   .contact-head h1 {
     font-size: var(--step-3);
+  }
+
+  .photo {
+    margin: 16px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: saturate(0.85) brightness(0.9);
+  }
+
+  .photo figcaption {
+    color: var(--faint);
+    font-size: var(--step--1);
   }
 
   .direct {
