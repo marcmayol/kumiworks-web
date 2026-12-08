@@ -2,26 +2,34 @@ import { MAINTENANCE } from './site.en';
 import type { Post } from './content';
 
 export const METHOD = {
-  title: 'How we work: method, how we use AI and support after delivery',
+  title: 'How we work: method, use of AI and support',
   description:
-    'The four steps of every Kumi Works project, how we use AI with rules and human oversight, and what happens after delivery.',
+    'The six steps of every Kumi Works project, how we use AI with rules and human oversight, and what happens after delivery.',
   hook: 'You know what you will get, what it costs and how it is going at every point.',
   steps: [
     {
-      name: 'We talk',
-      text: 'A first meeting to understand your business, how your team works and what you want to achieve.',
+      name: 'We get to know you',
+      text: 'We sit down with you to understand your business, how your team works and what you need. We look at your tools and processes alongside you.',
     },
     {
       name: 'We propose',
       text: 'We send you the scope, phases, timeline and a fixed quote in writing, along with what is left out. We do not start until you approve it.',
     },
     {
-      name: 'We build together',
-      text: 'We work in short phases. At the end of each one we show you what works and you decide the next step with us. If something changes along the way, we talk about it before touching the budget.',
+      name: 'We build',
+      text: 'We work in short phases. AI helps us write and test code faster, and a person reviews everything it does.',
+    },
+    {
+      name: 'We show you what we have done',
+      text: 'At the end of each phase you see something that works, try it and tell us what to change. We decide the next step together, and if something changes, we talk about it before touching the budget.',
+    },
+    {
+      name: 'We put it live',
+      text: 'We launch your website, your app or your AI system with your real data, and train your team so they can use it from day one.',
     },
     {
       name: 'We stay with you',
-      text: 'We launch what we have built, train your team and stay on for maintenance, support and improvements.',
+      text: 'The first months of maintenance and support are included. After that we carry on with a monthly fee if it suits you, and every improvement is quoted in writing before we do it.',
     },
   ],
   ai: [

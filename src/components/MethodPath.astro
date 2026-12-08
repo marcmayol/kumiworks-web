@@ -1,0 +1,294 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  steps: { name: string; text: string }[];
+  title: string;
+}
+
+const { lang, steps, title } = Astro.props;
+const anchor = lang === 'en' ? 'step' : 'paso';
+---
+
+<section class="wrap method-path" aria-labelledby="pasos-title">
+  <h2 id="pasos-title" class="sr-only">{title}</h2>
+  <div class="path" data-path>
+    <svg class="path-svg" aria-hidden="true" focusable="false">
+      <path class="path-track" d=""></path>
+      <path class="path-line" d=""></path>
+      <circle class="path-head" r="6" cx="-20" cy="-20"></circle>
+    </svg>
+    <ol class="path-steps">
+      {
+        steps.map((s, i) => (
+          <li class:list={['path-step', i % 2 === 0 ? 'is-left' : 'is-right']} id={`${anchor}-${i + 1}`}>
+            <span class="path-dot" aria-hidden="true" />
+            <div class="path-card">
+              <p class="path-num">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{s.name}</h3>
+              <p class="path-text">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-path]');
+  if (root) {
+    const svg = root.querySelector('svg')!;
+    const track = root.querySelector<SVGPathElement>('.path-track')!;
+    const line = root.querySelector<SVGPathElement>('.path-line')!;
+    const head = root.querySelector<SVGCircleElement>('.path-head')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('.path-step')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let length = 0;
+    let dots: { x: number; y: number }[] = [];
+    let queued = false;
+
+    const build = () => {
+      const box = root.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.setAttribute('width', String(box.width));
+      svg.setAttribute('height', String(box.height));
+      dots = steps.map((step) => {
+        const r = step.querySelector('.path-dot')!.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+      });
+      const start = { x: box.width / 2, y: 0 };
+      const end = { x: box.width / 2, y: box.height };
+      const points = [start, ...dots, end];
+      let d = `M ${start.x} ${start.y}`;
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        const k = (b.y - a.y) / 2;
+        d += ` C ${a.x} ${a.y + k}, ${b.x} ${b.y - k}, ${b.x} ${b.y}`;
+      }
+      track.setAttribute('d', d);
+      line.setAttribute('d', d);
+      length = line.getTotalLength();
+      line.style.strokeDasharray = `${length}`;
+      update();
+    };
+
+    // Length along the path whose point sits at height y (the path always goes down).
+    const lengthAt = (y: number) => {
+      let lo = 0;
+      let hi = length;
+      for (let i = 0; i < 22; i++) {
+        const mid = (lo + hi) / 2;
+        if (line.getPointAtLength(mid).y < y) lo = mid;
+        else hi = mid;
+      }
+      return lo;
+    };
+
+    const update = () => {
+      queued = false;
+      if (!length) return;
+      const box = root.getBoundingClientRect();
+      const y = still.matches ? box.height : window.innerHeight * 0.62 - box.top;
+      const drawn = y <= 0 ? 0 : y >= box.height ? length : lengthAt(y);
+      line.style.strokeDashoffset = `${length - drawn}`;
+      const p = line.getPointAtLength(drawn);
+      head.setAttribute('cx', String(p.x));
+      head.setAttribute('cy', String(p.y));
+      head.classList.toggle('is-hidden', drawn <= 0 || drawn >= length);
+      steps.forEach((step, i) => step.classList.toggle('is-on', y >= dots[i].y - 4));
+    };
+
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    root.classList.add('is-ready');
+    build();
+    new ResizeObserver(build).observe(root);
+    window.addEventListener('scroll', queue, { passive: true });
+    still.addEventListener('change', update);
+  }
+</script>
+
+<style>
+  .method-path {
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .path {
+    position: relative;
+  }
+
+  .path-svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .path-track,
+  .path-line {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .path-track {
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+
+  .path-line {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 6px var(--accent-line));
+  }
+
+  .path-head {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 10px var(--accent));
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .path-head.is-hidden {
+    opacity: 0;
+  }
+
+  .path-steps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: clamp(96px, 14vh, 160px) 0 clamp(96px, 14vh, 160px);
+    display: grid;
+    gap: clamp(120px, 22vh, 240px);
+  }
+
+  .path-step {
+    --dot-x: 36%;
+    position: relative;
+    scroll-margin-top: 30vh;
+  }
+
+  .path-step.is-right {
+    --dot-x: 64%;
+  }
+
+  .path-dot {
+    position: absolute;
+    top: 6px;
+    left: var(--dot-x);
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--line);
+  }
+
+  .path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+
+  .path-card {
+    display: grid;
+    gap: 12px;
+    width: calc(36% - 48px);
+    text-align: right;
+  }
+
+  .is-right .path-card {
+    margin-left: calc(64% + 48px);
+    text-align: left;
+  }
+
+  .path-num {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+  }
+
+  .path-card h3 {
+    margin: 0;
+    font-size: var(--step-2);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .path-text {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* Only with the script running do steps wait for the line; without it, all is shown. */
+  .is-ready .path-card {
+    opacity: 0.4;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .is-ready .is-on .path-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .is-ready .is-on .path-dot::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .is-ready .is-on .path-dot {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .path-step,
+    .path-step.is-right {
+      --dot-x: 14px;
+    }
+
+    .path-step.is-right {
+      --dot-x: 34px;
+    }
+
+    .path-card,
+    .is-right .path-card {
+      width: auto;
+      margin: 0 0 0 64px;
+      text-align: left;
+    }
+
+    .path-steps {
+      gap: clamp(72px, 14vh, 120px);
+      padding-block: 72px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .path-head {
+      display: none;
+    }
+
+    .is-ready .path-card,
+    .path-dot::after {
+      transition: none;
+    }
+  }
+</style>

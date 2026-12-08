@@ -118,10 +118,12 @@ export const PACKS: Pack[] = [
 ];
 
 export const STEPS = [
-  { name: 'Hablamos', text: 'Nos cuentas qué necesitas y cómo trabaja tu equipo.' },
-  { name: 'Proponemos', text: 'Te enviamos alcance, plazos y presupuesto por escrito.' },
-  { name: 'Construimos juntos', text: 'Ves el avance en cada fase y decides con nosotros.' },
-  { name: 'Te acompañamos', text: 'Mantenimiento, soporte y mejoras cuando las necesites.' },
+  { name: 'Nos conocemos', text: 'Nos cuentas qué necesitas y lo vemos contigo.' },
+  { name: 'Te proponemos', text: 'Alcance, plazos y presupuesto por escrito.' },
+  { name: 'Desarrollamos', text: 'Fases cortas, con la IA revisada por una persona.' },
+  { name: 'Te enseñamos lo que hemos hecho', text: 'Lo pruebas en cada fase y decides con nosotros.' },
+  { name: 'Lo ponemos en marcha', text: 'Lo publicamos y formamos a tu equipo.' },
+  { name: 'Seguimos contigo', text: 'Mantenimiento, soporte y mejoras cuando las necesites.' },
 ];
 
 export const MAINTENANCE =

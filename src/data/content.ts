@@ -5,24 +5,32 @@ export type Section = { h: string; p?: string[]; list?: string[] };
 export const METHOD = {
   title: 'Cómo trabajamos: método, uso de la IA y soporte',
   description:
-    'Los cuatro pasos de cada proyecto de Kumi Works, cómo usamos la IA con reglas y supervisión humana, y qué pasa después de entregar.',
+    'Los seis pasos de cada proyecto de Kumi Works, cómo usamos la IA con reglas y supervisión humana, y qué pasa después de entregar.',
   hook: 'Sabes qué vas a recibir, cuánto cuesta y cómo va en cada momento.',
   steps: [
     {
-      name: 'Hablamos',
-      text: 'Una primera reunión para entender tu negocio, cómo trabaja tu equipo y qué quieres conseguir.',
+      name: 'Nos conocemos',
+      text: 'Nos sentamos contigo para entender tu negocio, cómo trabaja tu equipo y qué te hace falta. Miramos tus herramientas y tus procesos a tu lado.',
     },
     {
-      name: 'Proponemos',
-      text: 'Te enviamos por escrito el alcance, las fases, los plazos y el presupuesto cerrado. También lo que queda fuera. No empezamos hasta que lo apruebas.',
+      name: 'Te proponemos',
+      text: 'Te mandamos por escrito el alcance, las fases, los plazos y el presupuesto cerrado, y también lo que queda fuera. No empezamos hasta que lo apruebas.',
     },
     {
-      name: 'Construimos juntos',
-      text: 'Trabajamos por fases cortas. Al final de cada una te enseñamos lo que funciona y decides con nosotros el siguiente paso. Si algo cambia por el camino, lo hablamos antes de tocar el presupuesto.',
+      name: 'Desarrollamos',
+      text: 'Trabajamos por fases cortas. La IA nos ayuda a escribir y probar el código más rápido, y una persona revisa todo lo que hace.',
     },
     {
-      name: 'Te acompañamos',
-      text: 'Ponemos en marcha lo que hemos hecho, formamos a tu equipo y seguimos ahí para el mantenimiento, el soporte y las mejoras.',
+      name: 'Te enseñamos lo que hemos hecho',
+      text: 'Al final de cada fase ves algo que funciona, lo pruebas y nos dices qué cambiar. El siguiente paso lo decidimos juntos, y si algo cambia, lo hablamos antes de tocar el presupuesto.',
+    },
+    {
+      name: 'Lo ponemos en marcha',
+      text: 'Publicamos tu web, tu app o tu sistema de IA con tus datos reales, y formamos a tu equipo para que lo use desde el primer día.',
+    },
+    {
+      name: 'Seguimos contigo',
+      text: 'Los primeros meses de mantenimiento y soporte van incluidos. Después seguimos con una cuota mensual si te encaja, y cada mejora te la presupuestamos por escrito antes de hacerla.',
     },
   ],
   ai: [

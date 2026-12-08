@@ -92,9 +92,11 @@ export const PACKS: Pack[] = [
 ];
 
 export const STEPS = [
-  { name: 'We talk', text: 'You tell us what you need and how your team works.' },
-  { name: 'We propose', text: 'We send you scope, timeline and quote in writing.' },
-  { name: 'We build together', text: 'You see progress in each phase and decide with us.' },
+  { name: 'We get to know you', text: 'You tell us what you need and we look at it with you.' },
+  { name: 'We propose', text: 'Scope, timeline and quote in writing.' },
+  { name: 'We build', text: 'Short phases, with AI reviewed by a person.' },
+  { name: 'We show you what we have done', text: 'You try it at each phase and decide with us.' },
+  { name: 'We put it live', text: 'We launch it and train your team.' },
   { name: 'We stay with you', text: 'Maintenance, support and improvements when you need them.' },
 ];
 
