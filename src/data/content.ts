@@ -133,7 +133,7 @@ export const POSTS: Post[] = [
         h: 'Qué te entregamos en el Pack Diagnóstico',
         list: [
           'Una reunión inicial para entender tu negocio y lo que quieres conseguir.',
-          'La revisión de tus herramientas, procesos y datos.',
+          'La revisión de tu web, tu posicionamiento en Google, tus herramientas y tus procesos.',
           'Las tareas que se pueden automatizar, con IA o sin ella.',
           'Un plan por fases, ordenado por impacto y por escrito.',
           'Una sesión final para explicarte el plan y resolver dudas.',
@@ -161,7 +161,7 @@ export const POSTS: Post[] = [
       {
         h: '2. ¿Qué incluye el presupuesto y qué no?',
         p: [
-          'Pide el alcance por escrito: qué páginas o pantallas, qué funciones, qué plazos y qué queda fuera. Lo que no está escrito suele acabar en discusión.',
+          'Pide el alcance por escrito: qué páginas o pantallas, qué funciones, qué plazos y qué queda fuera. Si algo no está escrito, cuesta reclamarlo después.',
         ],
       },
       {
