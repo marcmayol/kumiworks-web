@@ -165,13 +165,24 @@ export const postMd = (lang: Lang, p: Post) =>
     '',
     p.lead,
     '',
+    `## ${lang === 'en' ? 'In short' : 'En resumen'}`,
+    '',
+    ...p.summary.map((x) => `- ${x}`),
+    '',
     ...p.sections.flatMap((s) => [
       `## ${s.h}`,
       '',
       ...(s.p ?? []).flatMap((x) => [x, '']),
       ...(s.list ? [...s.list.map((x) => `- ${x}`), ''] : []),
     ]),
+    `## ${lang === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'}`,
+    '',
+    ...p.faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
     `${p.cta.text} ${SITE.url}${p.cta.href}`,
+    '',
+    lang === 'en'
+      ? `Written by Marc Mayol, founder of Kumi Works: websites, apps, custom software and AI systems for businesses, remotely from Mallorca. ${SITE.url}/en/about`
+      : `Lo escribe Marc Mayol, fundador de Kumi Works: webs, apps, software a medida y sistemas de IA para empresas, en remoto desde Mallorca. ${SITE.url}/sobre`,
     '',
   ].join('\n');
 

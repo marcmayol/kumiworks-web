@@ -1,4 +1,4 @@
-import { MAINTENANCE } from './site';
+import { MAINTENANCE, type Faq } from './site';
 
 export type Section = { h: string; p?: string[]; list?: string[] };
 
@@ -52,16 +52,28 @@ export type Post = {
   published: string;
   updated: string;
   lead: string;
+  image: string;
+  imageAlt: string;
+  summary: string[];
   sections: Section[];
+  faq: Faq[];
   cta: { text: string; href: string; label: string };
 };
 
 export const POSTS: Post[] = [
   {
     slug: 'ai-brain',
-    title: 'Qué es AI Brain y cuándo le compensa a una pyme',
+    title: 'IA con los documentos de tu empresa: qué es AI Brain',
     description:
-      'AI Brain es nuestro sistema de IA que responde con los documentos de tu empresa. Qué es, en qué se diferencia de ChatGPT y cuándo vale la pena montarlo.',
+      'Un asistente de IA que responde con los manuales, las tarifas y los procedimientos de tu empresa, y enseña de dónde saca cada respuesta. Qué es AI Brain y cuándo compensa.',
+    image: 'ai-brain',
+    imageAlt: 'Estanterías llenas de libros de colores',
+    summary: [
+      'AI Brain responde a tu equipo con los documentos de tu empresa y enlaza el documento del que sale cada respuesta.',
+      'Si la respuesta no está en tus documentos, lo dice en vez de inventársela.',
+      'Compensa cuando las mismas preguntas llegan siempre a la misma persona o la información está repartida entre carpetas y correos.',
+      'Todavía no compensa si tus procesos no están escritos en ningún sitio.',
+    ],
     published: '2026-12-07',
     updated: '2026-12-08',
     lead: 'AI Brain es nuestro sistema de IA que responde a las preguntas de tu equipo con los documentos de tu empresa: manuales, procedimientos, tarifas, contratos y respuestas que ya se han dado a clientes. Cada respuesta enlaza el documento del que sale, para que cualquiera pueda comprobarla.',
@@ -100,21 +112,34 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        h: 'Con control',
+        h: 'Quién controla lo que hace',
         p: [
           'La IA actúa solo dentro de las reglas que defines. Si además de responder tiene que hacer algo, como enviar un correo o cambiar un pedido, una persona lo aprueba antes y queda registro.',
         ],
       },
     ],
+    faq: [
+      { q: '¿Qué documentos puede usar AI Brain?', a: 'Los que elijas: manuales, procedimientos, tarifas, contratos, preguntas frecuentes o respuestas que ya se han dado a clientes. Tú decides cuáles entran y quién puede consultar cada uno.' },
+      { q: '¿Dónde lo usa mi equipo?', a: 'Donde ya trabaja: el correo, el chat de la empresa o la intranet.' },
+      { q: '¿Quién monta AI Brain?', a: 'Kumi Works, el estudio de Marc Mayol. Lo montamos dentro del Pack AI y formamos a tu equipo para usarlo.' },
+    ],
     cta: { text: 'AI Brain es nuestro producto estrella y va dentro del Pack AI.', href: '/servicios/ai', label: 'Ver el Pack AI' },
   },
   {
     slug: 'diagnostico-antes-de-ia',
-    title: 'Antes de meter IA en tu empresa, haz un diagnóstico',
+    title: 'Cómo empezar a usar IA en tu empresa sin tirar dinero',
     description:
-      'Comprar una herramienta de IA y buscar después dónde usarla sale caro. Cómo detectar qué tareas automatizar primero, con IA o sin ella.',
+      'Antes de pagar una herramienta de IA, apunta las tareas que se repiten y ordénalas por impacto. Así decides qué automatizar primero, con IA o sin ella.',
+    image: 'diag',
+    imageAlt: 'Cinta adhesiva, tijeras, un cúter y notas adhesivas sobre una mesa azul',
+    summary: [
+      'Antes de elegir una herramienta, apunta durante una semana las tareas que se repiten.',
+      'Muchas tareas se automatizan sin IA, que sale más barato y falla menos.',
+      'La IA sirve cuando hay que entender texto: correos, contratos o reuniones.',
+      'Empieza por lo que más horas ahorra con menos riesgo.',
+    ],
     published: '2026-12-07',
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     lead: 'Muchas empresas empiezan con la IA al revés: contratan una herramienta, luego buscan dónde usarla y a los pocos meses pagan licencias que casi nadie abre. Sale más barato empezar por las tareas.',
     sections: [
       {
@@ -149,15 +174,28 @@ export const POSTS: Post[] = [
         p: ['El plan es tuyo y puedes ejecutarlo con quien quieras.'],
       },
     ],
+    faq: [
+      { q: '¿Cuánto cuesta empezar con IA en una pyme?', a: 'Depende de las tareas y de las herramientas que ya tengas. Con el diagnóstico sabes qué conviene hacer y cuánto costaría antes de gastar nada en licencias.' },
+      { q: '¿Necesito saber de IA para hacer el diagnóstico?', a: 'No. Basta con que tu equipo apunte lo que hace durante una semana. Lo demás lo hacemos contigo.' },
+      { q: '¿Quién puede hacer el diagnóstico?', a: 'Puedes hacerlo tú con los pasos de este artículo. Si prefieres que lo hagamos nosotros, es el Pack Diagnóstico de Kumi Works, y el plan es tuyo aunque luego trabajes con otra empresa.' },
+    ],
     cta: { text: 'Si quieres el diagnóstico hecho por nosotros:', href: '/servicios/diagnosis', label: 'Ver el Pack Diagnóstico' },
   },
   {
     slug: 'preguntas-antes-de-encargar-una-web',
-    title: 'Siete preguntas antes de encargar una web o una app',
+    title: 'Qué preguntar antes de encargar una web o una app',
     description:
       'Qué preguntar a una agencia o a un desarrollador antes de encargar una web o una app: propiedad del código, presupuesto, mantenimiento, SEO y formación.',
+    image: 'web',
+    imageAlt: 'Una persona dibuja bocetos de pantallas en papel junto a una taza',
+    summary: [
+      'El dominio y el código tienen que quedar a nombre de tu empresa.',
+      'Pide por escrito qué entra en el presupuesto y qué queda fuera.',
+      'Pregunta cuánto dura el mantenimiento incluido y cuánto cuesta después.',
+      'Nadie puede prometerte el primer puesto en Google, pero sí lo básico bien hecho.',
+    ],
     published: '2026-12-07',
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     lead: 'Encargar una web o una app sin preguntar lo importante suele acabar en sorpresas: un dominio a nombre de otro, una web que no puedes tocar o una factura de mantenimiento que nadie mencionó. Estas son las preguntas que conviene hacer antes de firmar.',
     sections: [
       {
@@ -202,6 +240,11 @@ export const POSTS: Post[] = [
           'Pregunta cada cuánto vas a ver algo funcionando. Trabajar por fases y revisar al final de cada una evita descubrir los problemas el día de la entrega.',
         ],
       },
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta una web para una empresa?', a: 'Depende de cuántas páginas tenga, de si necesita tienda o funciones a medida y del mantenimiento. Pide siempre el alcance por escrito para poder comparar presupuestos.' },
+      { q: '¿Cuánto se tarda en hacer una web?', a: 'Depende del alcance. Quien te la haga debería darte los plazos por fases, junto con el presupuesto.' },
+      { q: '¿Quién me puede hacer una web o una app?', a: 'Una agencia, un desarrollador por su cuenta o un estudio como Kumi Works, que hace webs, apps y software a medida en remoto. Sea quien sea, hazle estas siete preguntas.' },
     ],
     cta: { text: 'En el Pack Build todo esto va por escrito.', href: '/servicios/build', label: 'Ver el Pack Build' },
   },
