@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, SITE, HOME_FAQ } from '../data/site';
+import PackVisual from '../components/PackVisual.astro';
 
 const title = 'Kumi Works: software a medida y consultoría de IA en Mallorca';
 const description = SITE.description;
@@ -24,6 +25,20 @@ const schema = [
     </div>
   </section>
 
+  <figure class="place">
+    <img
+      src="/img/tramuntana-1920.webp"
+      srcset="/img/tramuntana-960.webp 960w, /img/tramuntana-1920.webp 1920w"
+      sizes="100vw"
+      width="1920"
+      height="1280"
+      alt="Olivos y flores silvestres en la Serra de Tramuntana, con la costa de Mallorca al fondo"
+      decoding="async"
+      class="parallax"
+    />
+    <figcaption class="wrap">Serra de Tramuntana, Mallorca. Trabajamos desde aquí con empresas de toda España.</figcaption>
+  </figure>
+
   <section class="section wrap" aria-labelledby="packs-title">
     <div class="section-head reveal">
       <h2 id="packs-title">Cuatro packs, según dónde estés.</h2>
@@ -41,6 +56,18 @@ const schema = [
       }
     </ul>
     <p class="note">{MAINTENANCE}</p>
+  </section>
+
+  <section class="section wrap brain" aria-labelledby="brain-title">
+    <div class="brain-text reveal">
+      <h2 id="brain-title">Tu empresa responde con sus propios documentos.</h2>
+      <p class="lead">
+        El cerebro de empresa contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada
+        respuesta y espera tu aprobación antes de actuar.
+      </p>
+      <a class="link" href="/blog/cerebro-de-empresa">Qué es un cerebro de empresa</a>
+    </div>
+    <div class="reveal"><PackVisual slug="ai" /></div>
   </section>
 
   <section class="section wrap faq-home" aria-labelledby="faq-title">
@@ -118,6 +145,56 @@ const schema = [
     line-height: 0.96;
     letter-spacing: -0.04em;
     max-width: 13ch;
+  }
+
+  .place {
+    position: relative;
+    margin: 0;
+    height: clamp(360px, 56vw, 640px);
+    overflow: hidden;
+  }
+
+  .place img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    filter: saturate(0.85) brightness(0.8);
+  }
+
+  .place::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--scrim), transparent 45%);
+    pointer-events: none;
+  }
+
+  .place figcaption {
+    z-index: 1;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    color: var(--fg);
+    font-size: var(--step--1);
+  }
+
+  .brain {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: center;
+  }
+
+  .brain-text {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .brain h2 {
+    font-size: var(--step-3);
   }
 
   .faq-home {
@@ -215,6 +292,7 @@ const schema = [
   }
 
   @media (max-width: 860px) {
+    .brain,
     .faq-home,
     .method,
     .about {

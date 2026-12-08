@@ -1,0 +1,494 @@
+---
+interface Props {
+  slug: 'insight' | 'launch' | 'build' | 'ai';
+}
+const { slug } = Astro.props;
+
+const labels = {
+  insight: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
+  launch: 'Ejemplo de web en el móvil, junto al editor con el que cambias tú los textos.',
+  build: 'Ejemplo de panel a medida con los pedidos que llegan de la web, el correo y el ERP.',
+  ai: 'Ejemplo de cerebro de empresa: responde una pregunta con la política de devoluciones y espera tu aprobación antes de enviar la respuesta.',
+};
+---
+
+<figure class={`pv pv-${slug}`} role="img" aria-label={labels[slug]}>
+  <span class="pv-tag" aria-hidden="true">Ejemplo</span>
+
+  {
+    slug === 'insight' && (
+      <div class="card doc" aria-hidden="true">
+        <p class="doc-title">Plan por fases</p>
+        <ol class="phases">
+          <li>
+            <span class="ph">Fase 1</span>
+            <span class="ph-text">Pasar los pedidos del correo al ERP</span>
+            <span class="chip">Sin IA</span>
+            <span class="bar"><i style="--w: 92%" /></span>
+          </li>
+          <li>
+            <span class="ph">Fase 2</span>
+            <span class="ph-text">Responder dudas de clientes con tus documentos</span>
+            <span class="chip chip-ai">Con IA</span>
+            <span class="bar"><i style="--w: 78%" /></span>
+          </li>
+          <li>
+            <span class="ph">Fase 3</span>
+            <span class="ph-text">Informe de ventas automático cada lunes</span>
+            <span class="chip">Sin IA</span>
+            <span class="bar"><i style="--w: 46%" /></span>
+          </li>
+        </ol>
+        <p class="doc-foot">Ordenado por impacto</p>
+      </div>
+    )
+  }
+
+  {
+    slug === 'launch' && (
+      <div class="launch" aria-hidden="true">
+        <div class="phone">
+          <div class="site">
+            <div class="site-nav">
+              <span class="site-logo" />
+              <span class="site-burger" />
+            </div>
+            <div class="site-hero">
+              <img src="/img/costa-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+            </div>
+            <p class="site-h">Tu negocio, en el móvil de tus clientes.</p>
+            <span class="site-btn">Reservar</span>
+            <span class="line" />
+            <span class="line short" />
+          </div>
+        </div>
+        <div class="card editor">
+          <p class="ed-label">Título de la portada</p>
+          <p class="ed-field">Tu negocio, en el móvil de tus clientes.</p>
+          <span class="ed-save">Guardar</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    slug === 'build' && (
+      <div class="card panel" aria-hidden="true">
+        <div class="panel-head">
+          <p class="doc-title">Pedidos</p>
+          <span class="sync">Conectado a tu ERP y tu hoja de cálculo</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Llega por</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1042</td>
+              <td>Web</td>
+              <td>
+                <span class="chip chip-ai">Nuevo</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">1041</td>
+              <td>Correo</td>
+              <td>
+                <span class="chip">En preparación</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">1040</td>
+              <td>ERP</td>
+              <td>
+                <span class="chip">En preparación</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">1039</td>
+              <td>Web</td>
+              <td>
+                <span class="chip chip-done">Enviado</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {
+    slug === 'ai' && (
+      <div class="card chat" aria-hidden="true">
+        <p class="msg msg-q">¿Cuántos días tiene un cliente para devolver un pedido?</p>
+        <div class="msg msg-a">
+          <p>Treinta días desde la entrega, con el ticket o la factura.</p>
+          <span class="source">Política de devoluciones.pdf, página 2</span>
+        </div>
+        <div class="approve">
+          <p>Enviar esta respuesta al cliente</p>
+          <div class="approve-actions">
+            <span class="ap-btn">Aprobar</span>
+            <span class="ap-ghost">Editar</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .pv {
+    position: relative;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      radial-gradient(120% 80% at 80% 0%, var(--accent-glow), transparent 60%),
+      var(--surface);
+    overflow: hidden;
+  }
+
+  .pv-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  .card {
+    width: min(100%, 440px);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .doc-title {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .chip-ai {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip-done {
+    color: var(--fg);
+  }
+
+  .mono {
+    font-family: var(--mono);
+  }
+
+  /* Insight */
+  .phases {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .phases li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ph {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .ph-text {
+    font-size: 0.9375rem;
+  }
+
+  .bar {
+    grid-column: 2 / -1;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line);
+  }
+
+  .bar i {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+
+  .doc-foot {
+    margin-top: 16px;
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  /* Launch */
+  .launch {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .phone {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--device);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .site {
+    display: grid;
+    gap: 12px;
+    padding: 16px 16px 20px;
+    border-radius: 24px;
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .site-logo {
+    width: 48px;
+    height: 10px;
+    border-radius: 4px;
+    background: var(--bg);
+  }
+
+  .site-burger {
+    width: 16px;
+    height: 8px;
+    border-block: 2px solid var(--bg);
+  }
+
+  .site-hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .site-h {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.15;
+  }
+
+  .site-btn {
+    justify-self: start;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .line {
+    height: 6px;
+    border-radius: 4px;
+    background: var(--ink-soft);
+  }
+
+  .line.short {
+    width: 60%;
+  }
+
+  .editor {
+    position: relative;
+    z-index: 1;
+    align-self: flex-end;
+    margin: 0 0 24px -64px;
+    width: 220px;
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .ed-label {
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  .ed-field {
+    padding: 12px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.875rem;
+  }
+
+  .ed-save {
+    justify-self: end;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* Build */
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+
+  .sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  th {
+    text-align: left;
+    color: var(--faint);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    padding: 0 0 12px;
+  }
+
+  td {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* AI */
+  .chat {
+    display: grid;
+    gap: 16px;
+  }
+
+  .msg {
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .msg-q {
+    justify-self: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .msg-a {
+    display: grid;
+    gap: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+  }
+
+  .source {
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .approve {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .approve-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ap-btn,
+  .ap-ghost {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .ap-btn {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .ap-ghost {
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+
+  @media (max-width: 560px) {
+    .pv {
+      min-height: 0;
+      padding: 48px 16px 24px;
+    }
+
+    .launch {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .editor {
+      align-self: stretch;
+    }
+
+    .editor {
+      width: 100%;
+      margin: 0;
+    }
+  }
+</style>

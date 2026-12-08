@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { PACKS, SITE, SCOPE_LINE, type Pack } from '../../data/site';
+import PackVisual from '../../components/PackVisual.astro';
 
 export function getStaticPaths() {
   return PACKS.map((pack) => ({ params: { pack: pack.slug }, props: { pack } }));
@@ -49,13 +50,16 @@ const schema = [
   markdown={`/servicios/${pack.slug}.md`}
 >
   <section class="wrap page-head">
-    <nav aria-label="Ruta" class="crumbs"><a href="/servicios">Servicios</a></nav>
-    <h1>{pack.name}</h1>
-    <p class="hook">{pack.hook}</p>
-    {pack.intro && <p class="lead">{pack.intro}</p>}
-    <div class="actions">
-      <a class="btn" href={`/contacto?pack=${pack.slug}`}>Quiero el {pack.name}</a>
+    <div class="head-text">
+      <nav aria-label="Ruta" class="crumbs"><a href="/servicios">Servicios</a></nav>
+      <h1>{pack.name}</h1>
+      <p class="hook">{pack.hook}</p>
+      {pack.intro && <p class="lead">{pack.intro}</p>}
+      <div class="actions">
+        <a class="btn" href={`/contacto?pack=${pack.slug}`}>Quiero el {pack.name}</a>
+      </div>
     </div>
+    <PackVisual slug={pack.slug} />
   </section>
 
   <div class="wrap pack-body">
@@ -132,8 +136,22 @@ const schema = [
 <style>
   .page-head {
     display: grid;
-    gap: 24px;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--gap);
+    align-items: center;
     padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px);
+  }
+
+  .head-text {
+    display: grid;
+    gap: 24px;
+    align-content: center;
+  }
+
+  @media (max-width: 960px) {
+    .page-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .crumbs a {
@@ -166,6 +184,8 @@ const schema = [
   }
 
   .block h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
     font-size: var(--step-2);
   }
 

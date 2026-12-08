@@ -195,6 +195,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           </ul>
         </nav>
       </div>
+      <p class="wrap credits">
+        Fotografías: <a href="https://commons.wikimedia.org/wiki/File:Fleurs_sauvages_et_paysage_c%C3%B4tier_de_la_Serra_de_Tramuntana,_Majorque,_Espagne.jpg">Cesiyaj</a> (CC0),{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Art%C3%A0_Sant_Salvador_01.jpg">Olaf Tausch</a> (CC BY-SA 3.0) y{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Mallorca;_Nordostk%C3%BCste.jpg">Rosa-Maria Rinkl</a> (CC BY-SA 4.0), en Wikimedia Commons.
+      </p>
       <div class="wrap footer-base mono">
         <span>kumiworks.dev</span>
         <span>© 2026 Kumi Works</span>
@@ -415,6 +420,16 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
   .site-footer nav a:hover {
     color: var(--accent);
+  }
+
+  .credits {
+    margin-top: 40px;
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+
+  .credits a {
+    color: var(--muted);
   }
 
   .footer-base {

@@ -14,6 +14,13 @@
   --accent: #f2b33d;
   --on-accent: #0f0f10;
   --accent-hover: #f6c25e;
+  --accent-soft: rgba(242, 179, 61, 0.08);
+  --accent-line: rgba(242, 179, 61, 0.35);
+  --accent-glow: rgba(242, 179, 61, 0.12);
+  --device: #1d1d20;
+  --ink-soft: rgba(15, 15, 16, 0.15);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --scrim: rgba(15, 15, 16, 0.85);
 
   --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
