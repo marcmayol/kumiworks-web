@@ -247,9 +247,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
             <li><a href={r(lang, 'cookies')}>{t.legal.cookies}</a></li>
             <li><a href={r(lang, 'openSource')}>{t.legal.openSource}</a></li>
             {altHref && <li><a href={alt} hreflang={altLang} lang={altLang}>{t.switchLabel}</a></li>}
-            <li><a href={SITE.github} rel="me">GitHub</a></li>
             <li><a href={SITE.linkedinCompany}>{t.linkedinCompany}</a></li>
-            <li><a href={SITE.linkedin} rel="me">{t.linkedinMarc}</a></li>
           </ul>
         </nav>
       </div>
