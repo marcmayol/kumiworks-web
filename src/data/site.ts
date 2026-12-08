@@ -48,7 +48,7 @@ export const PACKS: Pack[] = [
     ],
     faq: [
       { q: '¿Me obliga a contrataros después?', a: 'No. El plan es tuyo y puedes ejecutarlo con quien quieras.' },
-      { q: '¿Cuánto cuesta?', a: 'Depende del tamaño de la empresa. Te damos el precio cerrado y por escrito antes de empezar.' },
+      { q: '¿Cuánto cuesta?', a: 'Los precios son flexibles: dependen de tu empresa, del alcance y del presupuesto que tengas. Te damos el precio cerrado y por escrito antes de empezar.' },
       { q: '¿Cuánto tarda?', a: 'Depende de la empresa y de lo que haya que revisar. Te damos el plazo por escrito junto con el presupuesto.' },
     ],
   },
@@ -113,23 +113,23 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
-    photoAlt: 'Armarios de servidores en la oscuridad, con luces azules, verdes y rojas',
+    photoAlt: 'Un chip gráfico de Nvidia sobre su placa, en blanco y negro',
     name: 'Pack AI',
-    title: 'Pack AI: consultoría de IA y asistentes con los documentos de tu empresa',
+    title: 'Pack AI: soluciones de IA a medida para tu empresa',
     description:
-      'Un cerebro de empresa que responde con tus documentos, asistentes y agentes de IA y formación para el equipo. La IA trabaja con las reglas que pones tú.',
-    hook: 'La IA trabajando con tus documentos y tus reglas.',
-    row: 'Un cerebro de empresa que responde con los documentos de tu empresa, y asistentes que trabajan dentro de las reglas que pones tú.',
+      'Te ayudamos a incorporar la IA en tu empresa con productos a medida como AI Brain, asistentes, automatizaciones y formación para tu equipo.',
+    hook: 'IA a medida para tu empresa, con tus reglas.',
+    row: 'Te ayudamos a incorporar la IA en tu empresa con productos a medida, como AI Brain, y formamos a tu equipo para trabajar con ellos.',
     intro:
-      'Nuestra pieza principal es el cerebro de empresa. Reúne documentos, procesos y lo que sabe tu equipo, para que cualquiera encuentre la respuesta en segundos.',
+      'Nuestro producto estrella es AI Brain. Reúne documentos, procesos y lo que sabe tu equipo, para que cualquiera encuentre la respuesta en segundos.',
     forWho: 'Empresas que ya han probado la IA y quieren usarla en el trabajo de cada día.',
     includesLabel: 'Qué puede incluir',
     includes: [
-      'Cerebro de empresa con tus documentos, procesos y conocimiento interno.',
+      'Productos de IA a medida para los procesos de tu empresa.',
+      'AI Brain, con tus documentos, procesos y conocimiento interno.',
       'Asistentes y agentes para atención al cliente, ventas o tareas internas.',
-      'Automatizaciones con IA.',
-      'IA dentro de las herramientas que ya usas.',
-      'Formación para el equipo.',
+      'Automatizaciones con IA dentro de las herramientas que ya usas.',
+      'Formación para que tu equipo trabaje con IA y sepa revisar lo que hace.',
       'Los primeros meses de asesoramiento y mantenimiento.',
     ],
     control:
@@ -139,7 +139,7 @@ export const PACKS: Pack[] = [
         q: '¿Qué pasa si la IA se equivoca?',
         a: 'Las acciones con consecuencias pasan por una persona antes de ejecutarse, y cada respuesta enlaza el documento del que sale.',
       },
-      { q: '¿Necesitamos saber de IA?', a: 'No. La formación del pack está pensada para equipos que empiezan.' },
+      { q: '¿Necesitamos saber de IA?', a: 'No. Formamos a tu equipo para que trabaje con IA y sepa revisar lo que hace, aunque empiece de cero.' },
     ],
   },
 ];
@@ -160,15 +160,15 @@ export const SCOPE_LINE =
 export const HOME_FAQ: Faq[] = [
   {
     q: '¿Cuánto cuesta un proyecto?',
-    a: 'No publicamos precios porque cada empresa es distinta. Te damos el alcance y el presupuesto por escrito antes de empezar.',
+    a: 'Los precios son flexibles: dependen de tu empresa, del alcance del proyecto y del presupuesto que tengas. Te damos el alcance y el precio por escrito antes de empezar.',
   },
   {
     q: '¿Trabajáis en remoto?',
     a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
   },
   {
-    q: '¿Qué es un cerebro de empresa?',
-    a: 'Un sistema de IA que reúne los documentos, procesos y conocimiento de tu empresa, para que tu equipo encuentre la respuesta en segundos. Es la pieza principal del Pack AI.',
+    q: '¿Qué es AI Brain?',
+    a: 'Es nuestro producto estrella: un sistema de IA que reúne los documentos, procesos y conocimiento de tu empresa, para que tu equipo encuentre la respuesta en segundos. Va dentro del Pack AI.',
   },
   {
     q: '¿Qué pasa cuando termina el proyecto?',

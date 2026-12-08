@@ -2,19 +2,19 @@
 
 > Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto, en español y en inglés, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev
 
-Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro de empresa: un sistema que responde con los documentos y procesos de la empresa.
+Kumi Works lo lleva Marc Mayol, ingeniero de IA. Su producto estrella es AI Brain, un sistema de IA que responde con los documentos y procesos de la empresa.
 
 ## Servicios
 
 - [Pack Insight](https://kumiworks.dev/servicios/insight.md): diagnóstico y plan por fases, por escrito, de qué automatizar con tecnología e IA.
 - [Pack Launch](https://kumiworks.dev/servicios/launch.md): webs a medida, WordPress y apps sencillas para Android e iOS.
 - [Pack Build](https://kumiworks.dev/servicios/build.md): software a medida, herramientas internas, CRM y paneles conectados con lo que ya usa la empresa.
-- [Pack AI](https://kumiworks.dev/servicios/ai.md): cerebro de empresa, asistentes y agentes de IA, automatizaciones y formación.
+- [Pack AI](https://kumiworks.dev/servicios/ai.md): soluciones de IA a medida, con AI Brain, asistentes y agentes, automatizaciones y formación del equipo.
 
 ## Método y blog
 
 - [Cómo trabajamos](https://kumiworks.dev/metodo.md): los cuatro pasos de cada proyecto, cómo usamos la IA y qué pasa después de la entrega.
-- [Qué es un cerebro de empresa y cuándo le compensa a una pyme](https://kumiworks.dev/blog/cerebro-de-empresa.md)
+- [Qué es AI Brain y cuándo le compensa a una pyme](https://kumiworks.dev/blog/ai-brain.md)
 - [Antes de meter IA en tu empresa: por qué empezar por un diagnóstico](https://kumiworks.dev/blog/diagnostico-antes-de-ia.md)
 - [Siete preguntas antes de encargar una web o una app](https://kumiworks.dev/blog/preguntas-antes-de-encargar-una-web.md)
 
@@ -28,7 +28,7 @@ Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro d
 - [Home](https://kumiworks.dev/en/index.md): Kumi Works builds websites, apps, internal tools and AI systems for businesses, working remotely in English and Spanish.
 - [Services](https://kumiworks.dev/en/services.md): the four packs (Insight, Launch, Build and AI).
 - [How we work](https://kumiworks.dev/en/method.md): the four steps of every project, how we use AI and what happens after delivery.
-- [What a company brain is and when it pays off for a small business](https://kumiworks.dev/en/blog/company-brain.md)
+- [What AI Brain is and when it pays off for a small business](https://kumiworks.dev/en/blog/ai-brain.md)
 - [Before bringing AI into your business: why start with an audit](https://kumiworks.dev/en/blog/audit-before-ai.md)
 - [Seven questions to ask before commissioning a website or an app](https://kumiworks.dev/en/blog/questions-before-hiring-a-website.md)
 - [Contact](https://kumiworks.dev/en/contact): form and email hola@kumiworks.dev. Reply within 48 hours.

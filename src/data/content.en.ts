@@ -38,19 +38,19 @@ export const METHOD = {
 
 export const POSTS: Post[] = [
   {
-    slug: 'company-brain',
-    title: 'What a company brain is and when it pays off for a small business',
+    slug: 'ai-brain',
+    title: 'What AI Brain is and when it pays off for a small business',
     description:
-      'A company brain is an AI system that answers from your company’s documents. What it is, how it differs from ChatGPT and when it is worth setting up.',
+      'AI Brain is our AI system that answers from your company’s documents. What it is, how it differs from ChatGPT and when it is worth setting up.',
     published: '2026-12-07',
     updated: '2026-12-08',
-    lead: 'A company brain is an AI system that answers your team’s questions using your company’s documents: manuals, procedures, price lists, contracts and replies already sent to customers. Every answer links to the document it comes from, so anyone can check it.',
+    lead: 'AI Brain is our AI system that answers your team’s questions using your company’s documents: manuals, procedures, price lists, contracts and replies already sent to customers. Every answer links to the document it comes from, so anyone can check it.',
     sections: [
       {
         h: 'How it differs from ChatGPT',
         p: [
           'ChatGPT answers with what it learned from the internet. It does not know your prices, your returns procedure or what you agreed with a supplier last year.',
-          'A company brain searches your documents first and answers only with what it finds there. If it finds nothing, it says it does not know instead of making something up.',
+          'AI Brain searches your documents first and answers only with what it finds there. If it finds nothing, it says it does not know instead of making something up.',
         ],
       },
       {
@@ -86,7 +86,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    cta: { text: 'The company brain is the core of Pack AI.', href: '/en/services/ai', label: 'See Pack AI' },
+    cta: { text: 'AI Brain is our flagship product and comes with Pack AI.', href: '/en/services/ai', label: 'See Pack AI' },
   },
   {
     slug: 'audit-before-ai',

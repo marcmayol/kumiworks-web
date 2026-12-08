@@ -24,8 +24,8 @@ const copy = {
     packs: 'Cuatro packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
-      'El cerebro de empresa contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada respuesta y espera tu aprobación antes de actuar.',
-    brainLink: 'Qué es un cerebro de empresa',
+      'Nuestro producto estrella contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada respuesta y espera tu aprobación antes de actuar.',
+    brainLink: 'Qué es AI Brain',
     faq: 'Preguntas frecuentes.',
     method: 'Cómo trabajamos.',
     kumi: 'Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.',
@@ -45,8 +45,8 @@ const copy = {
     packs: 'Four packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
-      'The company brain answers your team using your manuals, price lists and procedures, shows where each answer comes from and waits for your approval before it acts.',
-    brainLink: 'What a company brain is',
+      'Our flagship product answers your team using your manuals, price lists and procedures, shows where each answer comes from and waits for your approval before it acts.',
+    brainLink: 'What AI Brain is',
     faq: 'Frequently asked questions.',
     method: 'How we work.',
     kumi: 'Kumi (組) means “team” in Japanese. Three parties work on every project: your business, us and the AI. You set the rules, we build, and the AI works within them.',
@@ -121,7 +121,8 @@ const schema = [
 
   <section class="section wrap brain" aria-labelledby="brain-title">
     <div class="brain-text reveal">
-      <h2 id="brain-title">{copy.brainH}</h2>
+      <h2 id="brain-title">AI Brain</h2>
+      <p class="brain-sub">{copy.brainH}</p>
       <p class="lead">{copy.brainP}</p>
       <a class="link" href={postPath(lang, POSTS[0].slug)}>{copy.brainLink}</a>
     </div>
@@ -251,6 +252,13 @@ const schema = [
 
   .brain h2 {
     font-size: var(--step-3);
+    color: var(--accent);
+  }
+
+  .brain-sub {
+    font-size: var(--step-2);
+    line-height: 1.15;
+    margin-top: -12px;
   }
 
   .faq-home {
