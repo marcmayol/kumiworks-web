@@ -6,12 +6,12 @@ export const DESCRIPTION =
 export const PACKS: Pack[] = [
   {
     slug: 'insight',
-    photoAlt: 'An antique brass microscope on a black background',
+    photoAlt: 'An open diary on a wooden table, with coloured pencils and a pair of glasses',
     name: 'Pack Insight',
     title: 'Pack Insight: technology audit and AI roadmap for your business',
     description:
       'We look at how your business works and give you a written, phased plan with the technology and AI improvements that save you the most time.',
-    hook: 'Know where to invest before you spend.',
+    hook: 'Know where you stand and what to do next.',
     row: 'We review how your business works and give you a written, phased plan with what to automate first.',
     forWho: 'Businesses that lose hours to repetitive tasks and do not know where to start.',
     includesLabel: 'What it includes',
@@ -19,7 +19,7 @@ export const PACKS: Pack[] = [
       'A first meeting to understand your business and what you want to achieve.',
       'A review of your tools, processes and data.',
       'The tasks that can be automated, with or without AI.',
-      'A written plan in phases, ordered by impact.',
+      'A written plan in phases, ordered by impact and free of jargon.',
       'A final session to walk you through the plan and answer questions.',
     ],
     faq: [
@@ -32,22 +32,23 @@ export const PACKS: Pack[] = [
     ],
   },
   {
-    slug: 'launch',
-    photoAlt: 'A hand holding a phone over a notebook, next to an open laptop',
-    name: 'Pack Launch',
-    title: 'Pack Launch: web design, WordPress and apps for businesses',
+    slug: 'build',
+    photoAlt: 'A white desk with a monitor, a small decorative tree and flowers, in a bright office',
+    name: 'Pack Build',
+    title: 'Pack Build: websites, apps and custom software for businesses',
     description:
-      'Custom websites, WordPress and simple apps for Android and iOS. Fast, mobile-friendly, with basic SEO and training so you can run them yourself.',
-    hook: 'A website or app you can run yourself.',
-    row: 'Your website, your WordPress or a simple Android and iOS app, with basic SEO and training so you can run it yourself.',
-    forWho: 'Businesses that need their first website or app, or want to replace the one they have.',
+      'Websites, WordPress, Android and iOS apps and custom internal tools, connected to what your business already uses. With basic SEO and training.',
+    hook: 'Build or connect what you are missing.',
+    row: 'Websites, apps and custom tools, connected to what your business already uses, with training so you can run them yourself.',
+    forWho: 'Businesses that need a website or an app, or have their own processes that no off-the-shelf tool handles well.',
     includesLabel: 'What it includes',
     includes: [
-      'Custom design with your brand.',
-      'A mobile-friendly website, or an app for Android and iOS.',
-      'Basic SEO so people find you on Google.',
-      'Contact form, legal pages and analytics.',
-      'Training so you can change the content yourself.',
+      'Requirements analysis and custom design with your brand.',
+      'Mobile-friendly websites and WordPress, with basic SEO so people find you on Google.',
+      'Android and iOS apps, internal tools, CRMs and dashboards.',
+      'Connection to what your business already uses: APIs, CRM, ERP or spreadsheets.',
+      'Automation of repetitive tasks and migration of old systems.',
+      'Testing, launch and training so you can change the content yourself.',
       'The first months of maintenance and support.',
     ],
     faq: [
@@ -55,44 +56,17 @@ export const PACKS: Pack[] = [
         q: 'Custom website or WordPress?',
         a: 'WordPress if you will publish often and want to edit it yourself. Custom if you want speed and a design that does not look like anyone else’s.',
       },
-      { q: 'Can I change the text myself?', a: 'Yes. We show you how during the training.' },
-      {
-        q: 'What happens when the support months end?',
-        a: 'You continue with a monthly maintenance fee, or you take the website and run it yourself.',
-      },
-    ],
-  },
-  {
-    slug: 'build',
-    photoAlt: 'Blue and grey network cables plugged into a switch',
-    name: 'Pack Build',
-    title: 'Pack Build: custom software development for businesses',
-    description:
-      'Internal tools, CRMs, dashboards and custom apps, connected to your ERP, your APIs or your spreadsheets.',
-    hook: 'Custom tools that connect to what you already use.',
-    row: 'Internal tools, CRMs, dashboards and custom apps, connected to what your business already uses.',
-    forWho: 'Businesses with their own processes that no off-the-shelf tool handles well.',
-    includesLabel: 'What it includes',
-    includes: [
-      'Requirements analysis and solution design.',
-      'Development of the website, app or internal tool.',
-      'Connection to what your business already uses: APIs, CRM, ERP or spreadsheets.',
-      'Automation of repetitive tasks.',
-      'Testing, launch and team training.',
-      'The first months of maintenance and support.',
-    ],
-    faq: [
       { q: 'Do we have to drop the tools we use?', a: 'No. We connect the new tool to the ones you already have.' },
       { q: 'Who owns the code?', a: 'You do. The code we write for your business belongs to your business.' },
       {
-        q: 'How do I know how the project is going?',
-        a: 'We show you progress at the end of each phase and you decide the next step with us.',
+        q: 'What happens when the support months end?',
+        a: 'You continue with a monthly maintenance fee, or you take the code and run it yourselves.',
       },
     ],
   },
   {
     slug: 'ai',
-    photoAlt: 'An Nvidia graphics chip on its board, in black and white',
+    photoAlt: 'A person writing in a notebook next to a laptop, seen from above',
     name: 'Pack AI',
     title: 'Pack AI: custom AI solutions for your business',
     description:
@@ -131,7 +105,7 @@ export const STEPS = [
 ];
 
 export const MAINTENANCE =
-  'Every pack includes the first months of maintenance and support. After that you can continue with a monthly fee, if it suits you.';
+  'The Build and AI packs include the first months of maintenance and support. After that you can continue with a monthly fee, if it suits you.';
 
 export const SCOPE_LINE =
   'Every business is different, so you get the scope and the quote in writing before we start.';
@@ -151,7 +125,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: 'What happens when the project ends?',
-    a: 'In the Launch, Build and AI packs, the first months of maintenance and support are included. After that you can continue with a monthly fee.',
+    a: 'In the Build and AI packs, the first months of maintenance and support are included. After that you can continue with a monthly fee.',
   },
   {
     q: 'Who owns what you build?',

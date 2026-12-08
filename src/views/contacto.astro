@@ -116,7 +116,7 @@ const schema = [
       </div>
       <div class="field">
         <label for="pack">{copy.pack}</label>
-        <select id="pack" name="pack" toolparamdescription={lang === 'en' ? 'Pack of interest: insight, launch, build or ai (optional)' : 'Pack que interesa: insight, launch, build o ai (opcional)'}>
+        <select id="pack" name="pack" toolparamdescription={lang === 'en' ? 'Pack of interest: insight, build or ai (optional)' : 'Pack que interesa: insight, build o ai (opcional)'}>
           <option value="">{copy.unsure}</option>
           {PACKS.map((p) => <option value={p.slug}>{p.name}</option>)}
         </select>

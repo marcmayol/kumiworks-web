@@ -183,6 +183,6 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    cta: { text: 'With Pack Launch, all of this is in writing.', href: '/en/services/launch', label: 'See Pack Launch' },
+    cta: { text: 'With Pack Build, all of this is in writing.', href: '/en/services/build', label: 'See Pack Build' },
   },
 ];
