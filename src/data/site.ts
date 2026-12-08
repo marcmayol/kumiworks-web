@@ -133,7 +133,7 @@ export const SCOPE_LINE =
 export const HOME_FAQ: Faq[] = [
   {
     q: '¿Cuánto cuesta un proyecto?',
-    a: 'Los precios son flexibles: dependen de tu empresa, del alcance del proyecto y del presupuesto que tengas. Te damos el alcance y el precio por escrito antes de empezar.',
+    a: 'Los precios son flexibles y dependen de tu empresa, del alcance del proyecto y del presupuesto que tengas. Te damos el alcance y el precio por escrito antes de empezar.',
   },
   {
     q: '¿Trabajáis en remoto?',
@@ -141,7 +141,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: '¿Qué es AI Brain?',
-    a: 'Es nuestro producto estrella: un sistema de IA que reúne los documentos, procesos y conocimiento de tu empresa, para que tu equipo encuentre la respuesta en segundos. Va dentro del Pack AI.',
+    a: 'Es nuestro producto estrella, un sistema de IA que reúne los documentos, procesos y conocimiento de tu empresa, para que tu equipo encuentre la respuesta en segundos. Va dentro del Pack AI.',
   },
   {
     q: '¿Qué pasa cuando termina el proyecto?',
@@ -213,7 +213,7 @@ export const SERVICES = {
   promisesTitle: 'En todos los proyectos.',
   promises: [
     { name: 'Alcance y precio por escrito', text: 'Antes de empezar sabes qué entra, qué queda fuera, cuánto cuesta y cuánto tarda.' },
-    { name: 'Hablas con quien lo hace', text: 'Sin comerciales por medio. La persona de la primera reunión es la que diseña y programa.' },
+    { name: 'Hablas con quien lo hace', text: 'La persona de la primera reunión es la que diseña y programa, sin comerciales por medio.' },
     { name: 'El código es tuyo', text: 'Lo que hacemos para tu empresa es de tu empresa. Si un día cambias de proveedor, te lo llevas.' },
     { name: 'Avances en cada fase', text: 'Trabajamos en fases cortas y al final de cada una ves algo que funciona.' },
     { name: 'IA con reglas', text: 'La IA actúa dentro de las reglas que pones tú, y lo importante pasa por una persona.' },

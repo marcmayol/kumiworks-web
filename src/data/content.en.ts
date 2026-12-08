@@ -121,7 +121,7 @@ export const POSTS: Post[] = [
         h: 'What you get with Pack Diagnosis',
         list: [
           'A first meeting to understand your business and what you want to achieve.',
-          'A review of your tools, processes and data.',
+          'A review of your website, your Google ranking, your tools and your processes.',
           'The tasks that can be automated, with or without AI.',
           'A written plan in phases, ordered by impact.',
           'A final session to walk you through the plan and answer questions.',
@@ -149,7 +149,7 @@ export const POSTS: Post[] = [
       {
         h: '2. What does the quote include and what does it leave out?',
         p: [
-          'Ask for the scope in writing: which pages or screens, which features, what timeline and what is left out. Whatever is not written down tends to end in an argument.',
+          'Ask for the scope in writing: which pages or screens, which features, what timeline and what is left out. If something is not written down, it is hard to claim it later.',
         ],
       },
       {

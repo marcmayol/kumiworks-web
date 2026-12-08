@@ -107,7 +107,7 @@ export const SCOPE_LINE =
 export const HOME_FAQ: Faq[] = [
   {
     q: 'How much does a project cost?',
-    a: 'Prices are flexible: they depend on your business, the scope of the project and your budget. You get the scope and the price in writing before we start.',
+    a: 'Prices are flexible and depend on your business, the scope of the project and your budget. You get the scope and the price in writing before we start.',
   },
   {
     q: 'Do you work remotely?',
@@ -115,7 +115,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: 'What is AI Brain?',
-    a: 'It is our flagship product: an AI system that brings together your company’s documents, processes and knowledge, so your team finds the answer in seconds. It comes with Pack AI.',
+    a: 'It is our flagship product, an AI system that brings together your company’s documents, processes and knowledge, so your team finds the answer in seconds. It comes with Pack AI.',
   },
   {
     q: 'What happens when the project ends?',
@@ -186,7 +186,7 @@ export const SERVICES = {
   promisesTitle: 'On every project.',
   promises: [
     { name: 'Scope and price in writing', text: 'Before we start you know what is in, what is out, what it costs and how long it takes.' },
-    { name: 'You talk to the person who builds it', text: 'No salespeople in between. The person in the first meeting is the one who designs and codes.' },
+    { name: 'You talk to the person who builds it', text: 'The person in the first meeting is the one who designs and codes, with no salespeople in between.' },
     { name: 'The code is yours', text: 'What we build for your business belongs to your business. If you ever change provider, you take it with you.' },
     { name: 'Progress at every phase', text: 'We work in short phases, and at the end of each one you see something that works.' },
     { name: 'AI with rules', text: 'AI acts within the rules you set, and anything that matters goes through a person.' },
