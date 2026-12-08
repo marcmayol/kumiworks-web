@@ -9,6 +9,8 @@ export default defineConfig({
     '/blog/cerebro-de-empresa': '/blog/ai-brain',
     '/en/blog/company-brain': '/en/blog/ai-brain',
     '/servicios/launch': '/servicios/build',
+    '/servicios/insight': '/servicios/diagnosis',
+    '/en/services/insight': '/en/services/diagnosis',
     '/en/services/launch': '/en/services/build',
   },
   integrations: [sitemap()],

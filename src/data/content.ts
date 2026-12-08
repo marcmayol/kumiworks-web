@@ -79,7 +79,7 @@ export const POSTS: Post[] = [
         h: 'Cuándo no compensa todavía',
         p: [
           'Si la empresa tiene pocos documentos y tu equipo sabe dónde está cada uno, bastan un buscador y unas carpetas ordenadas.',
-          'Si los procesos no están escritos en ningún sitio, la IA no tiene de dónde sacar las respuestas. Antes hay que escribirlos. Eso es lo primero que revisamos en el Pack Insight.',
+          'Si los procesos no están escritos en ningún sitio, la IA no tiene de dónde sacar las respuestas. Antes hay que escribirlos. Eso es lo primero que revisamos en el Pack Diagnóstico.',
         ],
       },
       {
@@ -130,7 +130,7 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        h: 'Qué te entregamos en el Pack Insight',
+        h: 'Qué te entregamos en el Pack Diagnóstico',
         list: [
           'Una reunión inicial para entender tu negocio y lo que quieres conseguir.',
           'La revisión de tus herramientas, procesos y datos.',
@@ -141,7 +141,7 @@ export const POSTS: Post[] = [
         p: ['El plan es tuyo y puedes ejecutarlo con quien quieras.'],
       },
     ],
-    cta: { text: 'Si quieres el diagnóstico hecho por nosotros:', href: '/servicios/insight', label: 'Ver el Pack Insight' },
+    cta: { text: 'Si quieres el diagnóstico hecho por nosotros:', href: '/servicios/diagnosis', label: 'Ver el Pack Diagnóstico' },
   },
   {
     slug: 'preguntas-antes-de-encargar-una-web',

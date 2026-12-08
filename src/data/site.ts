@@ -14,7 +14,7 @@ export const DESCRIPTION =
 export type Faq = { q: string; a: string };
 
 export type Pack = {
-  slug: 'insight' | 'build' | 'ai';
+  slug: 'diagnosis' | 'build' | 'ai';
   photoAlt: string;
   name: string;
   title: string;
@@ -31,27 +31,27 @@ export type Pack = {
 
 export const PACKS: Pack[] = [
   {
-    slug: 'insight',
+    slug: 'diagnosis',
     photoAlt: 'Una agenda abierta sobre una mesa de madera, con lápices de colores y unas gafas',
-    name: 'Pack Insight',
-    title: 'Pack Insight: diagnóstico tecnológico y plan de IA para tu empresa',
+    name: 'Pack Diagnóstico',
+    title: 'Pack Diagnóstico: revisamos tu empresa y te decimos qué mejorar',
     description:
-      'Analizamos cómo trabaja tu empresa y te entregamos por escrito un plan por fases con las mejoras de tecnología e IA que más tiempo te ahorran.',
+      'Miramos cómo trabaja tu empresa, encontramos dónde se pierde tiempo y te damos un plan por escrito con lo que conviene hacer primero, con IA o sin ella.',
     hook: 'Saber dónde estás y qué conviene hacer.',
-    row: 'Revisamos cómo trabaja tu empresa y te damos un plan por fases, por escrito, con lo que conviene automatizar primero.',
-    forWho: 'Empresas que notan que pierden horas en tareas repetidas y no saben por dónde empezar.',
+    row: 'Miramos cómo trabajáis y te decimos, por escrito, qué conviene hacer primero.',
+    forWho: 'Empresas que pierden horas en tareas repetidas y no saben por dónde empezar.',
     includesLabel: 'Qué incluye',
     includes: [
-      'Una reunión inicial para entender tu negocio y lo que quieres conseguir.',
-      'Revisión de tus herramientas, procesos y datos.',
-      'Las tareas que se pueden automatizar, con IA o sin ella.',
-      'Un plan por fases, ordenado por impacto, por escrito y sin jerga.',
-      'Una sesión final para explicarte el plan y resolver dudas.',
+      'Una reunión para conocer tu negocio.',
+      'Revisión de tus herramientas y de cómo trabajáis.',
+      'Las tareas manuales y los puntos donde se pierde tiempo.',
+      'Un plan por fases, por escrito y sin jerga.',
+      'Una sesión para explicártelo y resolver dudas.',
     ],
     faq: [
       { q: '¿Me obliga a contrataros después?', a: 'No. El plan es tuyo y puedes ejecutarlo con quien quieras.' },
-      { q: '¿Cuánto cuesta?', a: 'Los precios son flexibles: dependen de tu empresa, del alcance y del presupuesto que tengas. Te damos el precio cerrado y por escrito antes de empezar.' },
-      { q: '¿Cuánto tarda?', a: 'Depende de la empresa y de lo que haya que revisar. Te damos el plazo por escrito junto con el presupuesto.' },
+      { q: '¿Cuánto cuesta?', a: 'Depende de tu empresa, del alcance y de tu presupuesto. Te damos el precio cerrado antes de empezar.' },
+      { q: '¿Cuánto tarda?', a: 'Depende de lo que haya que revisar. Te damos el plazo junto con el presupuesto.' },
     ],
   },
   {
@@ -60,31 +60,28 @@ export const PACKS: Pack[] = [
     name: 'Pack Build',
     title: 'Pack Build: webs, apps y software a medida para empresas',
     description:
-      'Webs, WordPress, apps para Android e iOS y herramientas internas a medida, conectadas con lo que ya usa tu empresa. Con SEO básico y formación.',
+      'Hacemos tu web, tu app o la herramienta que te falta, y la conectamos con lo que ya usas. Al terminar te enseñamos a manejarla.',
     hook: 'Construir o conectar lo que te falta.',
-    row: 'Webs, apps y herramientas a medida, conectadas con lo que ya usa tu empresa, y formación para que las gestiones tú.',
-    forWho: 'Empresas que necesitan una web o una app, o que tienen procesos propios que ninguna herramienta genérica resuelve bien.',
+    row: 'Hacemos tu web, tu app o la herramienta que te falta, y la conectamos con lo que ya usas.',
+    forWho: 'Empresas que necesitan una web o una app, o un programa hecho a su manera de trabajar.',
     includesLabel: 'Qué incluye',
     includes: [
-      'Análisis de requisitos y diseño a medida con tu marca.',
-      'Webs y WordPress adaptados al móvil, con SEO básico para que te encuentren en Google.',
-      'Apps para Android e iOS, herramientas internas, CRM y paneles de gestión.',
-      'Conexión con lo que ya usa tu empresa: APIs, CRM, ERP u hojas de cálculo.',
-      'Automatización de tareas repetidas y migración de sistemas antiguos.',
-      'Pruebas, puesta en marcha y formación para que cambies tú los contenidos.',
+      'Webs y WordPress que se ven bien en el móvil y están preparadas para Google.',
+      'Apps para Android e iOS.',
+      'Herramientas internas: CRM, paneles o gestión de pedidos.',
+      'Conexión con lo que ya usas: tu ERP, tu CRM o tus hojas de cálculo.',
+      'Pasar sistemas antiguos a uno actual.',
+      'Formación para que lo manejes tú.',
       'Los primeros meses de mantenimiento y soporte.',
     ],
     faq: [
       {
         q: '¿Web a medida o WordPress?',
-        a: 'WordPress si vas a publicar a menudo y quieres editarlo tú. A medida si buscas velocidad y un diseño que no se parezca a otro.',
+        a: 'WordPress si vas a publicar a menudo y quieres editarla tú. A medida si quieres más velocidad y un diseño propio.',
       },
       { q: '¿Tenemos que dejar las herramientas que usamos?', a: 'No. Conectamos lo nuevo con lo que ya tenéis.' },
       { q: '¿De quién es el código?', a: 'Vuestro. El código que escribimos para tu empresa es de tu empresa.' },
-      {
-        q: '¿Qué pasa cuando acaban los meses de soporte?',
-        a: 'Sigues con una cuota mensual de mantenimiento, o te quedas el código y lo lleváis vosotros.',
-      },
+      { q: '¿Qué pasa cuando acaban los meses de soporte?', a: 'Sigues con una cuota mensual o te quedas el código y lo lleváis vosotros.' },
     ],
   },
   {

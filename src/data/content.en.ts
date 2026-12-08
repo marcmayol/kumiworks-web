@@ -67,7 +67,7 @@ export const POSTS: Post[] = [
         h: 'When it does not pay off yet',
         p: [
           'If the business has few documents and your team knows where each one is, a search box and tidy folders are enough.',
-          'If processes are not written down anywhere, the AI has nowhere to get answers from. They need writing first. That is the first thing we review in Pack Insight.',
+          'If processes are not written down anywhere, the AI has nowhere to get answers from. They need writing first. That is the first thing we review in Pack Diagnosis.',
         ],
       },
       {
@@ -118,7 +118,7 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        h: 'What you get with Pack Insight',
+        h: 'What you get with Pack Diagnosis',
         list: [
           'A first meeting to understand your business and what you want to achieve.',
           'A review of your tools, processes and data.',
@@ -129,7 +129,7 @@ export const POSTS: Post[] = [
         p: ['The plan is yours and you can carry it out with anyone you like.'],
       },
     ],
-    cta: { text: 'If you want us to do the audit for you:', href: '/en/services/insight', label: 'See Pack Insight' },
+    cta: { text: 'If you want us to do the audit for you:', href: '/en/services/diagnosis', label: 'See Pack Diagnosis' },
   },
   {
     slug: 'questions-before-hiring-a-website',
