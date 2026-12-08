@@ -8,6 +8,8 @@ export default defineConfig({
   redirects: {
     '/blog/cerebro-de-empresa': '/blog/ai-brain',
     '/en/blog/company-brain': '/en/blog/ai-brain',
+    '/servicios/launch': '/servicios/build',
+    '/en/services/launch': '/en/services/build',
   },
   integrations: [sitemap()],
 });

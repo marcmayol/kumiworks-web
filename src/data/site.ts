@@ -12,7 +12,7 @@ export const DESCRIPTION =
 export type Faq = { q: string; a: string };
 
 export type Pack = {
-  slug: 'insight' | 'launch' | 'build' | 'ai';
+  slug: 'insight' | 'build' | 'ai';
   photoAlt: string;
   name: string;
   title: string;
@@ -30,12 +30,12 @@ export type Pack = {
 export const PACKS: Pack[] = [
   {
     slug: 'insight',
-    photoAlt: 'Un microscopio antiguo de latón sobre fondo negro',
+    photoAlt: 'Una agenda abierta sobre una mesa de madera, con lápices de colores y unas gafas',
     name: 'Pack Insight',
     title: 'Pack Insight: diagnóstico tecnológico y plan de IA para tu empresa',
     description:
       'Analizamos cómo trabaja tu empresa y te entregamos por escrito un plan por fases con las mejoras de tecnología e IA que más tiempo te ahorran.',
-    hook: 'Saber dónde invertir antes de gastar.',
+    hook: 'Saber dónde estás y qué conviene hacer.',
     row: 'Revisamos cómo trabaja tu empresa y te damos un plan por fases, por escrito, con lo que conviene automatizar primero.',
     forWho: 'Empresas que notan que pierden horas en tareas repetidas y no saben por dónde empezar.',
     includesLabel: 'Qué incluye',
@@ -43,7 +43,7 @@ export const PACKS: Pack[] = [
       'Una reunión inicial para entender tu negocio y lo que quieres conseguir.',
       'Revisión de tus herramientas, procesos y datos.',
       'Las tareas que se pueden automatizar, con IA o sin ella.',
-      'Un plan por fases, ordenado por impacto, por escrito.',
+      'Un plan por fases, ordenado por impacto, por escrito y sin jerga.',
       'Una sesión final para explicarte el plan y resolver dudas.',
     ],
     faq: [
@@ -53,22 +53,23 @@ export const PACKS: Pack[] = [
     ],
   },
   {
-    slug: 'launch',
-    photoAlt: 'Una mano sujeta un móvil sobre una libreta, con un portátil abierto al lado',
-    name: 'Pack Launch',
-    title: 'Pack Launch: diseño web, WordPress y apps para empresas',
+    slug: 'build',
+    photoAlt: 'Un escritorio blanco con un monitor, un pequeño árbol decorativo y flores, en una oficina luminosa',
+    name: 'Pack Build',
+    title: 'Pack Build: webs, apps y software a medida para empresas',
     description:
-      'Webs a medida, WordPress y apps sencillas para Android e iOS. Rápidas, adaptadas al móvil, con SEO básico y formación para que las gestiones tú.',
-    hook: 'Una web o una app que puedes gestionar tú.',
-    row: 'Tu web, tu WordPress o una app sencilla para Android e iOS, con SEO básico y formación para que la gestiones tú.',
-    forWho: 'Negocios que necesitan su primera web o app, o renovar la que tienen.',
+      'Webs, WordPress, apps para Android e iOS y herramientas internas a medida, conectadas con lo que ya usa tu empresa. Con SEO básico y formación.',
+    hook: 'Construir o conectar lo que te falta.',
+    row: 'Webs, apps y herramientas a medida, conectadas con lo que ya usa tu empresa, y formación para que las gestiones tú.',
+    forWho: 'Empresas que necesitan una web o una app, o que tienen procesos propios que ninguna herramienta genérica resuelve bien.',
     includesLabel: 'Qué incluye',
     includes: [
-      'Diseño a medida con tu marca.',
-      'Web adaptada al móvil, o app para Android e iOS.',
-      'SEO básico para que te encuentren en Google.',
-      'Formulario de contacto, textos legales y analítica.',
-      'Formación para que cambies tú los contenidos.',
+      'Análisis de requisitos y diseño a medida con tu marca.',
+      'Webs y WordPress adaptados al móvil, con SEO básico para que te encuentren en Google.',
+      'Apps para Android e iOS, herramientas internas, CRM y paneles de gestión.',
+      'Conexión con lo que ya usa tu empresa: APIs, CRM, ERP u hojas de cálculo.',
+      'Automatización de tareas repetidas y migración de sistemas antiguos.',
+      'Pruebas, puesta en marcha y formación para que cambies tú los contenidos.',
       'Los primeros meses de mantenimiento y soporte.',
     ],
     faq: [
@@ -76,44 +77,17 @@ export const PACKS: Pack[] = [
         q: '¿Web a medida o WordPress?',
         a: 'WordPress si vas a publicar a menudo y quieres editarlo tú. A medida si buscas velocidad y un diseño que no se parezca a otro.',
       },
-      { q: '¿Podré cambiar los textos yo?', a: 'Sí. Te enseñamos a hacerlo en la formación.' },
-      {
-        q: '¿Qué pasa cuando acaban los meses de soporte?',
-        a: 'Sigues con una cuota mensual de mantenimiento, o te quedas la web y la llevas tú.',
-      },
-    ],
-  },
-  {
-    slug: 'build',
-    photoAlt: 'Cables de red azules y grises conectados a un switch',
-    name: 'Pack Build',
-    title: 'Pack Build: desarrollo de software a medida para empresas',
-    description:
-      'Herramientas internas, CRM, paneles de gestión y apps a medida, conectados con tu ERP, tus APIs u hojas de cálculo.',
-    hook: 'Herramientas a medida que se conectan con lo que ya usas.',
-    row: 'Herramientas internas, CRM, paneles y apps a medida, conectados con lo que ya usa tu empresa.',
-    forWho: 'Empresas con procesos propios que ninguna herramienta genérica resuelve bien.',
-    includesLabel: 'Qué incluye',
-    includes: [
-      'Análisis de requisitos y diseño de la solución.',
-      'Desarrollo de la web, la app o la herramienta interna.',
-      'Conexión con lo que ya usa tu empresa: APIs, CRM, ERP u hojas de cálculo.',
-      'Automatización de tareas repetidas.',
-      'Pruebas, puesta en marcha y formación al equipo.',
-      'Los primeros meses de mantenimiento y soporte.',
-    ],
-    faq: [
       { q: '¿Tenemos que dejar las herramientas que usamos?', a: 'No. Conectamos lo nuevo con lo que ya tenéis.' },
       { q: '¿De quién es el código?', a: 'Vuestro. El código que escribimos para tu empresa es de tu empresa.' },
       {
-        q: '¿Cómo sé cómo va el proyecto?',
-        a: 'Te enseñamos el avance al final de cada fase y decides con nosotros el siguiente paso.',
+        q: '¿Qué pasa cuando acaban los meses de soporte?',
+        a: 'Sigues con una cuota mensual de mantenimiento, o te quedas el código y lo lleváis vosotros.',
       },
     ],
   },
   {
     slug: 'ai',
-    photoAlt: 'Un chip gráfico de Nvidia sobre su placa, en blanco y negro',
+    photoAlt: 'Una persona escribe en una libreta junto a un portátil, vista desde arriba',
     name: 'Pack AI',
     title: 'Pack AI: soluciones de IA a medida para tu empresa',
     description:
@@ -152,7 +126,7 @@ export const STEPS = [
 ];
 
 export const MAINTENANCE =
-  'Cada pack incluye los primeros meses de mantenimiento y soporte. Después sigue con una cuota mensual, si te encaja.';
+  'Los packs Build y AI incluyen los primeros meses de mantenimiento y soporte. Después sigue con una cuota mensual, si te encaja.';
 
 export const SCOPE_LINE =
   'Cada empresa es distinta, así que te damos el alcance y el presupuesto por escrito antes de empezar.';
@@ -172,7 +146,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: '¿Qué pasa cuando termina el proyecto?',
-    a: 'En los packs Launch, Build y AI, los primeros meses de mantenimiento y soporte van incluidos. Después puedes seguir con una cuota mensual.',
+    a: 'En los packs Build y AI, los primeros meses de mantenimiento y soporte van incluidos. Después puedes seguir con una cuota mensual.',
   },
   {
     q: '¿De quién es lo que hacéis?',

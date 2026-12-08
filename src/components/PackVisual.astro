@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n';
 
 interface Props {
-  slug: 'insight' | 'launch' | 'build' | 'ai';
+  slug: 'insight' | 'build' | 'ai';
   lang?: Lang;
 }
 const { slug, lang = 'es' } = Astro.props;
@@ -12,7 +12,6 @@ const T = {
     tag: 'Ejemplo',
     labels: {
       insight: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
-      launch: 'Ejemplo de web en el móvil, junto al editor con el que cambias tú los textos.',
       build: 'Ejemplo de panel a medida con los pedidos que llegan de la web, el correo y el ERP.',
       ai: 'Ejemplo de AI Brain: responde una pregunta con la política de devoluciones y espera tu aprobación antes de enviar la respuesta.',
     },
@@ -26,10 +25,6 @@ const T = {
     noAi: 'Sin IA',
     withAi: 'Con IA',
     byImpact: 'Ordenado por impacto',
-    siteH: 'Tu negocio, en el móvil de tus clientes.',
-    book: 'Reservar',
-    field: 'Título de la portada',
-    save: 'Guardar',
     orders: 'Pedidos',
     sync: 'Conectado a tu ERP y tu hoja de cálculo',
     cols: ['Pedido', 'Llega por', 'Estado'],
@@ -49,7 +44,6 @@ const T = {
     tag: 'Example',
     labels: {
       insight: 'Example of a phased plan: three improvements ordered by impact, some with AI and some without.',
-      launch: 'Example of a website on a phone, next to the editor you use to change the text yourself.',
       build: 'Example of a custom dashboard with the orders that come in from the website, email and the ERP.',
       ai: 'Example of AI Brain: it answers a question from the returns policy and waits for your approval before sending the reply.',
     },
@@ -63,10 +57,6 @@ const T = {
     noAi: 'No AI',
     withAi: 'With AI',
     byImpact: 'Ordered by impact',
-    siteH: 'Your business, on your customers’ phones.',
-    book: 'Book now',
-    field: 'Home page title',
-    save: 'Save',
     orders: 'Orders',
     sync: 'Connected to your ERP and your spreadsheet',
     cols: ['Order', 'Comes from', 'Status'],
@@ -112,33 +102,6 @@ const rows = [
           ))}
         </ol>
         <p class="doc-foot">{T.byImpact}</p>
-      </div>
-    )
-  }
-
-  {
-    slug === 'launch' && (
-      <div class="launch" aria-hidden="true">
-        <div class="phone">
-          <div class="site">
-            <div class="site-nav">
-              <span class="site-logo" />
-              <span class="site-burger" />
-            </div>
-            <div class="site-hero">
-              <img src="/img/costa-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
-            </div>
-            <p class="site-h">{T.siteH}</p>
-            <span class="site-btn">{T.book}</span>
-            <span class="line" />
-            <span class="line short" />
-          </div>
-        </div>
-        <div class="card editor">
-          <p class="ed-label">{T.field}</p>
-          <p class="ed-field">{T.siteH}</p>
-          <span class="ed-save">{T.save}</span>
-        </div>
       </div>
     )
   }
@@ -303,117 +266,6 @@ const rows = [
     font-size: 0.8125rem;
   }
 
-  /* Launch */
-  .launch {
-    display: flex;
-    align-items: center;
-    gap: 0;
-  }
-
-  .phone {
-    width: 220px;
-    flex-shrink: 0;
-    padding: 8px;
-    border-radius: 32px;
-    background: var(--device);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-  }
-
-  .site {
-    display: grid;
-    gap: 12px;
-    padding: 16px 16px 20px;
-    border-radius: 24px;
-    background: var(--fg);
-    color: var(--bg);
-  }
-
-  .site-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .site-logo {
-    width: 48px;
-    height: 10px;
-    border-radius: 4px;
-    background: var(--bg);
-  }
-
-  .site-burger {
-    width: 16px;
-    height: 8px;
-    border-block: 2px solid var(--bg);
-  }
-
-  .site-hero img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 12px;
-  }
-
-  .site-h {
-    font-weight: 600;
-    font-size: 1.0625rem;
-    line-height: 1.15;
-  }
-
-  .site-btn {
-    justify-self: start;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: var(--accent);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .line {
-    height: 6px;
-    border-radius: 4px;
-    background: var(--ink-soft);
-  }
-
-  .line.short {
-    width: 60%;
-  }
-
-  .editor {
-    position: relative;
-    z-index: 1;
-    align-self: flex-end;
-    margin: 0 0 24px -64px;
-    width: 220px;
-    padding: 20px;
-    display: grid;
-    gap: 12px;
-  }
-
-  .ed-label {
-    color: var(--faint);
-    font-size: 0.8125rem;
-  }
-
-  .ed-field {
-    padding: 12px;
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    font-size: 0.875rem;
-  }
-
-  .ed-save {
-    justify-self: end;
-    padding: 8px 16px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
   /* Build */
   .panel-head {
     display: flex;
@@ -526,20 +378,6 @@ const rows = [
     .pv {
       min-height: 0;
       padding: 48px 16px 24px;
-    }
-
-    .launch {
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .editor {
-      align-self: stretch;
-    }
-
-    .editor {
-      width: 100%;
-      margin: 0;
     }
   }
 </style>

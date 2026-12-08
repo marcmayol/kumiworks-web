@@ -195,6 +195,6 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    cta: { text: 'En el Pack Launch todo esto va por escrito.', href: '/servicios/launch', label: 'Ver el Pack Launch' },
+    cta: { text: 'En el Pack Build todo esto va por escrito.', href: '/servicios/build', label: 'Ver el Pack Build' },
   },
 ];
