@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": { "displayName": "Kumi Works", "identifier": "did:web:kumiworks.dev" },
+  "entries": [
+    {
+      "identifier": "urn:air:kumiworks.dev:skill:kumiworks-quote",
+      "displayName": "Ask Kumi Works for a quote",
+      "type": "application/agent-skill+md",
+      "url": "https://kumiworks.dev/.well-known/agent-skills/kumiworks-quote/SKILL.md"
+    },
+    {
+      "identifier": "urn:air:kumiworks.dev:llms",
+      "displayName": "Kumi Works site summary for AI agents",
+      "type": "text/markdown",
+      "url": "https://kumiworks.dev/llms.txt"
+    },
+    {
+      "identifier": "urn:air:kumiworks.dev:agent-skills",
+      "displayName": "Kumi Works agent skills index",
+      "type": "application/json",
+      "url": "https://kumiworks.dev/.well-known/agent-skills/index.json"
+    }
+  ]
+}

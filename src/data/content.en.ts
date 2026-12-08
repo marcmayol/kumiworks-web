@@ -90,7 +90,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'audit-before-ai',
-    title: 'Before bringing AI into your business: why start with an audit',
+    title: 'Before bringing AI into your business, start with an audit',
     description:
       'Buying an AI tool and then looking for somewhere to use it is expensive. How to find which tasks to automate first, with or without AI.',
     published: '2026-12-07',

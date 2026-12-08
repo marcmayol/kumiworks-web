@@ -8,7 +8,7 @@ export const PACKS: Pack[] = [
     slug: 'diagnosis',
     photoAlt: 'An open notebook on a white table, with a pencil, glasses, a phone and a laptop',
     name: 'Pack Diagnosis',
-    title: 'Pack Diagnosis: we review your business and tell you what to improve',
+    title: 'Pack Diagnosis: a review of your business and what to improve',
     description:
       'We review your website, your Google ranking and how your business works, and give you a written plan with what to improve first.',
     hook: 'Know where you stand and what to do next.',
