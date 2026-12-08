@@ -6,7 +6,7 @@ Kumi Works lo lleva Marc Mayol, ingeniero de IA. Su producto estrella es AI Brai
 
 ## Servicios
 
-- [Pack Diagnóstico](https://kumiworks.dev/servicios/diagnosis.md): diagnóstico y plan por fases, por escrito, de qué automatizar con tecnología e IA.
+- [Pack Diagnóstico](https://kumiworks.dev/servicios/diagnosis.md): revisión de la web, el SEO y las herramientas de la empresa, con un plan por fases, por escrito, de qué mejorar primero.
 - [Pack Build](https://kumiworks.dev/servicios/build.md): webs, WordPress, apps para Android e iOS y software a medida, conectados con lo que ya usa la empresa.
 - [Pack AI](https://kumiworks.dev/servicios/ai.md): soluciones de IA a medida, con AI Brain, asistentes y agentes, automatizaciones y formación del equipo.
 

@@ -1,0 +1,137 @@
+---
+import PackPhoto from './PackPhoto.astro';
+import { data } from '../data';
+import { UI, r, packPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { PACKS } = data(lang);
+const t = UI[lang];
+---
+
+<ul class="pack-cards">
+  {
+    PACKS.map((p) => (
+      <li class="pack-card reveal">
+        <a class="pack-card-photo" href={packPath(lang, p.slug)} tabindex="-1" aria-hidden="true">
+          <PackPhoto pack={p} sizes="(max-width: 860px) 100vw, 380px" />
+        </a>
+        <h3>
+          <a href={packPath(lang, p.slug)}>{p.name}</a>
+        </h3>
+        <p class="pack-card-hook">{p.hook}</p>
+        <p class="pack-card-text">{p.row}</p>
+        <div class="pack-card-actions">
+          <a class="btn btn-ghost" href={`${r(lang, 'contact')}?pack=${p.slug}`}>{t.askInfo}</a>
+          <a class="link" href={packPath(lang, p.slug)}>{t.seePack}</a>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .pack-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .pack-card {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 12px;
+    padding: 16px 16px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .pack-card:hover,
+  .pack-card:focus-within {
+    border-color: var(--accent-line);
+  }
+
+  .pack-card-photo {
+    display: block;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .pack-card-photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    filter: saturate(0.9) brightness(0.92);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .pack-card:hover .pack-card-photo :global(img) {
+    transform: scale(1.03);
+  }
+
+  .pack-card h3 {
+    margin: 0;
+    padding-inline: 8px;
+    font-size: var(--step-2);
+    line-height: 1.1;
+  }
+
+  .pack-card h3 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .pack-card h3 a:hover {
+    color: var(--accent);
+  }
+
+  .pack-card-hook,
+  .pack-card-text {
+    margin: 0;
+    padding-inline: 8px;
+  }
+
+  .pack-card-hook {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .pack-card-text {
+    color: var(--muted);
+  }
+
+  .pack-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 12px 8px 0;
+  }
+
+  @media (max-width: 1060px) and (min-width: 861px) {
+    .pack-cards {
+      gap: 16px;
+    }
+
+    .pack-card-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .pack-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

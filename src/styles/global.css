@@ -55,7 +55,18 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 24px;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Paso suave entre páginas, sin parpadeo (navegadores que lo admiten) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
 }
 
 body {
@@ -187,6 +198,18 @@ a:active {
 
 .btn:active {
   transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-color: var(--accent-line);
 }
 
 .link {
@@ -451,6 +474,10 @@ a:active {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
   }
 
   *,
