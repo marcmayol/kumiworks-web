@@ -6,6 +6,7 @@ export const DESCRIPTION =
 export const PACKS: Pack[] = [
   {
     slug: 'insight',
+    photoAlt: 'An antique brass microscope on a black background',
     name: 'Pack Insight',
     title: 'Pack Insight: technology audit and AI roadmap for your business',
     description:
@@ -32,6 +33,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'launch',
+    photoAlt: 'A hand holding a phone over a notebook, next to an open laptop',
     name: 'Pack Launch',
     title: 'Pack Launch: web design, WordPress and apps for businesses',
     description:
@@ -62,6 +64,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'build',
+    photoAlt: 'Blue and grey network cables plugged into a switch',
     name: 'Pack Build',
     title: 'Pack Build: custom software development for businesses',
     description:
@@ -89,6 +92,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
+    photoAlt: 'Server racks in the dark, with blue, green and red lights',
     name: 'Pack AI',
     title: 'Pack AI: AI consulting and assistants that use your company’s documents',
     description:

@@ -66,7 +66,7 @@ export const POSTS: Post[] = [
       {
         h: 'When it does not pay off yet',
         p: [
-          'If the business has few documents and everyone knows where they are, a search box and tidy folders are enough.',
+          'If the business has few documents and your team knows where each one is, a search box and tidy folders are enough.',
           'If processes are not written down anywhere, the AI has nowhere to get answers from. They need writing first. That is the first thing we review in Pack Insight.',
         ],
       },

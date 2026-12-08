@@ -78,7 +78,7 @@ export const POSTS: Post[] = [
       {
         h: 'Cuándo no compensa todavía',
         p: [
-          'Si la empresa tiene pocos documentos y todo el mundo sabe dónde están, un buscador y unas carpetas ordenadas bastan.',
+          'Si la empresa tiene pocos documentos y tu equipo sabe dónde está cada uno, bastan un buscador y unas carpetas ordenadas.',
           'Si los procesos no están escritos en ningún sitio, la IA no tiene de dónde sacar las respuestas. Antes hay que escribirlos. Eso es lo primero que revisamos en el Pack Insight.',
         ],
       },
@@ -107,7 +107,7 @@ export const POSTS: Post[] = [
       'Comprar una herramienta de IA y buscar después dónde usarla sale caro. Cómo detectar qué tareas automatizar primero, con IA o sin ella.',
     published: '2026-12-07',
     updated: '2026-12-07',
-    lead: 'Muchas empresas empiezan con la IA al revés: contratan una herramienta y luego buscan dónde usarla. Al cabo de unos meses pagan licencias que casi nadie abre. Sale más barato empezar por las tareas.',
+    lead: 'Muchas empresas empiezan con la IA al revés: contratan una herramienta, luego buscan dónde usarla y a los pocos meses pagan licencias que casi nadie abre. Sale más barato empezar por las tareas.',
     sections: [
       {
         h: 'Apunta las tareas repetidas',
@@ -179,7 +179,7 @@ export const POSTS: Post[] = [
       {
         h: '5. ¿WordPress o a medida?',
         p: [
-          'WordPress si vas a publicar a menudo y quieres editarlo tú. A medida si buscas velocidad y un diseño que no se parezca a otro. Quien te lo haga debería explicarte por qué te recomienda una u otra.',
+          'WordPress, si vas a publicar a menudo y quieres editarla tú; a medida, si buscas velocidad y un diseño propio. Quien te la haga debería explicarte por qué te recomienda una u otra.',
         ],
       },
       {
