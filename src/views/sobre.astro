@@ -14,15 +14,15 @@ const copy = {
   es: {
     title: 'Sobre Kumi Works y Marc Mayol, ingeniero de IA',
     description:
-      'Kumi Works es un estudio pequeño de software e IA para empresas. Lo lleva Marc Mayol, ingeniero de IA que trabaja con inteligencia artificial desde 2019.',
+      'Kumi Works es un estudio pequeño de software e IA para empresas. Lo lleva Marc Mayol, que asesora a empresas en el mundo digital desde 2011 y trabaja con IA desde 2019.',
     jobTitle: 'Ingeniero de IA',
     knows: ['Inteligencia artificial generativa', 'Analítica web', 'Desarrollo Android', 'Formación técnica'],
     h1: 'Sobre Kumi Works',
     hook: 'Un estudio pequeño, a propósito.',
     who: 'Quién hay detrás',
     portraitAlt: 'Marc Mayol, fundador de Kumi Works',
-    p1: 'Soy Marc Mayol, ingeniero de IA. Trabajo con inteligencia artificial desde 2019 y hoy me dedico a la IA generativa: asistentes, agentes y sistemas que usan los documentos de una empresa.',
-    p2: 'Antes ayudé a entre 30 y 40 empresas a medir y entender su negocio digital con analítica web. También he desarrollado apps Android y doy formación técnica.',
+    p1: 'Soy Marc Mayol, ingeniero de IA. Desarrollo tecnología y asesoro a empresas en el mundo digital desde 2011, y trabajo con inteligencia artificial desde 2019, mucho antes de que se hiciera popular. Hoy me dedico sobre todo a la IA generativa: asistentes, agentes y sistemas que usan los documentos de una empresa.',
+    p2: 'Durante años ayudé a empresas a medir y entender su negocio digital con analítica web. También he desarrollado apps Android y doy formación técnica.',
     p3: 'En Kumi Works hablas siempre conmigo, que soy quien hace el trabajo. La IA me ayuda a hacerlo más rápido, y tú decides en cada fase.',
     why: 'Por qué Kumi',
     kumi: 'Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.',
@@ -32,15 +32,15 @@ const copy = {
   en: {
     title: 'About Kumi Works and Marc Mayol, AI engineer',
     description:
-      'Kumi Works is a small software and AI studio for businesses. It is run by Marc Mayol, an AI engineer who has worked with artificial intelligence since 2019.',
+      'Kumi Works is a small software and AI studio for businesses. It is run by Marc Mayol, who has advised businesses on digital since 2011 and worked with AI since 2019.',
     jobTitle: 'AI engineer',
     knows: ['Generative artificial intelligence', 'Web analytics', 'Android development', 'Technical training'],
     h1: 'About Kumi Works',
     hook: 'A small studio, on purpose.',
     who: 'Who is behind it',
     portraitAlt: 'Marc Mayol, founder of Kumi Works',
-    p1: 'I’m Marc Mayol, an AI engineer. I have worked with artificial intelligence since 2019, and today I focus on generative AI: assistants, agents and systems that use a company’s documents.',
-    p2: 'Before that, I helped 30 to 40 businesses measure and understand their digital performance with web analytics. I have also built Android apps and I teach technical courses.',
+    p1: 'I’m Marc Mayol, an AI engineer. I have been building technology and advising businesses on digital since 2011, and I have worked with artificial intelligence since 2019, long before it became popular. Today I focus mainly on generative AI: assistants, agents and systems that use a company’s documents.',
+    p2: 'For years I helped businesses measure and understand their digital performance with web analytics. I have also built Android apps and I teach technical courses.',
     p3: 'At Kumi Works you always talk to me, and I’m the one who does the work. AI helps me do it faster, and you decide at every phase.',
     why: 'Why Kumi',
     kumi: 'Kumi (組) means “team” in Japanese. Three parties work on every project: your business, us and the AI. You set the rules, we build, and the AI works within them.',
@@ -59,7 +59,7 @@ const schema = [
     image: `${SITE.url}/img/marc.webp`,
     worksFor: { '@id': `${SITE.url}/#kumiworks` },
     url: `${SITE.url}${r(lang, 'about')}`,
-    sameAs: [SITE.github, SITE.linkedin],
+    sameAs: [SITE.personal, SITE.linkedin, SITE.github],
     knowsAbout: copy.knows,
   },
 ];
@@ -82,7 +82,10 @@ const schema = [
     <section class="block reveal" aria-labelledby="quien">
       <div class="who">
         <h2 id="quien">{copy.who}</h2>
-        <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} decoding="async" />
+        <figure class="founder">
+          <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} decoding="async" />
+          <figcaption><a href={SITE.personal} rel="me">Marc Mayol</a>, {t.founder}</figcaption>
+        </figure>
       </div>
       <div class="prose">
         <p class="lead">{copy.p1}</p>
