@@ -24,7 +24,7 @@ export const PACKS: Pack[] = [
     ],
     faq: [
       { q: 'Do I have to hire you afterwards?', a: 'No. The plan is yours and you can carry it out with anyone you like.' },
-      { q: 'How much does it cost?', a: 'It depends on the size of the business. You get a fixed price in writing before we start.' },
+      { q: 'How much does it cost?', a: 'Prices are flexible: they depend on your business, the scope and your budget. You get a fixed price in writing before we start.' },
       {
         q: 'How long does it take?',
         a: 'It depends on the business and on what needs reviewing. You get the timeline in writing along with the quote.',
@@ -92,23 +92,23 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
-    photoAlt: 'Server racks in the dark, with blue, green and red lights',
+    photoAlt: 'An Nvidia graphics chip on its board, in black and white',
     name: 'Pack AI',
-    title: 'Pack AI: AI consulting and assistants that use your company’s documents',
+    title: 'Pack AI: custom AI solutions for your business',
     description:
-      'A company brain that answers from your company’s documents, AI assistants and agents, and team training. The AI works within the rules you set.',
-    hook: 'AI working with your documents and your rules.',
-    row: 'A company brain that answers from your company’s documents, and assistants that work within the rules you set.',
+      'We help you bring AI into your business with custom products such as AI Brain, assistants, automations and training for your team.',
+    hook: 'Custom AI for your business, with your rules.',
+    row: 'We help you bring AI into your business with custom products, such as AI Brain, and train your team to work with them.',
     intro:
-      'Our main product is the company brain. It brings together documents, processes and what your team knows, so anyone can find the answer in seconds.',
+      'Our flagship product is AI Brain. It brings together documents, processes and what your team knows, so anyone can find the answer in seconds.',
     forWho: 'Businesses that have tried AI and want to use it in their daily work.',
     includesLabel: 'What it can include',
     includes: [
-      'A company brain with your documents, processes and internal knowledge.',
+      'Custom AI products for your business processes.',
+      'AI Brain, with your documents, processes and internal knowledge.',
       'Assistants and agents for customer service, sales or internal tasks.',
-      'AI automations.',
-      'AI inside the tools you already use.',
-      'Team training.',
+      'AI automations inside the tools you already use.',
+      'Training so your team can work with AI and review what it does.',
       'The first months of advice and maintenance.',
     ],
     control:
@@ -118,7 +118,7 @@ export const PACKS: Pack[] = [
         q: 'What if the AI gets it wrong?',
         a: 'Actions with consequences go through a person before they run, and every answer links to the document it comes from.',
       },
-      { q: 'Do we need to know about AI?', a: 'No. The training in this pack is designed for teams who are starting out.' },
+      { q: 'Do we need to know about AI?', a: 'No. We train your team to work with AI and review what it does, even if they are starting from scratch.' },
     ],
   },
 ];
@@ -139,15 +139,15 @@ export const SCOPE_LINE =
 export const HOME_FAQ: Faq[] = [
   {
     q: 'How much does a project cost?',
-    a: 'We do not publish prices because every business is different. You get the scope and the quote in writing before we start.',
+    a: 'Prices are flexible: they depend on your business, the scope of the project and your budget. You get the scope and the price in writing before we start.',
   },
   {
     q: 'Do you work remotely?',
     a: 'Yes. The studio is in Mallorca, Spain, and we work remotely with businesses in any country, in English or Spanish.',
   },
   {
-    q: 'What is a company brain?',
-    a: 'An AI system that brings together your company’s documents, processes and knowledge, so your team finds the answer in seconds. It is the core of Pack AI.',
+    q: 'What is AI Brain?',
+    a: 'It is our flagship product: an AI system that brings together your company’s documents, processes and knowledge, so your team finds the answer in seconds. It comes with Pack AI.',
   },
   {
     q: 'What happens when the project ends?',

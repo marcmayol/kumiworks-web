@@ -5,5 +5,9 @@ export default defineConfig({
   site: 'https://kumiworks.dev',
   trailingSlash: 'never',
   build: { format: 'file' },
+  redirects: {
+    '/blog/cerebro-de-empresa': '/blog/ai-brain',
+    '/en/blog/company-brain': '/en/blog/ai-brain',
+  },
   integrations: [sitemap()],
 });

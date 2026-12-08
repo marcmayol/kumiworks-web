@@ -50,19 +50,19 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
-    slug: 'cerebro-de-empresa',
-    title: 'Qué es un cerebro de empresa y cuándo le compensa a una pyme',
+    slug: 'ai-brain',
+    title: 'Qué es AI Brain y cuándo le compensa a una pyme',
     description:
-      'Un cerebro de empresa es un sistema de IA que responde con los documentos de tu empresa. Qué es, en qué se diferencia de ChatGPT y cuándo vale la pena montarlo.',
+      'AI Brain es nuestro sistema de IA que responde con los documentos de tu empresa. Qué es, en qué se diferencia de ChatGPT y cuándo vale la pena montarlo.',
     published: '2026-12-07',
-    updated: '2026-12-07',
-    lead: 'Un cerebro de empresa es un sistema de IA que responde a las preguntas de tu equipo con los documentos de tu empresa: manuales, procedimientos, tarifas, contratos y respuestas que ya se han dado a clientes. Cada respuesta enlaza el documento del que sale, para que cualquiera pueda comprobarla.',
+    updated: '2026-12-08',
+    lead: 'AI Brain es nuestro sistema de IA que responde a las preguntas de tu equipo con los documentos de tu empresa: manuales, procedimientos, tarifas, contratos y respuestas que ya se han dado a clientes. Cada respuesta enlaza el documento del que sale, para que cualquiera pueda comprobarla.',
     sections: [
       {
         h: 'En qué se diferencia de ChatGPT',
         p: [
           'ChatGPT responde con lo que aprendió de internet. No conoce tus tarifas, tu procedimiento de devoluciones ni lo que acordaste con un proveedor el año pasado.',
-          'Un cerebro de empresa busca primero en tus documentos y responde solo con lo que encuentra ahí. Si no encuentra nada, dice que no lo sabe en lugar de inventarlo.',
+          'AI Brain busca primero en tus documentos y responde solo con lo que encuentra ahí. Si no encuentra nada, dice que no lo sabe en lugar de inventarlo.',
         ],
       },
       {
@@ -98,7 +98,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    cta: { text: 'El cerebro de empresa es la pieza principal del Pack AI.', href: '/servicios/ai', label: 'Ver el Pack AI' },
+    cta: { text: 'AI Brain es nuestro producto estrella y va dentro del Pack AI.', href: '/servicios/ai', label: 'Ver el Pack AI' },
   },
   {
     slug: 'diagnostico-antes-de-ia',
