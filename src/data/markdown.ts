@@ -76,7 +76,34 @@ const packList = (lang: Lang) => data(lang).PACKS.map((p) => `- [${p.name}](${md
 
 export const servicesMd = (lang: Lang) => {
   const d = data(lang);
-  return [T[lang].services, '', d.SCOPE_LINE, '', ...packList(lang), '', d.MAINTENANCE, ''].join('\n');
+  const sv = d.SERVICES;
+  return [
+    T[lang].services,
+    '',
+    d.SCOPE_LINE,
+    '',
+    ...packList(lang),
+    '',
+    d.MAINTENANCE,
+    '',
+    `## ${sv.areasTitle.replace(/\.$/, '')}`,
+    '',
+    ...sv.areas.flatMap((a) => [`### ${a.name}`, '', a.text, '', ...a.list.map((li) => `- ${li}`), '']),
+    `## ${d.BUILT.title.replace(/\.$/, '')}`,
+    '',
+    d.BUILT.intro,
+    '',
+    ...d.BUILT.items.map((w) => `- **${w.title}** (${w.tag}). ${w.text}`),
+    '',
+    `## ${sv.techTitle.replace(/\.$/, '')}`,
+    '',
+    ...sv.tech.map((g) => `- **${g.name}:** ${g.items.join(', ')}`),
+    '',
+    `## ${sv.promisesTitle.replace(/\.$/, '')}`,
+    '',
+    ...sv.promises.map((p) => `- **${p.name}.** ${p.text}`),
+    '',
+  ].join('\n');
 };
 
 export const homeMd = (lang: Lang) => {

@@ -127,7 +127,6 @@ export const HOME_FAQ: Faq[] = [
   },
 ];
 
-import type { Work } from './site';
 
 export const BUILT = {
   title: 'What we have built.',
@@ -143,4 +142,54 @@ export const BUILT = {
     { tag: 'Open source', title: 'Omoikane', text: 'Long-term memory for AI coding agents. One Rust binary and one SQLite file, no server.', href: '/en/open-source/omoikane' },
     { tag: 'Tools', title: 'drac-plugins', text: 'Plugins for Claude Code that install with one command: memory, voice, SEO for agents and more.', href: 'https://github.com/marcmayol/drac-plugins' },
   ] as Work[],
+};
+
+import type { Area, Work } from './site';
+
+export const SERVICES = {
+  areasTitle: 'What we do.',
+  areas: [
+    {
+      name: 'Artificial intelligence',
+      text: 'Assistants and agents that work with your company’s documents and tools, within the rules you set. We use models from OpenAI, Anthropic and Google, and pick the one that fits each task best.',
+      list: [
+        'AI Brain, which answers from your company’s documents.',
+        'Agents that look up and update your tools.',
+        'Automations that read emails, forms or PDFs.',
+        'Training so your team can work with AI.',
+      ],
+    },
+    {
+      name: 'Websites and online shops',
+      text: 'Custom or WordPress websites and online shops, fast on a phone and ready for Google.',
+      list: ['Company websites and campaign pages.', 'Online shops on PrestaShop or WordPress.', 'Technical SEO and text people understand.', 'Training so you can publish yourself.'],
+    },
+    {
+      name: 'Apps and custom software',
+      text: 'Android and iOS apps and internal tools made for the way you work, connected to what you already use.',
+      list: ['Mobile apps.', 'CRMs and dashboards.', 'Connection to your ERP, your APIs or your spreadsheets.', 'Migration of old systems.'],
+    },
+    {
+      name: 'Analytics and data',
+      text: 'We measure what happens on your website and your app so you can decide with data. We have done this since long before AI.',
+      list: ['GA4, Google Tag Manager and Firebase.', 'Looker Studio dashboards.', 'Data quality reviews.'],
+    },
+  ] as Area[],
+  techTitle: 'What we work with.',
+  techIntro: 'The tools we use every day. On each project we pick what fits best with what you already have.',
+  tech: [
+    { name: 'AI', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Anthropic', 'Google Gemini'] },
+    { name: 'Web', items: ['Astro', 'WordPress', 'PrestaShop', 'PHP', 'JavaScript'] },
+    { name: 'Apps', items: ['Kotlin', 'Kotlin Multiplatform', 'Android', 'iOS'] },
+    { name: 'Data', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio'] },
+  ],
+  promisesTitle: 'On every project.',
+  promises: [
+    { name: 'Scope and price in writing', text: 'Before we start you know what is in, what is out, what it costs and how long it takes.' },
+    { name: 'You talk to the person who builds it', text: 'No salespeople in between. The person in the first meeting is the one who designs and codes.' },
+    { name: 'The code is yours', text: 'What we build for your business belongs to your business. If you ever change provider, you take it with you.' },
+    { name: 'Progress at every phase', text: 'We work in short phases, and at the end of each one you see something that works.' },
+    { name: 'AI with rules', text: 'AI acts within the rules you set, and anything that matters goes through a person.' },
+    { name: 'We stay on afterwards', text: 'The first months of maintenance and support are included. After that, a monthly fee if it suits you.' },
+  ],
 };
