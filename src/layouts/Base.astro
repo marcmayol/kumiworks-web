@@ -51,7 +51,7 @@ const org = {
     lang === 'en'
       ? ['Artificial intelligence', 'Custom software development', 'Web development', 'Android and iOS apps', 'Automation']
       : ['Inteligencia artificial', 'Desarrollo de software a medida', 'Desarrollo web', 'Apps Android e iOS', 'Automatización'],
-  sameAs: [SITE.github, SITE.linkedin],
+  sameAs: [SITE.linkedinCompany, SITE.github],
 };
 
 const breadcrumb =
@@ -87,8 +87,6 @@ const CREDITS = [
       'https://commons.wikimedia.org/wiki/File:Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg',
     ],
   },
-  { author: 'Olaf Tausch', license: 'CC BY-SA 3.0', urls: ['https://commons.wikimedia.org/wiki/File:Art%C3%A0_Sant_Salvador_01.jpg'] },
-  { author: 'Rosa-Maria Rinkl', license: 'CC BY-SA 4.0', urls: ['https://commons.wikimedia.org/wiki/File:Mallorca;_Nordostk%C3%BCste.jpg'] },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -261,7 +259,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
             <li><a href={r(lang, 'openSource')}>{t.legal.openSource}</a></li>
             {altHref && <li><a href={alt} hreflang={altLang} lang={altLang}>{t.switchLabel}</a></li>}
             <li><a href={SITE.github} rel="me">GitHub</a></li>
-            <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
+            <li><a href={SITE.linkedinCompany}>{t.linkedinCompany}</a></li>
+            <li><a href={SITE.linkedin} rel="me">{t.linkedinMarc}</a></li>
           </ul>
         </nav>
       </div>
