@@ -170,3 +170,53 @@ export const BUILT = {
     { tag: 'Herramientas', title: 'drac-plugins', text: 'Plugins para Claude Code que se instalan con un comando: memoria, voz, SEO para agentes y más.', href: 'https://github.com/marcmayol/drac-plugins' },
   ] as Work[],
 };
+
+export type Area = { name: string; text: string; list: string[] };
+
+export const SERVICES = {
+  areasTitle: 'Qué hacemos.',
+  areas: [
+    {
+      name: 'Inteligencia artificial',
+      text: 'Asistentes y agentes que trabajan con los documentos y las herramientas de tu empresa, dentro de las reglas que pones tú. Usamos modelos de OpenAI, Anthropic y Google, y elegimos el que mejor encaja con cada tarea.',
+      list: [
+        'AI Brain, que responde con los documentos de tu empresa.',
+        'Agentes que consultan y actualizan tus herramientas.',
+        'Automatizaciones que leen correos, formularios o PDF.',
+        'Formación para que tu equipo trabaje con IA.',
+      ],
+    },
+    {
+      name: 'Webs y tiendas online',
+      text: 'Webs a medida o en WordPress, y tiendas online, rápidas en el móvil y preparadas para Google.',
+      list: ['Webs de empresa y páginas de campaña.', 'Tiendas online en PrestaShop o WordPress.', 'SEO técnico y textos que se entienden.', 'Formación para que publiques tú.'],
+    },
+    {
+      name: 'Apps y software a medida',
+      text: 'Apps para Android e iOS y herramientas internas hechas para tu forma de trabajar, conectadas con lo que ya usas.',
+      list: ['Apps móviles.', 'CRM y paneles de gestión.', 'Conexión con tu ERP, tus APIs o tus hojas de cálculo.', 'Migración de sistemas antiguos.'],
+    },
+    {
+      name: 'Analítica y datos',
+      text: 'Medimos lo que pasa en tu web y en tu app para que decidas con datos. A esto nos dedicamos desde mucho antes de la IA.',
+      list: ['GA4, Google Tag Manager y Firebase.', 'Paneles en Looker Studio.', 'Revisión de la calidad de los datos.'],
+    },
+  ] as Area[],
+  techTitle: 'Con qué trabajamos.',
+  techIntro: 'Las herramientas que usamos en el día a día. Elegimos en cada proyecto lo que mejor encaja con lo que ya tienes.',
+  tech: [
+    { name: 'IA', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Anthropic', 'Google Gemini'] },
+    { name: 'Web', items: ['Astro', 'WordPress', 'PrestaShop', 'PHP', 'JavaScript'] },
+    { name: 'Apps', items: ['Kotlin', 'Kotlin Multiplatform', 'Android', 'iOS'] },
+    { name: 'Datos', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio'] },
+  ],
+  promisesTitle: 'En todos los proyectos.',
+  promises: [
+    { name: 'Alcance y precio por escrito', text: 'Antes de empezar sabes qué entra, qué queda fuera, cuánto cuesta y cuánto tarda.' },
+    { name: 'Hablas con quien lo hace', text: 'Sin comerciales por medio. La persona de la primera reunión es la que diseña y programa.' },
+    { name: 'El código es tuyo', text: 'Lo que hacemos para tu empresa es de tu empresa. Si un día cambias de proveedor, te lo llevas.' },
+    { name: 'Avances en cada fase', text: 'Trabajamos en fases cortas y al final de cada una ves algo que funciona.' },
+    { name: 'IA con reglas', text: 'La IA actúa dentro de las reglas que pones tú, y lo importante pasa por una persona.' },
+    { name: 'Seguimos después', text: 'Los primeros meses de mantenimiento y soporte van incluidos. Después, una cuota mensual si te encaja.' },
+  ],
+};

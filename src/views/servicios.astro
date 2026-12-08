@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { PACKS, MAINTENANCE, SCOPE_LINE } = data(lang);
+const { PACKS, MAINTENANCE, SCOPE_LINE, SERVICES } = data(lang);
 const t = UI[lang];
 
 const copy = {
@@ -64,7 +64,66 @@ const schema = [
     <p class="note">{MAINTENANCE}</p>
   </section>
 
+  <section class="section wrap areas" aria-labelledby="areas-title">
+    <h2 id="areas-title" class="reveal">{SERVICES.areasTitle}</h2>
+    <div class="area-list">
+      {
+        SERVICES.areas.map((a) => (
+          <article class="area reveal">
+            <h3>{a.name}</h3>
+            <p class="muted">{a.text}</p>
+            <ul>
+              {a.list.map((li) => (
+                <li>{li}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
   <Built lang={lang} />
+
+  <section class="section wrap tech" aria-labelledby="tech-title">
+    <div class="tech-head reveal">
+      <h2 id="tech-title">{SERVICES.techTitle}</h2>
+      <p class="lead">{SERVICES.techIntro}</p>
+    </div>
+    <dl class="tech-list reveal">
+      {
+        SERVICES.tech.map((g) => (
+          <div>
+            <dt>{g.name}</dt>
+            <dd>{g.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section wrap promises" aria-labelledby="promises-title">
+    <h2 id="promises-title" class="reveal">{SERVICES.promisesTitle}</h2>
+    <ul class="promise-list">
+      {
+        SERVICES.promises.map((pr) => (
+          <li class="reveal">
+            <h3>{pr.name}</h3>
+            <p class="muted">{pr.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section wrap closing reveal" aria-labelledby="closing-title">
+    <h2 id="closing-title">{t.tellUs}</h2>
+    <p class="lead">{SCOPE_LINE} {t.reply}</p>
+    <div class="actions">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+      <a class="link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -77,6 +136,148 @@ const schema = [
   .page-head h1 {
     font-size: var(--step-4);
     letter-spacing: -0.04em;
+  }
+
+  .areas h2,
+  .tech h2,
+  .promises h2,
+  .closing h2 {
+    font-size: var(--step-3);
+  }
+
+  .areas h2,
+  .promises h2 {
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .area-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 5vw, 64px) var(--gap);
+  }
+
+  .area {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .area h3,
+  .promise-list h3 {
+    margin: 0;
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+
+  .promise-list h3 {
+    font-size: var(--step-1);
+  }
+
+  .area p,
+  .promise-list p {
+    margin: 0;
+  }
+
+  .area ul {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 6px;
+  }
+
+  .area li::marker {
+    color: var(--accent);
+  }
+
+  .tech-head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap);
+    align-items: end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .tech-list {
+    margin: 0;
+    display: grid;
+  }
+
+  .tech-list div {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--gap);
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tech-list div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tech-list dt {
+    font-weight: 600;
+  }
+
+  .tech-list dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .promise-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px var(--gap);
+  }
+
+  .promise-list li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .closing {
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+  }
+
+  .closing h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .closing .lead {
+    max-width: 36em;
+  }
+
+  @media (max-width: 860px) {
+    .area-list,
+    .tech-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .promise-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tech-list div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .promise-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .hook {
