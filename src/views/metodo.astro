@@ -58,8 +58,8 @@ const schema = [
   <div class="wrap">
     <ol class="steps">
       {
-        METHOD.steps.map((s) => (
-          <li class="reveal">
+        METHOD.steps.map((s, i) => (
+          <li class="reveal" id={`${lang === 'en' ? 'step' : 'paso'}-${i + 1}`}>
             <h2>{s.name}</h2>
             <p class="muted">{s.text}</p>
           </li>
