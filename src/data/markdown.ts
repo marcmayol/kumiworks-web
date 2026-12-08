@@ -1,5 +1,7 @@
 import { r, packPath, postPath, type Lang } from '../i18n';
 import { data, SITE, type Pack, type Post } from './index';
+import { ABOUT } from './about';
+import { CONTACT } from './contact';
 
 const T = {
   es: {
@@ -173,6 +175,161 @@ export const postMd = (lang: Lang, p: Post) =>
     '',
   ].join('\n');
 
+
+const L = {
+  es: {
+    intro: 'Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto, en español y en inglés, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev',
+    who: 'Kumi Works lo lleva Marc Mayol, ingeniero de IA. Su producto estrella es AI Brain, un sistema de IA que responde con los documentos y procesos de la empresa.',
+    services: 'Servicios',
+    overview: 'Servicios',
+    overviewText: 'qué hacemos, lo que hemos construido, con qué trabajamos y qué incluye cada proyecto.',
+    methodBlog: 'Método y blog',
+    method: 'Cómo trabajamos',
+    methodText: 'los cuatro pasos de cada proyecto, cómo usamos la IA y qué pasa después de la entrega.',
+    blog: 'Blog',
+    blogText: 'todos los artículos.',
+    company: 'Empresa y contacto',
+    about: 'Sobre nosotros',
+    aboutText: 'quién hay detrás de Kumi Works.',
+    contact: 'Contacto',
+    contactText: 'formulario y correo hola@kumiworks.dev. Respuesta en menos de 48 horas.',
+    oss: 'Omoikane',
+    ossText: 'memoria local para agentes de IA, nuestro proyecto de código abierto.',
+    other: 'English',
+    optional: 'Optional',
+    full: 'Todo el contenido en texto',
+    agents: 'Habilidad para agentes: pedir presupuesto a Kumi Works',
+    blogTitle: '# Blog de Kumi Works',
+    blogHook: 'Lo que explicamos a nuestros clientes, por escrito.',
+    form: 'Formulario',
+  },
+  en: {
+    intro: 'Studio that builds websites, apps, internal tools and AI systems for businesses. Works remotely, in English and Spanish, from Mallorca (Spain). No public prices: written scope and quote before starting. Contact: hola@kumiworks.dev',
+    who: 'Kumi Works is run by Marc Mayol, AI engineer. Its flagship product is AI Brain, an AI system that answers from the company’s documents and processes.',
+    services: 'Services',
+    overview: 'Services',
+    overviewText: 'what we do, what we have built, what we work with and what every project includes.',
+    methodBlog: 'Method and blog',
+    method: 'How we work',
+    methodText: 'the four steps of every project, how we use AI and what happens after delivery.',
+    blog: 'Blog',
+    blogText: 'all the articles.',
+    company: 'Company and contact',
+    about: 'About us',
+    aboutText: 'who is behind Kumi Works.',
+    contact: 'Contact',
+    contactText: 'form and email hola@kumiworks.dev. Reply within 48 hours.',
+    oss: 'Omoikane',
+    ossText: 'local memory for AI agents, our open-source project.',
+    other: 'Español',
+    optional: 'Optional',
+    full: 'All the English content as text',
+    agents: 'Agent skill: ask Kumi Works for a quote',
+    blogTitle: '# Kumi Works blog',
+    blogHook: 'What we explain to our clients, in writing.',
+    form: 'Form',
+  },
+};
+
+export const aboutMd = (lang: Lang) => {
+  const c = ABOUT[lang];
+  return [
+    `# ${c.h1}`,
+    '',
+    `> ${c.hook}`,
+    '',
+    `## ${c.who}`,
+    '',
+    c.p1,
+    '',
+    c.p2,
+    '',
+    c.p3,
+    '',
+    `Marc Mayol: ${SITE.personal}`,
+    '',
+    `## ${c.why}`,
+    '',
+    c.kumi,
+    '',
+    `## ${c.where}`,
+    '',
+    c.whereP,
+    '',
+    `LinkedIn: ${SITE.linkedinCompany}`,
+    '',
+  ].join('\n');
+};
+
+export const contactMd = (lang: Lang) => {
+  const c = CONTACT[lang];
+  const d = data(lang);
+  const t = T[lang];
+  return [
+    `# ${c.title}`,
+    '',
+    c.description,
+    '',
+    `- Email: ${SITE.email}`,
+    `- ${L[lang].form}: ${contact(lang)} (${d.PACKS.map((p) => `?pack=${p.slug}`).join(', ')})`,
+    '',
+    `${d.SCOPE_LINE} ${t.reply}.`,
+    '',
+  ].join('\n');
+};
+
+export const blogMd = (lang: Lang) => {
+  const l = L[lang];
+  return [
+    l.blogTitle,
+    '',
+    `> ${l.blogHook}`,
+    '',
+    ...data(lang).POSTS.flatMap((p) => [`## [${p.title}](${md(postPath(lang, p.slug))})`, '', p.lead, '']),
+  ].join('\n');
+};
+
+export const llmsTxt = (lang: Lang) => {
+  const l = L[lang];
+  const o: Lang = lang === 'es' ? 'en' : 'es';
+  const d = data(lang);
+  const link = (text: string, url: string, desc?: string) => `- [${text}](${url})${desc ? `: ${desc}` : ''}`;
+  return [
+    '# Kumi Works',
+    '',
+    `> ${l.intro}`,
+    '',
+    l.who,
+    '',
+    `## ${l.services}`,
+    '',
+    link(l.overview, md(r(lang, 'services')), l.overviewText),
+    ...d.PACKS.map((p) => link(p.name, md(packPath(lang, p.slug)), p.description)),
+    '',
+    `## ${l.methodBlog}`,
+    '',
+    link(l.method, md(r(lang, 'method')), l.methodText),
+    link(l.blog, md(r(lang, 'blog')), l.blogText),
+    ...d.POSTS.map((p) => link(p.title, md(postPath(lang, p.slug)))),
+    '',
+    `## ${l.company}`,
+    '',
+    link(l.about, md(r(lang, 'about')), l.aboutText),
+    link(l.contact, md(r(lang, 'contact')), l.contactText),
+    link(l.oss, `${SITE.url}${r(lang, 'omoikane')}`, l.ossText),
+    '',
+    `## ${l.other}`,
+    '',
+    link('llms.txt', `${SITE.url}${o === 'en' ? '/en' : ''}/llms.txt`),
+    '',
+    `## ${l.optional}`,
+    '',
+    link(l.full, `${SITE.url}${lang === 'en' ? '/en' : ''}/llms-full.txt`),
+    link(l.agents, `${SITE.url}/.well-known/agent-skills/kumiworks-quote/SKILL.md`),
+    '',
+  ].join('\n');
+};
+
 export const fullText = (lang: Lang) => {
   const d = data(lang);
   return [
@@ -181,6 +338,8 @@ export const fullText = (lang: Lang) => {
     ...d.PACKS.map((p) => packMd(lang, p)),
     methodMd(lang),
     ...d.POSTS.map((p) => postMd(lang, p)),
+    aboutMd(lang),
+    contactMd(lang),
   ].join('\n---\n\n');
 };
 

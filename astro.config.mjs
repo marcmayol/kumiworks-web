@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://kumiworks.dev',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  build: { format: 'file', inlineStylesheets: 'always' },
   redirects: {
     '/blog/cerebro-de-empresa': '/blog/ai-brain',
     '/en/blog/company-brain': '/en/blog/ai-brain',

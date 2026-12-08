@@ -1,4 +1,5 @@
 ---
+import { ABOUT } from '../data/about';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data';
 import { UI, r, other, type Lang } from '../i18n';
@@ -10,44 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 
-const copy = {
-  es: {
-    title: 'Sobre Kumi Works y Marc Mayol, ingeniero de IA',
-    description:
-      'Kumi Works es un estudio pequeño de software e IA. Lo lleva Marc Mayol, que asesora a empresas en lo digital desde 2011 y trabaja con IA desde 2019.',
-    jobTitle: 'Ingeniero de IA',
-    knows: ['Inteligencia artificial generativa', 'Analítica web', 'Desarrollo Android', 'Formación técnica'],
-    h1: 'Sobre Kumi Works',
-    hook: 'Un estudio pequeño, a propósito.',
-    who: 'Quién hay detrás',
-    portraitAlt: 'Marc Mayol, fundador de Kumi Works',
-    p1: 'Soy Marc Mayol, ingeniero de IA. Desarrollo tecnología y asesoro a empresas en el mundo digital desde 2011, y trabajo con inteligencia artificial desde 2019, mucho antes de que se hiciera popular. Hoy me dedico sobre todo a la IA generativa: asistentes, agentes y sistemas que usan los documentos de una empresa.',
-    p2: 'Durante años ayudé a empresas a medir y entender su negocio digital con analítica web. También he desarrollado apps Android y doy formación técnica.',
-    p3: 'En Kumi Works hablas siempre conmigo, que soy quien hace el trabajo. La IA me ayuda a hacerlo más rápido, y tú decides en cada fase.',
-    why: 'Por qué Kumi',
-    kumi: 'Kumi (組) es «equipo» en japonés. Somos tres en cada proyecto: tu empresa, nosotros y la IA, que trabaja dentro de las reglas que pones tú mientras nosotros construimos.',
-    where: 'Dónde',
-    whereP: 'El estudio está en Artà, en Mallorca. Trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
-  },
-  en: {
-    title: 'About Kumi Works and Marc Mayol, AI engineer',
-    description:
-      'Kumi Works is a small software and AI studio run by Marc Mayol, who has advised businesses on digital since 2011 and worked with AI since 2019.',
-    jobTitle: 'AI engineer',
-    knows: ['Generative artificial intelligence', 'Web analytics', 'Android development', 'Technical training'],
-    h1: 'About Kumi Works',
-    hook: 'A small studio, on purpose.',
-    who: 'Who is behind it',
-    portraitAlt: 'Marc Mayol, founder of Kumi Works',
-    p1: 'I’m Marc Mayol, an AI engineer. I have been building technology and advising businesses on digital since 2011, and I have worked with artificial intelligence since 2019, long before it became popular. Today I focus mainly on generative AI: assistants, agents and systems that use a company’s documents.',
-    p2: 'For years I helped businesses measure and understand their digital performance with web analytics. I have also built Android apps and I teach technical courses.',
-    p3: 'At Kumi Works you always talk to me, and I’m the one who does the work. AI helps me do it faster, and you decide at every phase.',
-    why: 'Why Kumi',
-    kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
-    where: 'Where',
-    whereP: 'The studio is in Artà, on the island of Mallorca, Spain. We work remotely with businesses in any country, in English or Spanish.',
-  },
-}[lang];
+const copy = ABOUT[lang];
 
 const schema = [
   {
@@ -71,6 +35,7 @@ const schema = [
   crumbs={[{ name: t.nav.about, path: r(lang, 'about') }]}
   schema={schema}
   lang={lang}
+  markdown={`${r(lang, 'about')}.md`}
   alt={r(other(lang), 'about')}
 >
   <section class="wrap page-head">

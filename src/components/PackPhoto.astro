@@ -14,7 +14,7 @@ const { pack, sizes, class: cls, eager = false } = Astro.props;
 <img
   class={cls}
   src={`/img/pack-${pack.slug}-960.webp`}
-  srcset={`/img/pack-${pack.slug}-960.webp 960w, /img/pack-${pack.slug}-1920.webp 1920w`}
+  srcset={`/img/pack-${pack.slug}-640.webp 640w, /img/pack-${pack.slug}-960.webp 960w, /img/pack-${pack.slug}-1920.webp 1920w`}
   sizes={sizes}
   width="1920"
   height="1280"
