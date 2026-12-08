@@ -1,7 +1,7 @@
 import type { Faq, Pack } from './site';
 
 export const DESCRIPTION =
-  'We build websites, apps, internal tools and AI systems for businesses. We work remotely, in English or Spanish, and you get the scope and the quote in writing before we start.';
+  'Websites, apps, internal tools and AI systems for businesses. Remote, in English or Spanish, with a written scope and quote before we start.';
 
 export const PACKS: Pack[] = [
   {

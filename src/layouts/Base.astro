@@ -31,7 +31,7 @@ const altLang = other(lang);
 const altHref = alt ? new URL(alt, SITE.url).href : null;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/?index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, SITE.url).href;
-const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || title.length > 48 ? title : `${title} | ${SITE.name}`;
 const ogImage = new URL('/og.png', SITE.url).href;
 
 const org = {
@@ -187,6 +187,40 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
         }
       });
       matchMedia('(min-width: 901px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    </script>
+
+    <script
+      is:inline
+      type="application/json"
+      id="agent-data"
+      set:html={JSON.stringify({
+        lang,
+        packs: d.PACKS.map((p) => ({ name: p.name, summary: p.row, url: new URL(packPath(lang, p.slug), SITE.url).href })),
+        contact: { email: SITE.email, form: new URL(r(lang, 'contact'), SITE.url).href, reply: t.reply, scope: d.SCOPE_LINE },
+      })}
+    />
+    <script is:inline>
+      (() => {
+        const ctx = document.modelContext || navigator.modelContext;
+        const el = document.getElementById('agent-data');
+        if (!ctx || typeof ctx.registerTool !== 'function' || !el) return;
+        const info = JSON.parse(el.textContent);
+        const reply = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
+        try {
+          ctx.registerTool({
+            name: 'list_services',
+            description: 'List the Kumi Works packs (services) with a summary and the URL of each one.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: async () => reply(info.packs),
+          });
+          ctx.registerTool({
+            name: 'get_contact',
+            description: 'Get how to contact Kumi Works to ask for a quote: email, contact form URL and reply time.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: async () => reply(info.contact),
+          });
+        } catch (e) {}
+      })();
     </script>
 
     <main id="contenido">

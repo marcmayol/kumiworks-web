@@ -7,7 +7,7 @@ export const SITE = {
 };
 
 export const DESCRIPTION =
-  'Hacemos webs, apps, herramientas internas y sistemas de IA para empresas. Trabajamos en remoto, en español o en inglés, y te damos el alcance y el presupuesto por escrito antes de empezar.';
+  'Webs, apps, herramientas internas y sistemas de IA para empresas. En remoto, en español o en inglés, con alcance y presupuesto por escrito antes de empezar.';
 
 export type Faq = { q: string; a: string };
 
@@ -117,7 +117,7 @@ export const PACKS: Pack[] = [
     name: 'Pack AI',
     title: 'Pack AI: consultoría de IA y asistentes con los documentos de tu empresa',
     description:
-      'Un cerebro de empresa que responde con los documentos de tu empresa, asistentes y agentes de IA y formación para el equipo. La IA trabaja con las reglas que pones tú.',
+      'Un cerebro de empresa que responde con tus documentos, asistentes y agentes de IA y formación para el equipo. La IA trabaja con las reglas que pones tú.',
     hook: 'La IA trabajando con tus documentos y tus reglas.',
     row: 'Un cerebro de empresa que responde con los documentos de tu empresa, y asistentes que trabajan dentro de las reglas que pones tú.',
     intro:

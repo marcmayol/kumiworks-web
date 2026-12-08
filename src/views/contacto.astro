@@ -27,6 +27,7 @@ const copy = {
     send: 'Enviar',
     help: 'Al enviar se abre tu programa de correo con el mensaje preparado.',
     subject: 'Proyecto',
+    toolDesc: 'Preparar un correo a Kumi Works para pedir presupuesto. Abre el programa de correo de la persona; no envía nada por sí solo.',
     of: 'de',
   },
   en: {
@@ -44,6 +45,7 @@ const copy = {
     send: 'Send',
     help: 'Sending opens your email app with the message ready.',
     subject: 'Project',
+    toolDesc: 'Prepare an email to Kumi Works asking for a quote. It opens the person’s email app; it does not send anything by itself.',
     of: 'from',
   },
 }[lang];
@@ -96,30 +98,32 @@ const schema = [
       method="post"
       enctype="text/plain"
       data-email={SITE.email}
+      toolname="request_quote"
+      tooldescription={copy.toolDesc}
       data-labels={JSON.stringify([copy.subject, copy.of, copy.name, copy.company, copy.email, copy.pack])}
     >
       <div class="field">
         <label for="nombre">{copy.name}</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+        <input id="nombre" name="nombre" toolparamdescription={lang === 'en' ? 'Name of the person' : 'Nombre de la persona'} type="text" autocomplete="name" required />
       </div>
       <div class="field">
         <label for="empresa">{copy.company}</label>
-        <input id="empresa" name="empresa" type="text" autocomplete="organization" />
+        <input id="empresa" name="empresa" toolparamdescription={lang === 'en' ? 'Company name (optional)' : 'Nombre de la empresa (opcional)'} type="text" autocomplete="organization" />
       </div>
       <div class="field">
         <label for="correo">{copy.email}</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" required />
+        <input id="correo" name="correo" toolparamdescription={lang === 'en' ? 'Email address for the reply' : 'Correo para la respuesta'} type="email" autocomplete="email" required />
       </div>
       <div class="field">
         <label for="pack">{copy.pack}</label>
-        <select id="pack" name="pack">
+        <select id="pack" name="pack" toolparamdescription={lang === 'en' ? 'Pack of interest: insight, launch, build or ai (optional)' : 'Pack que interesa: insight, launch, build o ai (opcional)'}>
           <option value="">{copy.unsure}</option>
           {PACKS.map((p) => <option value={p.slug}>{p.name}</option>)}
         </select>
       </div>
       <div class="field field-wide">
         <label for="mensaje">{copy.message}</label>
-        <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+        <textarea id="mensaje" name="mensaje" toolparamdescription={lang === 'en' ? 'What the business needs' : 'Qué necesita la empresa'} rows="6" required></textarea>
       </div>
       <div class="field-wide submit">
         <button class="btn" type="submit">{copy.send}</button>
