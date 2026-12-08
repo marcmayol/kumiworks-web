@@ -1,0 +1,24 @@
+---
+import { CREDITS } from '../data/credits';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const and = lang === 'en' ? 'and' : 'y';
+---
+
+<p>
+  {lang === 'en' ? 'The photographs come from Wikimedia Commons: ' : 'Las fotografías son de Wikimedia Commons: '}
+  {
+    CREDITS.map((c, i) => (
+      <>
+        {c.author} ({c.urls.map((u, j) => (<>{j > 0 && ', '}<a href={u}>{lang === 'en' ? 'photo' : 'foto'} {j + 1}</a></>))}; {c.license})
+        {i < CREDITS.length - 2 ? ', ' : i === CREDITS.length - 2 ? ` ${and} ` : '.'}
+      </>
+    ))
+  }
+  {lang === 'en' ? ' Some of them have been cropped.' : ' Algunas están recortadas.'}
+</p>
