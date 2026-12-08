@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PackPhoto from '../components/PackPhoto.astro';
+import PackCards from '../components/PackCards.astro';
 import { SITE, data } from '../data';
 import { UI, r, packPath, other, type Lang } from '../i18n';
 
@@ -59,21 +59,7 @@ const schema = [
   </section>
 
   <section class="wrap" aria-label={t.packs}>
-    <ul class="rows rows-media">
-      {
-        PACKS.map((p) => (
-          <li class="row reveal">
-            <a href={packPath(lang, p.slug)}>
-              <PackPhoto pack={p} class="row-img" sizes="(max-width: 720px) 30vw, 240px" />
-              <span class="row-name">{p.name}</span>
-              <span class="row-text">
-                <strong class="hook">{p.hook}</strong> {p.row}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <PackCards lang={lang} />
     <p class="note">{MAINTENANCE}</p>
   </section>
 </Base>
