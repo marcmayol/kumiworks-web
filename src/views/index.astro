@@ -32,7 +32,8 @@ const copy = {
     methodMore: 'Más sobre cómo trabajamos',
     portraitAlt: 'Marc Mayol, fundador de Kumi Works',
     aboutH: 'Hablas con quien hace el trabajo.',
-    aboutP: 'Soy Marc Mayol. Trabajo con inteligencia artificial desde 2019 y antes ayudé a entre 30 y 40 empresas a medir su negocio digital.',
+    aboutP: 'Soy Marc Mayol. Desarrollo tecnología y asesoro a empresas en el mundo digital desde 2011, y trabajo con inteligencia artificial desde 2019, mucho antes de que se hiciera popular.',
+    aboutP2: 'Quien te escucha en la primera reunión es quien diseña, programa y te entrega el proyecto. Sin comerciales por medio. Las dudas y los cambios los hablas conmigo, y la IA me ayuda a ir más rápido sin que cambie la persona que tienes delante.',
     aboutMore: 'Más sobre nosotros',
   },
   en: {
@@ -53,7 +54,8 @@ const copy = {
     methodMore: 'More about how we work',
     portraitAlt: 'Marc Mayol, founder of Kumi Works',
     aboutH: 'You talk to the person who does the work.',
-    aboutP: 'I’m Marc Mayol. I have worked with artificial intelligence since 2019, and before that I helped 30 to 40 businesses measure their digital performance.',
+    aboutP: 'I’m Marc Mayol. I have been building technology and advising businesses on digital since 2011, and I have worked with artificial intelligence since 2019, long before it became popular.',
+    aboutP2: 'The person who listens to you in the first meeting is the one who designs, builds and delivers your project. No salespeople in between. You talk questions and changes through with me, and AI helps me work faster without changing who you deal with.',
     aboutMore: 'More about us',
   },
 }[lang];
@@ -163,11 +165,15 @@ const schema = [
 
   <section class="section wrap about" aria-labelledby="about-title">
     <div class="about-head reveal">
-      <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} loading="lazy" decoding="async" />
+      <figure class="founder">
+        <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} loading="lazy" decoding="async" />
+        <figcaption><a href={SITE.personal} rel="me">Marc Mayol</a>, {t.founder}</figcaption>
+      </figure>
       <h2 id="about-title">{copy.aboutH}</h2>
     </div>
     <div class="about-text reveal">
       <p class="lead">{copy.aboutP}</p>
+      <p class="muted">{copy.aboutP2}</p>
       <a class="link" href={r(lang, 'about')}>{copy.aboutMore}</a>
     </div>
   </section>

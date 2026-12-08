@@ -460,3 +460,19 @@ a:active {
     transition: none !important;
   }
 }
+
+.founder {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.founder figcaption {
+  color: var(--faint);
+  font-size: var(--step--1);
+}
+
+.founder figcaption a {
+  color: var(--fg);
+}

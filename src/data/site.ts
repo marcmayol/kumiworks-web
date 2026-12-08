@@ -4,6 +4,7 @@ export const SITE = {
   email: 'hola@kumiworks.dev',
   github: 'https://github.com/marcmayol',
   linkedin: 'https://www.linkedin.com/in/marc-mayol-orell',
+  personal: 'https://marcmayol.com',
   linkedinCompany: 'https://www.linkedin.com/company/kumiworks',
 };
 
