@@ -27,8 +27,6 @@ const copy = {
     why: 'Por qué Kumi',
     kumi: 'Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.',
     where: 'Dónde',
-    photoAlt: 'El santuario de Sant Salvador sobre las terrazas de Artà, en Mallorca',
-    caption: 'Sant Salvador, Artà.',
     whereP: 'El estudio está en Artà, en Mallorca. Trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
   },
   en: {
@@ -47,8 +45,6 @@ const copy = {
     why: 'Why Kumi',
     kumi: 'Kumi (組) means “team” in Japanese. Three parties work on every project: your business, us and the AI. You set the rules, we build, and the AI works within them.',
     where: 'Where',
-    photoAlt: 'The Sant Salvador sanctuary above the terraces of Artà, in Mallorca',
-    caption: 'Sant Salvador, Artà.',
     whereP: 'The studio is in Artà, on the island of Mallorca, Spain. We work remotely with businesses in any country, in English or Spanish.',
   },
 }[lang];
@@ -105,23 +101,11 @@ const schema = [
     <section class="block reveal" aria-labelledby="donde">
       <h2 id="donde">{copy.where}</h2>
       <div class="prose">
-        <figure class="photo">
-          <img
-            src="/img/arta-1920.webp"
-            srcset="/img/arta-960.webp 960w, /img/arta-1920.webp 1920w"
-            sizes="(max-width: 860px) 100vw, 66vw"
-            width="1920"
-            height="1442"
-            alt={copy.photoAlt}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>{copy.caption}</figcaption>
-        </figure>
         <p class="lead">{copy.whereP}</p>
         <div class="actions">
           <a class="link" href={SITE.github} rel="me">GitHub</a>
-          <a class="link" href={SITE.linkedin} rel="me">LinkedIn</a>
+          <a class="link" href={SITE.linkedin} rel="me">{t.linkedinMarc}</a>
+          <a class="link" href={SITE.linkedinCompany}>{t.linkedinCompany}</a>
         </div>
       </div>
     </section>
@@ -185,25 +169,6 @@ const schema = [
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: var(--radius);
-  }
-
-  .photo {
-    margin: 0 0 8px;
-    display: grid;
-    gap: 12px;
-  }
-
-  .photo img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-radius: var(--radius);
-    filter: saturate(0.85) brightness(0.9);
-  }
-
-  .photo figcaption {
-    color: var(--faint);
-    font-size: var(--step--1);
   }
 
   .cta {
