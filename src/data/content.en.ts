@@ -47,9 +47,17 @@ export const METHOD = {
 export const POSTS: Post[] = [
   {
     slug: 'ai-brain',
-    title: 'What AI Brain is and when it pays off for a small business',
+    title: 'AI that answers from your company’s documents: AI Brain',
     description:
-      'AI Brain is our AI system that answers from your company’s documents. What it is, how it differs from ChatGPT and when it is worth setting up.',
+      'An AI assistant that answers from your company’s manuals, price lists and procedures, and shows where each answer comes from. What AI Brain is and when it pays off.',
+    image: 'ai-brain',
+    imageAlt: 'Shelves full of colourful books',
+    summary: [
+      'AI Brain answers your team from your company’s documents and links the document each answer comes from.',
+      'If the answer is not in your documents, it says so instead of making it up.',
+      'It pays off when the same questions keep reaching the same person, or information is spread across folders and emails.',
+      'It does not pay off yet if your processes are not written down anywhere.',
+    ],
     published: '2026-12-07',
     updated: '2026-12-08',
     lead: 'AI Brain is our AI system that answers your team’s questions using your company’s documents: manuals, procedures, price lists, contracts and replies already sent to customers. Every answer links to the document it comes from, so anyone can check it.',
@@ -88,19 +96,32 @@ export const POSTS: Post[] = [
         ],
       },
       {
-        h: 'Under control',
+        h: 'Who controls what it does',
         p: [
           'The AI only acts within the rules you define. If, besides answering, it has to do something, such as sending an email or changing an order, a person approves it first and it is logged.',
         ],
       },
     ],
+    faq: [
+      { q: 'Which documents can AI Brain use?', a: 'The ones you choose: manuals, procedures, price lists, contracts, FAQs or replies already sent to customers. You decide which go in and who can see each one.' },
+      { q: 'Where does my team use it?', a: 'Where they already work: email, the company chat or the intranet.' },
+      { q: 'Who sets up AI Brain?', a: 'Kumi Works, Marc Mayol’s studio. We set it up as part of Pack AI and train your team to use it.' },
+    ],
     cta: { text: 'AI Brain is our flagship product and comes with Pack AI.', href: '/en/services/ai', label: 'See Pack AI' },
   },
   {
     slug: 'audit-before-ai',
-    title: 'Before bringing AI into your business, start with an audit',
+    title: 'How to start using AI in your business without wasting money',
     description:
-      'Buying an AI tool and then looking for somewhere to use it is expensive. How to find which tasks to automate first, with or without AI.',
+      'Before paying for an AI tool, write down the tasks that repeat and rank them by impact. That is how you decide what to automate first, with or without AI.',
+    image: 'diag',
+    imageAlt: 'Tape, scissors, a cutter and sticky notes on a blue table',
+    summary: [
+      'Before choosing a tool, write down the tasks that repeat for one week.',
+      'Many tasks can be automated without AI, which is cheaper and fails less.',
+      'AI is useful when text has to be understood: emails, contracts or meetings.',
+      'Start with what saves the most hours at the lowest risk.',
+    ],
     published: '2026-12-07',
     updated: '2026-12-08',
     lead: 'Many businesses start with AI the wrong way round: they sign up for a tool and then look for somewhere to use it. A few months later they are paying for licences hardly anyone opens. Starting with the tasks costs less.',
@@ -137,13 +158,26 @@ export const POSTS: Post[] = [
         p: ['The plan is yours and you can carry it out with anyone you like.'],
       },
     ],
+    faq: [
+      { q: 'How much does it cost to start with AI in a small business?', a: 'It depends on the tasks and the tools you already have. With the audit you know what is worth doing and what it would cost before spending anything on licences.' },
+      { q: 'Do I need to know about AI to do the audit?', a: 'No. Your team only has to write down what they do for one week. We do the rest with you.' },
+      { q: 'Who can do the audit?', a: 'You can do it yourself with the steps in this article. If you would rather we did it, that is Kumi Works’ Pack Diagnosis, and the plan is yours even if you then work with another company.' },
+    ],
     cta: { text: 'If you want us to do the audit for you:', href: '/en/services/diagnosis', label: 'See Pack Diagnosis' },
   },
   {
     slug: 'questions-before-hiring-a-website',
-    title: 'Seven questions to ask before commissioning a website or an app',
+    title: 'What to ask before commissioning a website or an app',
     description:
       'What to ask an agency or a developer before commissioning a website or an app: code ownership, quote, maintenance, SEO and training.',
+    image: 'web',
+    imageAlt: 'A person sketching screens on paper next to a mug',
+    summary: [
+      'The domain and the code have to be in your company’s name.',
+      'Ask in writing what the quote includes and what it leaves out.',
+      'Ask how long the included maintenance lasts and what it costs afterwards.',
+      'Nobody can promise you the top spot on Google, but they can deliver the basics done properly.',
+    ],
     published: '2026-12-07',
     updated: '2026-12-08',
     lead: 'Commissioning a website or an app without asking the right questions often ends in surprises: a domain in someone else’s name, a website you cannot touch or a maintenance bill nobody mentioned. These are the questions worth asking before you sign.',
@@ -190,6 +224,11 @@ export const POSTS: Post[] = [
           'Ask how often you will see something working. Working in phases and reviewing at the end of each one avoids finding the problems on delivery day.',
         ],
       },
+    ],
+    faq: [
+      { q: 'How much does a business website cost?', a: 'It depends on how many pages it has, whether it needs a shop or custom features, and on maintenance. Always ask for the scope in writing so you can compare quotes.' },
+      { q: 'How long does it take to build a website?', a: 'It depends on the scope. Whoever builds it should give you the timeline by phase, along with the quote.' },
+      { q: 'Who can build me a website or an app?', a: 'An agency, a freelance developer or a studio like Kumi Works, which builds websites, apps and custom software remotely. Whoever it is, ask them these seven questions.' },
     ],
     cta: { text: 'With Pack Build, all of this is in writing.', href: '/en/services/build', label: 'See Pack Build' },
   },

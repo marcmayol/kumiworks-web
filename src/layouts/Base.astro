@@ -18,13 +18,14 @@ interface Props {
   crumbs?: Crumb[];
   schema?: Record<string, unknown>[];
   markdown?: string;
+  image?: string;
   noindex?: boolean;
   lang?: Lang;
   /** Path of this page in the other language. */
   alt?: string;
 }
 
-const { title, description, crumbs = [], schema = [], markdown, noindex = false, lang = 'es', alt } = Astro.props;
+const { title, description, crumbs = [], schema = [], markdown, noindex = false, lang = 'es', alt, image } = Astro.props;
 const t = UI[lang];
 const d = data(lang);
 const altLang = other(lang);
@@ -32,7 +33,7 @@ const altHref = alt ? new URL(alt, SITE.url).href : null;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/?index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, SITE.url).href;
 const fullTitle = title.includes(SITE.name) || title.length > 48 ? title : `${title} | ${SITE.name}`;
-const ogImage = new URL('/og.png', SITE.url).href;
+const ogImage = new URL(image ?? '/og.png', SITE.url).href;
 
 const org = {
   '@context': 'https://schema.org',

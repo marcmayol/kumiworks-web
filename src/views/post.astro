@@ -15,6 +15,11 @@ const url = `${SITE.url}${path}`;
 const twin = twinPost(lang, post.slug);
 const by = lang === 'en' ? 'By' : 'Por';
 const next = lang === 'en' ? 'Next step' : 'Siguiente paso';
+const L = {
+  es: { summary: 'En resumen', faq: 'Preguntas frecuentes', author: 'Quién lo escribe', bio: 'Marc Mayol fundó Kumi Works. Desde 2011 desarrolla tecnología y asesora a empresas en lo digital, y en 2019 empezó a trabajar con IA, mucho antes de que se hiciera popular. Hoy hace webs, apps, software a medida y sistemas de IA para empresas, en remoto desde Mallorca.' },
+  en: { summary: 'In short', faq: 'Frequently asked questions', author: 'Who wrote it', bio: 'Marc Mayol founded Kumi Works. He has built technology and advised businesses on digital since 2011, and started working with AI in 2019, long before it became popular. Today he builds websites, apps, custom software and AI systems for businesses, remotely from Mallorca.' },
+}[lang];
+const og = `/img/og-${post.image}.jpg`;
 
 const schema = [
   {
@@ -26,9 +31,15 @@ const schema = [
     dateModified: post.updated,
     inLanguage: lang === 'en' ? 'en' : 'es-ES',
     mainEntityOfPage: url,
-    image: `${SITE.url}/og.png`,
+    image: `${SITE.url}${og}`,
     author: { '@id': `${SITE.url}/sobre#marc`, '@type': 'Person', name: 'Marc Mayol', url: `${SITE.url}${r(lang, 'about')}` },
     publisher: { '@id': `${SITE.url}/#kumiworks` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang === 'en' ? 'en' : 'es-ES',
+    mainEntity: post.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 ---
@@ -42,19 +53,39 @@ const schema = [
   ]}
   schema={schema}
   markdown={`${path}.md`}
+  image={og}
   lang={lang}
   alt={twin ? postPath(other(lang), twin.slug) : undefined}
 >
   <article class="wrap post">
+    <img
+      class="post-banner"
+      src={`/img/post-${post.image}-1200.webp`}
+      srcset={`/img/post-${post.image}-640.webp 640w, /img/post-${post.image}-1200.webp 1200w, /img/post-${post.image}-2400.webp 2400w`}
+      sizes="(max-width: 1248px) 92vw, 1104px"
+      width="2400"
+      height="600"
+      alt={post.imageAlt}
+      fetchpriority="high"
+      decoding="async"
+    />
+
     <header class="post-head">
       <h1>{post.title}</h1>
       <p class="meta">
         {by} <a href={r(lang, 'about')}>Marc Mayol</a>, <time datetime={post.published}>{fmtDate(lang, post.published)}</time>
       </p>
+      <p class="lead">{post.lead}</p>
     </header>
 
+    <section class="post-summary" aria-labelledby="resumen">
+      <h2 id="resumen">{L.summary}</h2>
+      <ul>
+        {post.summary.map((x) => <li>{x}</li>)}
+      </ul>
+    </section>
+
     <div class="prose">
-      <p class="lead">{post.lead}</p>
       {
         post.sections.map((s) => (
           <>
@@ -72,6 +103,27 @@ const schema = [
       }
     </div>
 
+    <section class="post-faq" aria-labelledby="faq">
+      <h2 id="faq">{L.faq}</h2>
+      {
+        post.faq.map((f) => (
+          <div>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <aside class="post-author" aria-labelledby="autor">
+      <img src="/img/marc.webp" width="738" height="738" alt="Marc Mayol" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="autor">{L.author}</h2>
+        <p>{L.bio}</p>
+        <p><a href={r(lang, 'about')}>{t.nav.about}</a></p>
+      </div>
+    </aside>
+
     <aside class="post-cta" aria-label={next}>
       <p class="lead">{post.cta.text}</p>
       <div class="actions">
@@ -86,13 +138,92 @@ const schema = [
   .post {
     display: grid;
     gap: 48px;
-    padding-block: clamp(48px, 8vw, 112px) 0;
+    padding-block: clamp(24px, 4vw, 48px) 0;
+  }
+
+  .post > :not(.post-banner) {
+    max-width: 44em;
+    width: 100%;
+  }
+
+  .post-banner {
+    display: block;
+    width: 100%;
+    height: clamp(96px, 14vw, 180px);
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: saturate(0.85) brightness(0.85);
   }
 
   .post-head {
     display: grid;
     gap: 20px;
-    max-width: 44em;
+  }
+
+  .post-summary {
+    display: grid;
+    gap: 16px;
+    padding: 24px 28px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .post-summary h2 {
+    font-size: var(--step-1);
+  }
+
+  .post-summary ul {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 8px;
+  }
+
+  .post-summary li::marker {
+    color: var(--accent);
+  }
+
+  .post-faq {
+    display: grid;
+    gap: 24px;
+  }
+
+  .post-faq h3 {
+    font-size: var(--step-0);
+    margin: 0 0 6px;
+  }
+
+  .post-faq p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .post-author {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .post-author img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .post-author h2 {
+    font-size: var(--step-0);
+    margin: 0 0 8px;
+  }
+
+  .post-author p {
+    margin: 0 0 8px;
+    color: var(--muted);
   }
 
   .post-head h1 {
@@ -112,7 +243,6 @@ const schema = [
   .post-cta {
     display: grid;
     gap: 24px;
-    max-width: 44em;
     padding-top: 40px;
     border-top: 1px solid var(--line);
   }

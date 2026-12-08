@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, data } from '../data';
-import { UI, r, postPath, other, type Lang } from '../i18n';
+import { UI, r, postPath, other, fmtDate, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -18,6 +18,7 @@ const copy = {
     description: 'Artículos de Kumi Works sobre IA para empresas, AI Brain, webs, apps y software a medida.',
     hook: 'Lo que explicamos a nuestros clientes, por escrito.',
     list: 'Artículos',
+    read: 'Leer el artículo',
   },
   en: {
     name: 'Kumi Works blog',
@@ -25,6 +26,7 @@ const copy = {
     description: 'Articles by Kumi Works on AI for businesses, AI Brain, websites, apps and custom software.',
     hook: 'What we explain to our clients, in writing.',
     list: 'Articles',
+    read: 'Read the article',
   },
 }[lang];
 
@@ -55,15 +57,32 @@ const schema = [
     <p class="hook">{copy.hook}</p>
   </section>
 
-  <section class="wrap" aria-label={copy.list}>
-    <ul class="rows">
+  <section class="wrap" aria-labelledby="lista">
+    <h2 id="lista" class="sr-only">{copy.list}</h2>
+    <ul class="posts">
       {
-        POSTS.map((p) => (
-          <li class="row reveal">
-            <a href={postPath(lang, p.slug)}>
-              <span class="row-name">{p.title}</span>
-              <span class="row-text">{p.description}</span>
+        POSTS.map((p, i) => (
+          <li class="post-item reveal">
+            <a class="post-item-photo" href={postPath(lang, p.slug)} tabindex="-1" aria-hidden="true">
+              <img
+                src={`/img/post-${p.image}-1200.webp`}
+                srcset={`/img/post-${p.image}-640.webp 640w, /img/post-${p.image}-1200.webp 1200w`}
+                sizes="(max-width: 900px) 92vw, 832px"
+                width="1200"
+                height="300"
+                alt=""
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
             </a>
+            <p class="post-item-date">
+              <time datetime={p.published}>{fmtDate(lang, p.published)}</time>
+            </p>
+            <h3>
+              <a href={postPath(lang, p.slug)}>{p.title}</a>
+            </h3>
+            <p class="post-item-text">{p.description}</p>
+            <a class="link" href={postPath(lang, p.slug)}>{copy.read}</a>
           </li>
         ))
       }
@@ -81,6 +100,75 @@ const schema = [
   .page-head h1 {
     font-size: var(--step-4);
     letter-spacing: -0.04em;
+  }
+
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(48px, 6vw, 72px);
+    max-width: 52rem;
+  }
+
+  .post-item {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  .post-item-photo {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .post-item-photo img {
+    display: block;
+    width: 100%;
+    height: clamp(88px, 11vw, 132px);
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.85);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .post-item:hover .post-item-photo img {
+    transform: scale(1.02);
+  }
+
+  .post-item-date {
+    margin: 0;
+    color: var(--faint);
+    font-size: var(--step--1);
+  }
+
+  .post-item h3 {
+    margin: 0;
+    font-size: var(--step-2);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .post-item h3 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .post-item h3 a:hover {
+    color: var(--accent);
+  }
+
+  .post-item-text {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-item-photo img {
+      transition: none;
+    }
   }
 
   .hook {
