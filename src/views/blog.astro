@@ -131,11 +131,6 @@ const schema = [
     height: clamp(88px, 11vw, 132px);
     object-fit: cover;
     filter: saturate(0.85) brightness(0.85);
-    transition: transform 0.4s var(--ease);
-  }
-
-  .post-item:hover .post-item-photo img {
-    transform: scale(1.02);
   }
 
   .post-item-date {
@@ -163,12 +158,6 @@ const schema = [
   .post-item-text {
     margin: 0;
     color: var(--muted);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .post-item-photo img {
-      transition: none;
-    }
   }
 
   .hook {
