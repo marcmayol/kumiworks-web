@@ -2,6 +2,8 @@
 /* critique: casi negro y un solo ámbar; titulares grandes en Space Grotesk; filas, no tarjetas; las imágenes son producto real */
 /* waive F8: el brief pide aparición al hacer scroll y parallax en las imágenes; el parallax solo va en la imagen grande */
 /* waive 78: los h2 de las páginas de pack son etiquetas de columna, no cabeceras de sección */
+/* waive 44c, 44a, 79: las páginas interiores abren con un título corto a propósito; la portada lleva la foto */
+/* waive 77, 59: artículos y bloques de cierre son texto; su sitio está en la columna de lectura */
 
 :root {
   --bg: #0f0f10;

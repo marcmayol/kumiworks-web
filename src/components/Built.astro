@@ -19,9 +19,9 @@ const { BUILT } = data(lang);
     {
       BUILT.items.map((w) => (
         <li>
-          <p class="built-tag">{w.tag}</p>
           <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
           <p class="built-text">{w.text}</p>
+          <p class="built-tag">{w.tag}</p>
         </li>
       ))
     }
@@ -63,7 +63,7 @@ const { BUILT } = data(lang);
   }
 
   .built-tag {
-    margin: 0;
+    margin: 8px 0 0;
     color: var(--faint);
     font-size: var(--step--1);
   }
