@@ -1,0 +1,9 @@
+---
+import View from '../../../views/pack.astro';
+import { data, type Pack } from '../../../data';
+
+export const getStaticPaths = () => data('en').PACKS.map((pack) => ({ params: { pack: pack.slug }, props: { pack } }));
+const { pack } = Astro.props as { pack: Pack };
+---
+
+<View lang="en" pack={pack} />

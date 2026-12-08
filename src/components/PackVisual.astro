@@ -1,45 +1,117 @@
 ---
+import type { Lang } from '../i18n';
+
 interface Props {
   slug: 'insight' | 'launch' | 'build' | 'ai';
+  lang?: Lang;
 }
-const { slug } = Astro.props;
+const { slug, lang = 'es' } = Astro.props;
 
-const labels = {
-  insight: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
-  launch: 'Ejemplo de web en el móvil, junto al editor con el que cambias tú los textos.',
-  build: 'Ejemplo de panel a medida con los pedidos que llegan de la web, el correo y el ERP.',
-  ai: 'Ejemplo de cerebro de empresa: responde una pregunta con la política de devoluciones y espera tu aprobación antes de enviar la respuesta.',
-};
+const T = {
+  es: {
+    tag: 'Ejemplo',
+    labels: {
+      insight: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
+      launch: 'Ejemplo de web en el móvil, junto al editor con el que cambias tú los textos.',
+      build: 'Ejemplo de panel a medida con los pedidos que llegan de la web, el correo y el ERP.',
+      ai: 'Ejemplo de cerebro de empresa: responde una pregunta con la política de devoluciones y espera tu aprobación antes de enviar la respuesta.',
+    },
+    plan: 'Plan por fases',
+    phase: 'Fase',
+    phases: [
+      'Pasar los pedidos del correo al ERP',
+      'Responder dudas de clientes con tus documentos',
+      'Informe de ventas automático cada lunes',
+    ],
+    noAi: 'Sin IA',
+    withAi: 'Con IA',
+    byImpact: 'Ordenado por impacto',
+    siteH: 'Tu negocio, en el móvil de tus clientes.',
+    book: 'Reservar',
+    field: 'Título de la portada',
+    save: 'Guardar',
+    orders: 'Pedidos',
+    sync: 'Conectado a tu ERP y tu hoja de cálculo',
+    cols: ['Pedido', 'Llega por', 'Estado'],
+    web: 'Web',
+    mail: 'Correo',
+    isNew: 'Nuevo',
+    prep: 'En preparación',
+    sent: 'Enviado',
+    q: '¿Cuántos días tiene un cliente para devolver un pedido?',
+    a: 'Treinta días desde la entrega, con el ticket o la factura.',
+    source: 'Política de devoluciones.pdf, página 2',
+    approveQ: 'Enviar esta respuesta al cliente',
+    approve: 'Aprobar',
+    edit: 'Editar',
+  },
+  en: {
+    tag: 'Example',
+    labels: {
+      insight: 'Example of a phased plan: three improvements ordered by impact, some with AI and some without.',
+      launch: 'Example of a website on a phone, next to the editor you use to change the text yourself.',
+      build: 'Example of a custom dashboard with the orders that come in from the website, email and the ERP.',
+      ai: 'Example of a company brain: it answers a question from the returns policy and waits for your approval before sending the reply.',
+    },
+    plan: 'Phased plan',
+    phase: 'Phase',
+    phases: [
+      'Move orders from email into the ERP',
+      'Answer customer questions with your documents',
+      'Automatic sales report every Monday',
+    ],
+    noAi: 'No AI',
+    withAi: 'With AI',
+    byImpact: 'Ordered by impact',
+    siteH: 'Your business, on your customers’ phones.',
+    book: 'Book now',
+    field: 'Home page title',
+    save: 'Save',
+    orders: 'Orders',
+    sync: 'Connected to your ERP and your spreadsheet',
+    cols: ['Order', 'Comes from', 'Status'],
+    web: 'Website',
+    mail: 'Email',
+    isNew: 'New',
+    prep: 'Being prepared',
+    sent: 'Shipped',
+    q: 'How many days does a customer have to return an order?',
+    a: 'Thirty days from delivery, with the receipt or invoice.',
+    source: 'Returns policy.pdf, page 2',
+    approveQ: 'Send this reply to the customer',
+    approve: 'Approve',
+    edit: 'Edit',
+  },
+}[lang];
+
+const bars = ['92%', '78%', '46%'];
+const ai = [false, true, false];
+const rows = [
+  { id: 1042, from: T.web, status: T.isNew, cls: 'chip chip-ai' },
+  { id: 1041, from: T.mail, status: T.prep, cls: 'chip' },
+  { id: 1040, from: 'ERP', status: T.prep, cls: 'chip' },
+  { id: 1039, from: T.web, status: T.sent, cls: 'chip chip-done' },
+];
 ---
 
-<figure class={`pv pv-${slug}`} role="img" aria-label={labels[slug]}>
-  <span class="pv-tag" aria-hidden="true">Ejemplo</span>
+<figure class={`pv pv-${slug}`} role="img" aria-label={T.labels[slug]}>
+  <span class="pv-tag" aria-hidden="true">{T.tag}</span>
 
   {
     slug === 'insight' && (
       <div class="card doc" aria-hidden="true">
-        <p class="doc-title">Plan por fases</p>
+        <p class="doc-title">{T.plan}</p>
         <ol class="phases">
-          <li>
-            <span class="ph">Fase 1</span>
-            <span class="ph-text">Pasar los pedidos del correo al ERP</span>
-            <span class="chip">Sin IA</span>
-            <span class="bar"><i style="--w: 92%" /></span>
-          </li>
-          <li>
-            <span class="ph">Fase 2</span>
-            <span class="ph-text">Responder dudas de clientes con tus documentos</span>
-            <span class="chip chip-ai">Con IA</span>
-            <span class="bar"><i style="--w: 78%" /></span>
-          </li>
-          <li>
-            <span class="ph">Fase 3</span>
-            <span class="ph-text">Informe de ventas automático cada lunes</span>
-            <span class="chip">Sin IA</span>
-            <span class="bar"><i style="--w: 46%" /></span>
-          </li>
+          {T.phases.map((text, i) => (
+            <li>
+              <span class="ph">{T.phase} {i + 1}</span>
+              <span class="ph-text">{text}</span>
+              <span class={ai[i] ? 'chip chip-ai' : 'chip'}>{ai[i] ? T.withAi : T.noAi}</span>
+              <span class="bar"><i style={`--w: ${bars[i]}`} /></span>
+            </li>
+          ))}
         </ol>
-        <p class="doc-foot">Ordenado por impacto</p>
+        <p class="doc-foot">{T.byImpact}</p>
       </div>
     )
   }
@@ -56,16 +128,16 @@ const labels = {
             <div class="site-hero">
               <img src="/img/costa-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
             </div>
-            <p class="site-h">Tu negocio, en el móvil de tus clientes.</p>
-            <span class="site-btn">Reservar</span>
+            <p class="site-h">{T.siteH}</p>
+            <span class="site-btn">{T.book}</span>
             <span class="line" />
             <span class="line short" />
           </div>
         </div>
         <div class="card editor">
-          <p class="ed-label">Título de la portada</p>
-          <p class="ed-field">Tu negocio, en el móvil de tus clientes.</p>
-          <span class="ed-save">Guardar</span>
+          <p class="ed-label">{T.field}</p>
+          <p class="ed-field">{T.siteH}</p>
+          <span class="ed-save">{T.save}</span>
         </div>
       </div>
     )
@@ -75,46 +147,25 @@ const labels = {
     slug === 'build' && (
       <div class="card panel" aria-hidden="true">
         <div class="panel-head">
-          <p class="doc-title">Pedidos</p>
-          <span class="sync">Conectado a tu ERP y tu hoja de cálculo</span>
+          <p class="doc-title">{T.orders}</p>
+          <span class="sync">{T.sync}</span>
         </div>
         <table>
           <thead>
             <tr>
-              <th>Pedido</th>
-              <th>Llega por</th>
-              <th>Estado</th>
+              {T.cols.map((c) => <th>{c}</th>)}
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="mono">1042</td>
-              <td>Web</td>
-              <td>
-                <span class="chip chip-ai">Nuevo</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="mono">1041</td>
-              <td>Correo</td>
-              <td>
-                <span class="chip">En preparación</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="mono">1040</td>
-              <td>ERP</td>
-              <td>
-                <span class="chip">En preparación</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="mono">1039</td>
-              <td>Web</td>
-              <td>
-                <span class="chip chip-done">Enviado</span>
-              </td>
-            </tr>
+            {rows.map((row) => (
+              <tr>
+                <td class="mono">{row.id}</td>
+                <td>{row.from}</td>
+                <td>
+                  <span class={row.cls}>{row.status}</span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -124,16 +175,16 @@ const labels = {
   {
     slug === 'ai' && (
       <div class="card chat" aria-hidden="true">
-        <p class="msg msg-q">¿Cuántos días tiene un cliente para devolver un pedido?</p>
+        <p class="msg msg-q">{T.q}</p>
         <div class="msg msg-a">
-          <p>Treinta días desde la entrega, con el ticket o la factura.</p>
-          <span class="source">Política de devoluciones.pdf, página 2</span>
+          <p>{T.a}</p>
+          <span class="source">{T.source}</span>
         </div>
         <div class="approve">
-          <p>Enviar esta respuesta al cliente</p>
+          <p>{T.approveQ}</p>
           <div class="approve-actions">
-            <span class="ap-btn">Aprobar</span>
-            <span class="ap-ghost">Editar</span>
+            <span class="ap-btn">{T.approve}</span>
+            <span class="ap-ghost">{T.edit}</span>
           </div>
         </div>
       </div>

@@ -1,0 +1,278 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data';
+import { UI, r, packPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const copy = {
+  es: {
+    title: 'Omoikane: memoria local para agentes de IA, de código abierto',
+    description:
+      'Omoikane guarda lo que aprende un agente de IA en un SQLite local y se lo devuelve cuando hace falta, en unos 35 ms. Rust, MCP y licencia MIT.',
+    schema: 'Memoria local para agentes de IA: un binario de Rust y un archivo SQLite, con recuerdo automático.',
+    hook: 'Memoria local para agentes de IA.',
+    lead: 'Un agente aprende cosas en cada sesión y las pierde al cerrarla. Omoikane las guarda como memorias cortas en un archivo SQLite y se las devuelve cuando lo que escribes tiene que ver con ellas.',
+    gh: 'Ver el código en GitHub',
+    crates: 'Omoikane en crates.io',
+    bannerAlt: 'Ilustración de Omoikane, el dios japonés que reúne los pensamientos, con hilos de luz ámbar que salen de su mano',
+    what: 'Qué hace',
+    facts: [
+      'Pasa al agente la memoria que hace falta en unos 35 ms, y no le pasa nada cuando no hay relación (el 93 % de los mensajes reales).',
+      'Entiende la pregunta aunque cambies las palabras, en 101 idiomas.',
+      'En su benchmark público de 250 preguntas, la memoria buena sale la primera en el 89 % de los casos.',
+      'Funciona con 15 agentes, entre ellos Claude Code, Codex, Gemini CLI, Cursor y Copilot.',
+      'Un solo binario, sin servidor, sin Python ni Docker. Funciona sin internet en Windows, Linux y macOS.',
+    ],
+    looks: 'Cómo se ve',
+    demo: 'Omoikane recupera un aviso guardado al empezar una sesión nueva, y no dice nada cuando no hay nada relacionado.',
+    business: 'En tu empresa',
+    b1: 'Omoikane es la base del cerebro de empresa del',
+    b2: 'Lo adaptamos a los documentos y procesos de tu empresa, y separa la memoria de cada equipo o cliente.',
+    install: 'Instalarlo',
+    inCC: 'En Claude Code:',
+    inTerm: 'Desde la terminal, con Rust:',
+  },
+  en: {
+    title: 'Omoikane: open-source local memory for AI agents',
+    description:
+      'Omoikane stores what an AI agent learns in a local SQLite file and gives it back when needed, in about 35 ms. Rust, MCP and MIT licence.',
+    schema: 'Local memory for AI agents: a Rust binary and a SQLite file, with automatic recall.',
+    hook: 'Local memory for AI agents.',
+    lead: 'An agent learns things in every session and loses them when the session closes. Omoikane stores them as short memories in a SQLite file and gives them back when what you write is related.',
+    gh: 'See the code on GitHub',
+    crates: 'Omoikane on crates.io',
+    bannerAlt: 'Illustration of Omoikane, the Japanese god who gathers thoughts, with threads of amber light coming from his hand',
+    what: 'What it does',
+    facts: [
+      'It gives the agent the memory it needs in about 35 ms, and gives it nothing when nothing is related (93 % of real messages).',
+      'It understands the question even if you change the words, in 101 languages.',
+      'In its public benchmark of 250 questions, the right memory comes first in 89 % of cases.',
+      'It works with 15 agents, including Claude Code, Codex, Gemini CLI, Cursor and Copilot.',
+      'A single binary, no server, no Python or Docker. It works offline on Windows, Linux and macOS.',
+    ],
+    looks: 'What it looks like',
+    demo: 'Omoikane recalls a saved warning when a new session starts, and says nothing when nothing is related.',
+    business: 'In your business',
+    b1: 'Omoikane is the base of the company brain in',
+    b2: 'We adapt it to your company’s documents and processes, and it keeps each team’s or client’s memory separate.',
+    install: 'Install it',
+    inCC: 'In Claude Code:',
+    inTerm: 'From the terminal, with Rust:',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: 'Omoikane',
+    description: copy.schema,
+    codeRepository: 'https://github.com/marcmayol/omoikane',
+    programmingLanguage: 'Rust',
+    license: 'https://opensource.org/licenses/MIT',
+    version: '1.22.1',
+    author: { '@id': `${SITE.url}/sobre#marc` },
+    publisher: { '@id': `${SITE.url}/#kumiworks` },
+    image: `${SITE.url}/img/omoikane-banner.webp`,
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  crumbs={[
+    { name: t.legal.openSource, path: r(lang, 'openSource') },
+    { name: 'Omoikane', path: r(lang, 'omoikane') },
+  ]}
+  schema={schema}
+  lang={lang}
+  alt={r(other(lang), 'omoikane')}
+>
+  <section class="wrap page-head">
+    <nav aria-label={t.crumbs} class="crumbs"><a href={r(lang, 'openSource')}>{t.legal.openSource}</a></nav>
+    <h1>Omoikane</h1>
+    <p class="hook">{copy.hook}</p>
+    <p class="lead">{copy.lead}</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/marcmayol/omoikane">{copy.gh}</a>
+      <a class="link" href="https://crates.io/crates/omoikane">{copy.crates}</a>
+    </div>
+  </section>
+
+  <figure class="banner">
+    <div class="banner-frame">
+      <img
+        class="parallax"
+        src="/img/omoikane-banner.webp"
+        width="1600"
+        height="678"
+        alt={copy.bannerAlt}
+        decoding="async"
+      />
+    </div>
+  </figure>
+
+  <div class="wrap body">
+    <section class="block reveal" aria-labelledby="que-hace">
+      <h2 id="que-hace">{copy.what}</h2>
+      <ul class="facts">
+        {copy.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </section>
+
+    <section class="block reveal" aria-labelledby="demo">
+      <h2 id="demo">{copy.looks}</h2>
+      <figure class="demo">
+        <video
+          src="/img/omoikane-demo.mp4"
+          poster="/img/omoikane-demo-poster.webp"
+          width="960"
+          height="360"
+          controls
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-describedby="demo-caption"></video>
+        <figcaption id="demo-caption" class="muted">{copy.demo}</figcaption>
+      </figure>
+    </section>
+
+    <section class="block reveal" aria-labelledby="empresa">
+      <h2 id="empresa">{copy.business}</h2>
+      <p class="lead">
+        {copy.b1} <a href={packPath(lang, 'ai')}>Pack AI</a>. {copy.b2}
+      </p>
+    </section>
+
+    <section class="block reveal" aria-labelledby="instalar">
+      <h2 id="instalar">{copy.install}</h2>
+      <div class="install">
+        <p class="muted">{copy.inCC}</p>
+        <pre><code>/plugin marketplace add marcmayol/drac-plugins
+/plugin install omoikane@drac</code></pre>
+        <p class="muted">{copy.inTerm}</p>
+        <pre><code>cargo install omoikane</code></pre>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px);
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .hook {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .banner {
+    margin: 0;
+  }
+
+  .banner-frame {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    height: clamp(240px, 42vw, 560px);
+  }
+
+  .banner-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    padding-block: clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block h2 {
+    font-size: var(--step-2);
+  }
+
+  .facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts li:first-child {
+    padding-top: 0;
+  }
+
+  .facts li:last-child {
+    border-bottom: 0;
+  }
+
+  .demo {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .demo video {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .demo figcaption {
+    font-size: var(--step--1);
+  }
+
+  .install {
+    display: grid;
+    gap: 12px;
+  }
+
+  pre {
+    margin: 0 0 12px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

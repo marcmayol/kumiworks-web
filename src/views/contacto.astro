@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, data } from '../data';
+import { UI, r, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { PACKS, SCOPE_LINE } = data(lang);
+const t = UI[lang];
+
+const copy = {
+  es: {
+    title: 'Contacto: pide presupuesto de software o IA para tu empresa',
+    description: 'Cuéntanos qué necesitas y te respondemos en menos de 48 horas. Alcance y presupuesto por escrito antes de empezar.',
+    direct: 'Si prefieres escribirnos directamente:',
+    photoAlt: 'Acantilados y mar azul en la costa nordeste de Mallorca',
+    caption: 'Costa nordeste de Mallorca.',
+    name: 'Nombre',
+    company: 'Empresa',
+    email: 'Correo',
+    pack: 'Pack',
+    unsure: 'Aún no lo sé',
+    message: '¿Qué necesitas?',
+    send: 'Enviar',
+    help: 'Al enviar se abre tu programa de correo con el mensaje preparado.',
+    subject: 'Proyecto',
+    of: 'de',
+  },
+  en: {
+    title: 'Contact: ask for a quote for software or AI for your business',
+    description: 'Tell us what you need and we will reply within 48 hours. Written scope and quote before we start.',
+    direct: 'If you prefer to email us directly:',
+    photoAlt: 'Cliffs and blue sea on the north-east coast of Mallorca',
+    caption: 'North-east coast of Mallorca.',
+    name: 'Name',
+    company: 'Company',
+    email: 'Email',
+    pack: 'Pack',
+    unsure: 'Not sure yet',
+    message: 'What do you need?',
+    send: 'Send',
+    help: 'Sending opens your email app with the message ready.',
+    subject: 'Project',
+    of: 'from',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    url: `${SITE.url}${r(lang, 'contact')}`,
+    about: { '@id': `${SITE.url}/#kumiworks` },
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  crumbs={[{ name: t.nav.contact, path: r(lang, 'contact') }]}
+  schema={schema}
+  lang={lang}
+  alt={r(other(lang), 'contact')}
+>
+  <section class="wrap contact">
+    <div class="contact-head">
+      <h1>{t.tellUs}</h1>
+      <p class="lead">{SCOPE_LINE} {t.reply}</p>
+      <p class="direct">
+        <span class="muted">{copy.direct}</span>
+        <a class="mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <figure class="photo">
+        <img
+          src="/img/costa-960.webp"
+          srcset="/img/costa-960.webp 960w, /img/costa-1920.webp 1920w"
+          sizes="(max-width: 860px) 100vw, 40vw"
+          width="1920"
+          height="1440"
+          alt={copy.photoAlt}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{copy.caption}</figcaption>
+      </figure>
+    </div>
+
+    <form
+      class="form"
+      id="contacto-form"
+      action={`mailto:${SITE.email}`}
+      method="post"
+      enctype="text/plain"
+      data-email={SITE.email}
+      data-labels={JSON.stringify([copy.subject, copy.of, copy.name, copy.company, copy.email, copy.pack])}
+    >
+      <div class="field">
+        <label for="nombre">{copy.name}</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="empresa">{copy.company}</label>
+        <input id="empresa" name="empresa" type="text" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="correo">{copy.email}</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="pack">{copy.pack}</label>
+        <select id="pack" name="pack">
+          <option value="">{copy.unsure}</option>
+          {PACKS.map((p) => <option value={p.slug}>{p.name}</option>)}
+        </select>
+      </div>
+      <div class="field field-wide">
+        <label for="mensaje">{copy.message}</label>
+        <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+      </div>
+      <div class="field-wide submit">
+        <button class="btn" type="submit">{copy.send}</button>
+        <p class="muted small" id="form-help">{copy.help}</p>
+      </div>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contacto-form') as HTMLFormElement | null;
+  if (form) {
+    const pack = new URLSearchParams(location.search).get('pack');
+    const select = form.querySelector<HTMLSelectElement>('#pack');
+    if (pack && select && [...select.options].some((o) => o.value === pack)) select.value = pack;
+    const [project, of, name, company, email, packLabel] = JSON.parse(form.dataset.labels ?? '[]') as string[];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const packName = select?.selectedOptions[0]?.text ?? '';
+      const subject = `${project}${data.get('empresa') ? ` ${of} ${data.get('empresa')}` : ''}: ${packName}`;
+      const body = [
+        `${name}: ${data.get('nombre')}`,
+        `${company}: ${data.get('empresa') || '-'}`,
+        `${email}: ${data.get('correo')}`,
+        `${packLabel}: ${packName}`,
+        '',
+        String(data.get('mensaje') ?? ''),
+      ].join('\n');
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    padding-top: clamp(48px, 8vw, 112px);
+    align-items: start;
+  }
+
+  .contact-head {
+    display: grid;
+    gap: 24px;
+  }
+
+  .contact-head h1 {
+    font-size: var(--step-3);
+  }
+
+  .photo {
+    margin: 16px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: saturate(0.85) brightness(0.9);
+  }
+
+  .photo figcaption {
+    color: var(--faint);
+    font-size: var(--step--1);
+  }
+
+  .direct {
+    display: grid;
+    gap: 4px;
+  }
+
+  .form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--faint);
+    border-radius: 6px;
+    font: inherit;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--muted);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent);
+    outline-offset: 1px;
+  }
+
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--accent);
+  }
+
+  .submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  button.btn {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .small {
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 860px) {
+    .contact,
+    .form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

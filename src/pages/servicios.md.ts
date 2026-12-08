@@ -1,2 +1,2 @@
-import { servicesMd } from '../data/markdown';
-export const GET = () => new Response(servicesMd(), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+import { servicesMd, mdResponse } from '../data/markdown';
+export const GET = () => mdResponse(servicesMd('es'));

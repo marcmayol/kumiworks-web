@@ -1,6 +1,6 @@
 # Kumi Works
 
-> Estudio de Mallorca que hace webs, apps, herramientas internas y sistemas de IA para empresas, en Mallorca, España y en remoto. Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev
+> Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto, en español y en inglés, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev
 
 Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro de empresa: un sistema que responde con los documentos y procesos de la empresa.
 
@@ -23,6 +23,17 @@ Kumi Works lo lleva Marc Mayol, ingeniero de IA. La especialidad es el cerebro d
 - [Contacto](https://kumiworks.dev/contacto): formulario y correo hola@kumiworks.dev. Respuesta en menos de 48 horas.
 - [Sobre nosotros](https://kumiworks.dev/sobre): quién hay detrás de Kumi Works.
 
+## English
+
+- [Home](https://kumiworks.dev/en/index.md): Kumi Works builds websites, apps, internal tools and AI systems for businesses, working remotely in English and Spanish.
+- [Services](https://kumiworks.dev/en/services.md): the four packs (Insight, Launch, Build and AI).
+- [How we work](https://kumiworks.dev/en/method.md): the four steps of every project, how we use AI and what happens after delivery.
+- [What a company brain is and when it pays off for a small business](https://kumiworks.dev/en/blog/company-brain.md)
+- [Before bringing AI into your business: why start with an audit](https://kumiworks.dev/en/blog/audit-before-ai.md)
+- [Seven questions to ask before commissioning a website or an app](https://kumiworks.dev/en/blog/questions-before-hiring-a-website.md)
+- [Contact](https://kumiworks.dev/en/contact): form and email hola@kumiworks.dev. Reply within 48 hours.
+
 ## Optional
 
 - [Todo el contenido en texto](https://kumiworks.dev/llms-full.txt)
+- [All the English content as text](https://kumiworks.dev/en/llms-full.txt)

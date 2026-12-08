@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data';
+import { UI, r, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const copy = {
+  es: {
+    title: 'Sobre Kumi Works y Marc Mayol, ingeniero de IA',
+    description:
+      'Kumi Works es un estudio pequeño de software e IA para empresas. Lo lleva Marc Mayol, ingeniero de IA que trabaja con inteligencia artificial desde 2019.',
+    jobTitle: 'Ingeniero de IA',
+    knows: ['Inteligencia artificial generativa', 'Analítica web', 'Desarrollo Android', 'Formación técnica'],
+    h1: 'Sobre Kumi Works',
+    hook: 'Un estudio pequeño, a propósito.',
+    who: 'Quién hay detrás',
+    portraitAlt: 'Marc Mayol, fundador de Kumi Works',
+    p1: 'Soy Marc Mayol, ingeniero de IA. Trabajo con inteligencia artificial desde 2019 y hoy me dedico a la IA generativa: asistentes, agentes y sistemas que usan los documentos de una empresa.',
+    p2: 'Antes ayudé a entre 30 y 40 empresas a medir y entender su negocio digital con analítica web. También he desarrollado apps Android y doy formación técnica.',
+    p3: 'En Kumi Works hablas siempre conmigo, que soy quien hace el trabajo. La IA me ayuda a hacerlo más rápido, y tú decides en cada fase.',
+    why: 'Por qué Kumi',
+    kumi: 'Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.',
+    where: 'Dónde',
+    photoAlt: 'El santuario de Sant Salvador sobre las terrazas de Artà, en Mallorca',
+    caption: 'Sant Salvador, Artà.',
+    whereP: 'El estudio está en Artà, en Mallorca. Trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
+  },
+  en: {
+    title: 'About Kumi Works and Marc Mayol, AI engineer',
+    description:
+      'Kumi Works is a small software and AI studio for businesses. It is run by Marc Mayol, an AI engineer who has worked with artificial intelligence since 2019.',
+    jobTitle: 'AI engineer',
+    knows: ['Generative artificial intelligence', 'Web analytics', 'Android development', 'Technical training'],
+    h1: 'About Kumi Works',
+    hook: 'A small studio, on purpose.',
+    who: 'Who is behind it',
+    portraitAlt: 'Marc Mayol, founder of Kumi Works',
+    p1: 'I’m Marc Mayol, an AI engineer. I have worked with artificial intelligence since 2019, and today I focus on generative AI: assistants, agents and systems that use a company’s documents.',
+    p2: 'Before that, I helped 30 to 40 businesses measure and understand their digital performance with web analytics. I have also built Android apps and I teach technical courses.',
+    p3: 'At Kumi Works you always talk to me, and I’m the one who does the work. AI helps me do it faster, and you decide at every phase.',
+    why: 'Why Kumi',
+    kumi: 'Kumi (組) means “team” in Japanese. Three parties work on every project: your business, us and the AI. You set the rules, we build, and the AI works within them.',
+    where: 'Where',
+    photoAlt: 'The Sant Salvador sanctuary above the terraces of Artà, in Mallorca',
+    caption: 'Sant Salvador, Artà.',
+    whereP: 'The studio is in Artà, on the island of Mallorca, Spain. We work remotely with businesses in any country, in English or Spanish.',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE.url}/sobre#marc`,
+    name: 'Marc Mayol',
+    jobTitle: copy.jobTitle,
+    image: `${SITE.url}/img/marc.webp`,
+    worksFor: { '@id': `${SITE.url}/#kumiworks` },
+    url: `${SITE.url}${r(lang, 'about')}`,
+    sameAs: [SITE.github, SITE.linkedin],
+    knowsAbout: copy.knows,
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  crumbs={[{ name: t.nav.about, path: r(lang, 'about') }]}
+  schema={schema}
+  lang={lang}
+  alt={r(other(lang), 'about')}
+>
+  <section class="wrap page-head">
+    <h1>{copy.h1}</h1>
+    <p class="hook">{copy.hook}</p>
+  </section>
+
+  <div class="wrap body">
+    <section class="block reveal" aria-labelledby="quien">
+      <div class="who">
+        <h2 id="quien">{copy.who}</h2>
+        <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} decoding="async" />
+      </div>
+      <div class="prose">
+        <p class="lead">{copy.p1}</p>
+        <p class="muted">{copy.p2}</p>
+        <p class="muted">{copy.p3}</p>
+      </div>
+    </section>
+
+    <section class="block reveal" aria-labelledby="nombre">
+      <h2 id="nombre">{copy.why}</h2>
+      <div class="prose">
+        <p class="lead">{copy.kumi}</p>
+      </div>
+    </section>
+
+    <section class="block reveal" aria-labelledby="donde">
+      <h2 id="donde">{copy.where}</h2>
+      <div class="prose">
+        <figure class="photo">
+          <img
+            src="/img/arta-1920.webp"
+            srcset="/img/arta-960.webp 960w, /img/arta-1920.webp 1920w"
+            sizes="(max-width: 860px) 100vw, 66vw"
+            width="1920"
+            height="1442"
+            alt={copy.photoAlt}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{copy.caption}</figcaption>
+        </figure>
+        <p class="lead">{copy.whereP}</p>
+        <div class="actions">
+          <a class="link" href={SITE.github} rel="me">GitHub</a>
+          <a class="link" href={SITE.linkedin} rel="me">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap cta reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title">{t.tellUs}</h2>
+    <div class="actions">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(48px, 8vw, 112px) clamp(40px, 6vw, 72px);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .hook {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .block:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    align-items: start;
+    padding-block: clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block .prose {
+    align-content: start;
+  }
+
+  .block h2 {
+    font-size: var(--step-2);
+  }
+
+  .who {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .portrait {
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .photo {
+    margin: 0 0 8px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: saturate(0.85) brightness(0.9);
+  }
+
+  .photo figcaption {
+    color: var(--faint);
+    font-size: var(--step--1);
+  }
+
+  .cta {
+    display: grid;
+    gap: 28px;
+    padding-top: var(--section);
+  }
+
+  .cta h2 {
+    font-size: var(--step-3);
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

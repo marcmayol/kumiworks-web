@@ -198,21 +198,3 @@ export const POSTS: Post[] = [
     cta: { text: 'En el Pack Launch todo esto va por escrito.', href: '/servicios/launch', label: 'Ver el Pack Launch' },
   },
 ];
-
-export const postMd = (p: Post, base: string) =>
-  [
-    `# ${p.title}`,
-    '',
-    `Por Marc Mayol. Publicado el ${p.published}.`,
-    '',
-    p.lead,
-    '',
-    ...p.sections.flatMap((s) => [
-      `## ${s.h}`,
-      '',
-      ...(s.p ?? []).flatMap((x) => [x, '']),
-      ...(s.list ? [...s.list.map((x) => `- ${x}`), ''] : []),
-    ]),
-    `${p.cta.text} ${base}${p.cta.href}`,
-    '',
-  ].join('\n');

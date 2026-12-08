@@ -1,0 +1,9 @@
+---
+import View from '../../../views/post.astro';
+import { data, type Post } from '../../../data';
+
+export const getStaticPaths = () => data('en').POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+const { post } = Astro.props as { post: Post };
+---
+
+<View lang="en" post={post} />
