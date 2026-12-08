@@ -2,7 +2,7 @@
 import type { Lang } from '../i18n';
 
 interface Props {
-  slug: 'insight' | 'build' | 'ai';
+  slug: 'diagnosis' | 'build' | 'ai';
   lang?: Lang;
 }
 const { slug, lang = 'es' } = Astro.props;
@@ -11,7 +11,7 @@ const T = {
   es: {
     tag: 'Ejemplo',
     labels: {
-      insight: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
+      diagnosis: 'Ejemplo de plan por fases: tres mejoras ordenadas por impacto, unas con IA y otras sin ella.',
       build: 'Ejemplo de panel a medida con los pedidos que llegan de la web, el correo y el ERP.',
       ai: 'Ejemplo de AI Brain: responde una pregunta con la política de devoluciones y espera tu aprobación antes de enviar la respuesta.',
     },
@@ -43,7 +43,7 @@ const T = {
   en: {
     tag: 'Example',
     labels: {
-      insight: 'Example of a phased plan: three improvements ordered by impact, some with AI and some without.',
+      diagnosis: 'Example of a phased plan: three improvements ordered by impact, some with AI and some without.',
       build: 'Example of a custom dashboard with the orders that come in from the website, email and the ERP.',
       ai: 'Example of AI Brain: it answers a question from the returns policy and waits for your approval before sending the reply.',
     },
@@ -88,7 +88,7 @@ const rows = [
   <span class="pv-tag" aria-hidden="true">{T.tag}</span>
 
   {
-    slug === 'insight' && (
+    slug === 'diagnosis' && (
       <div class="card doc" aria-hidden="true">
         <p class="doc-title">{T.plan}</p>
         <ol class="phases">
@@ -217,7 +217,7 @@ const rows = [
     font-family: var(--mono);
   }
 
-  /* Insight */
+  /* Diagnosis */
   .phases {
     list-style: none;
     margin: 20px 0 0;
