@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PackCards from '../components/PackCards.astro';
+import Built from '../components/Built.astro';
 import { SITE, data } from '../data';
 import { UI, r, packPath, other, type Lang } from '../i18n';
 
@@ -62,6 +63,8 @@ const schema = [
     <PackCards lang={lang} />
     <p class="note">{MAINTENANCE}</p>
   </section>
+
+  <Built lang={lang} />
 </Base>
 
 <style>

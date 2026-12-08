@@ -14,6 +14,7 @@ const es = {
   MAINTENANCE: esSite.MAINTENANCE,
   SCOPE_LINE: esSite.SCOPE_LINE,
   HOME_FAQ: esSite.HOME_FAQ,
+  BUILT: esSite.BUILT,
   METHOD: esContent.METHOD,
   POSTS: esContent.POSTS,
 };
@@ -25,6 +26,7 @@ const en: typeof es = {
   MAINTENANCE: enSite.MAINTENANCE,
   SCOPE_LINE: enSite.SCOPE_LINE,
   HOME_FAQ: enSite.HOME_FAQ,
+  BUILT: enSite.BUILT,
   METHOD: enContent.METHOD,
   POSTS: enContent.POSTS,
 };

@@ -6,7 +6,7 @@ export const DESCRIPTION =
 export const PACKS: Pack[] = [
   {
     slug: 'diagnosis',
-    photoAlt: 'An open diary on a wooden table, with coloured pencils and a pair of glasses',
+    photoAlt: 'An open notebook on a white table, with a pencil, glasses, a phone and a laptop',
     name: 'Pack Diagnosis',
     title: 'Pack Diagnosis: we review your business and tell you what to improve',
     description:
@@ -30,7 +30,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'build',
-    photoAlt: 'A white desk with a monitor, a small decorative tree and flowers, in a bright office',
+    photoAlt: 'A desk with a computer by a window, in low light',
     name: 'Pack Build',
     title: 'Pack Build: websites, apps and custom software for businesses',
     description:
@@ -60,7 +60,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
-    photoAlt: 'A person writing in a notebook next to a laptop, seen from above',
+    photoAlt: 'A laptop and a cup of coffee on a light wooden table, seen from above',
     name: 'Pack AI',
     title: 'Pack AI: custom AI solutions for your business',
     description:
@@ -126,3 +126,21 @@ export const HOME_FAQ: Faq[] = [
     a: 'You do. The code we write for your business belongs to your business.',
   },
 ];
+
+import type { Work } from './site';
+
+export const BUILT = {
+  title: 'What we have built.',
+  intro: 'A selection from Marc Mayol’s track record and our own projects.',
+  items: [
+    { tag: 'Applied AI', title: 'An assistant running several AI models', text: 'For clients in Germany, Austria and Switzerland: it answers in their language, in real time, and switches model if one fails.' },
+    { tag: 'Applied AI', title: 'Generative AI automations', text: 'Projects for the clients of a large consultancy, as technical lead.' },
+    { tag: 'Applied AI', title: 'AI products for businesses', text: 'Generative AI tools for internal use and for clients, from idea to production.' },
+    { tag: 'E-commerce', title: 'From exporting to selling online', text: 'A cosmetics laboratory started selling online, with shops on WordPress and PrestaShop.' },
+    { tag: 'Tourism', title: 'Measurement for a hotel chain', text: 'Tagging and analytics for the booking websites of an international hotel chain.' },
+    { tag: 'Analytics', title: 'Reliable data on websites and apps', text: 'GA4, Firebase and Tag Manager set up for each business, with the data validated.' },
+    { tag: 'Product', title: 'Dashboards to decide with', text: 'Measurement of web platforms and Looker Studio dashboards for marketing, design and product.' },
+    { tag: 'Open source', title: 'Omoikane', text: 'Long-term memory for AI coding agents. One Rust binary and one SQLite file, no server.', href: '/en/open-source/omoikane' },
+    { tag: 'Tools', title: 'drac-plugins', text: 'Plugins for Claude Code that install with one command: memory, voice, SEO for agents and more.', href: 'https://github.com/marcmayol/drac-plugins' },
+  ] as Work[],
+};

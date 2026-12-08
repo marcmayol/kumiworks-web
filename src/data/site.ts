@@ -32,7 +32,7 @@ export type Pack = {
 export const PACKS: Pack[] = [
   {
     slug: 'diagnosis',
-    photoAlt: 'Una agenda abierta sobre una mesa de madera, con lápices de colores y unas gafas',
+    photoAlt: 'Una libreta abierta sobre una mesa blanca, con un lápiz, unas gafas, un móvil y un portátil',
     name: 'Pack Diagnóstico',
     title: 'Pack Diagnóstico: revisamos tu empresa y te decimos qué mejorar',
     description:
@@ -56,7 +56,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'build',
-    photoAlt: 'Un escritorio blanco con un monitor, un pequeño árbol decorativo y flores, en una oficina luminosa',
+    photoAlt: 'Un escritorio con un ordenador junto a una ventana, en penumbra',
     name: 'Pack Build',
     title: 'Pack Build: webs, apps y software a medida para empresas',
     description:
@@ -86,7 +86,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
-    photoAlt: 'Una persona escribe en una libreta junto a un portátil, vista desde arriba',
+    photoAlt: 'Un portátil y una taza de café sobre una mesa de madera clara, vistos desde arriba',
     name: 'Pack AI',
     title: 'Pack AI: soluciones de IA a medida para tu empresa',
     description:
@@ -152,3 +152,21 @@ export const HOME_FAQ: Faq[] = [
     a: 'Tuyo. El código que escribimos para tu empresa es de tu empresa.',
   },
 ];
+
+export type Work = { tag: string; title: string; text: string; href?: string };
+
+export const BUILT = {
+  title: 'Lo que hemos construido.',
+  intro: 'Una selección de la trayectoria de Marc Mayol y de proyectos propios.',
+  items: [
+    { tag: 'IA aplicada', title: 'Asistente con varios modelos de IA', text: 'Para clientes de Alemania, Austria y Suiza: responde en su idioma, en tiempo real, y cambia de modelo si uno falla.' },
+    { tag: 'IA aplicada', title: 'Automatizaciones con IA generativa', text: 'Proyectos para clientes de una gran consultora, como responsable técnico.' },
+    { tag: 'IA aplicada', title: 'Productos de IA para empresas', text: 'Herramientas de IA generativa para uso interno y para clientes, de la idea a producción.' },
+    { tag: 'Comercio electrónico', title: 'De la exportación a la venta online', text: 'Un laboratorio de cosmética empezó a vender por internet, con tiendas en WordPress y PrestaShop.' },
+    { tag: 'Turismo', title: 'Medición para una cadena hotelera', text: 'Etiquetado y analítica de las webs de reserva de una cadena hotelera internacional.' },
+    { tag: 'Analítica', title: 'Datos fiables en webs y apps', text: 'GA4, Firebase y Tag Manager implantados a la medida de cada negocio, con los datos validados.' },
+    { tag: 'Producto', title: 'Paneles para decidir', text: 'Medición de plataformas web y paneles en Looker Studio para marketing, diseño y producto.' },
+    { tag: 'Software libre', title: 'Omoikane', text: 'Memoria a largo plazo para agentes de código. Un binario en Rust y un fichero SQLite, sin servidor.', href: '/software-libre/omoikane' },
+    { tag: 'Herramientas', title: 'drac-plugins', text: 'Plugins para Claude Code que se instalan con un comando: memoria, voz, SEO para agentes y más.', href: 'https://github.com/marcmayol/drac-plugins' },
+  ] as Work[],
+};
