@@ -20,7 +20,6 @@ const copy = {
     h1: ['Software e ', 'IA', ' para empresas.'],
     lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
     alt: 'Celosía kumiko de madera clara, con piezas encajadas que forman estrellas y hexágonos',
-    caption: 'Kumiko, la celosía japonesa de madera hecha con piezas encajadas sin clavos. Viene del mismo 組 que Kumi.',
     packs: 'Tres packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
@@ -42,7 +41,6 @@ const copy = {
     h1: ['Software and ', 'AI', ' for businesses.'],
     lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
     alt: 'A light wooden kumiko lattice, with interlocking pieces forming stars and hexagons',
-    caption: 'Kumiko, the Japanese wooden lattice made of pieces fitted together without nails. It comes from the same 組 as Kumi.',
     packs: 'Three packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
@@ -88,7 +86,7 @@ const schema = [
         <a class="link" href="#ai-brain">{t.meetBrain}</a>
       </div>
     </div>
-    <figure class="hero-photo">
+    <div class="hero-photo">
       <div class="frame">
         <img
           src="/img/kumiko-1600.webp"
@@ -102,8 +100,7 @@ const schema = [
           class="parallax"
         />
       </div>
-      <figcaption>{copy.caption}</figcaption>
-    </figure>
+    </div>
   </section>
 
   <section class="section wrap" id="packs" aria-labelledby="packs-title">
@@ -233,11 +230,6 @@ const schema = [
     height: 100%;
     object-fit: cover;
     filter: saturate(0.9) brightness(0.85);
-  }
-
-  .hero-photo figcaption {
-    color: var(--faint);
-    font-size: var(--step--1);
   }
 
   .brain {

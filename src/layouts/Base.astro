@@ -76,18 +76,7 @@ const nav = [
   { href: r(lang, 'blog'), label: t.nav.blog },
   { href: r(lang, 'about'), label: t.nav.about },
 ];
-const CREDITS = [
-  { author: 'Sergei Sarin', license: 'CC BY-SA 4.0', urls: ['https://commons.wikimedia.org/wiki/File:Kumiko.jpg'] },
-  {
-    author: 'Shixart1985',
-    license: 'CC BY 2.0',
-    urls: [
-      'https://commons.wikimedia.org/wiki/File:Working_on_a_planning_session_with_stationery_items,_notebook,_and_colorful_pencils_on_a_wooden_desk.jpg',
-      'https://commons.wikimedia.org/wiki/File:Modern_office_workspace_featuring_a_computer.jpg',
-      'https://commons.wikimedia.org/wiki/File:Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg',
-    ],
-  },
-];
+
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
@@ -264,23 +253,6 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           </ul>
         </nav>
       </div>
-      <p class="wrap credits">
-        {t.photos}:{' '}
-        {
-          CREDITS.map((c, i) => (
-            <>
-              <a href={c.urls[0]}>{c.author}</a>
-              {c.urls.length > 1 && (
-                <>
-                  {' '}[{c.urls.map((u, j) => (<>{j > 0 && ', '}<a href={u}>{j + 1}</a></>))}]
-                </>
-              )}{' '}
-              ({c.license}){i < CREDITS.length - 2 ? ', ' : i === CREDITS.length - 2 ? ` ${t.and} ` : ', '}
-            </>
-          ))
-        }
-        {t.onCommons}
-      </p>
       <div class="wrap footer-base mono">
         <span>kumiworks.dev</span>
         <span>© 2026 Kumi Works</span>
@@ -503,15 +475,6 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     color: var(--accent);
   }
 
-  .credits {
-    margin-top: 40px;
-    color: var(--faint);
-    font-size: 0.8125rem;
-  }
-
-  .credits a {
-    color: var(--muted);
-  }
 
   .footer-base {
     display: flex;
