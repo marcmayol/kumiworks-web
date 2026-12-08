@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, data } from '../data';
+import { UI, r, postPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { POSTS } = data(lang);
+const t = UI[lang];
+
+const copy = {
+  es: {
+    name: 'Blog de Kumi Works',
+    title: 'Blog: IA, webs y software para empresas',
+    description: 'Artículos de Kumi Works sobre IA para empresas, cerebros de empresa, webs, apps y software a medida.',
+    hook: 'Lo que explicamos a nuestros clientes, por escrito.',
+    list: 'Artículos',
+  },
+  en: {
+    name: 'Kumi Works blog',
+    title: 'Blog: AI, websites and software for businesses',
+    description: 'Articles by Kumi Works on AI for businesses, company brains, websites, apps and custom software.',
+    hook: 'What we explain to our clients, in writing.',
+    list: 'Articles',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: copy.name,
+    url: `${SITE.url}${r(lang, 'blog')}`,
+    inLanguage: lang === 'en' ? 'en' : 'es-ES',
+    publisher: { '@id': `${SITE.url}/#kumiworks` },
+    blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE.url}${postPath(lang, p.slug)}`, datePublished: p.published })),
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  crumbs={[{ name: t.nav.blog, path: r(lang, 'blog') }]}
+  schema={schema}
+  lang={lang}
+  alt={r(other(lang), 'blog')}
+>
+  <section class="wrap page-head">
+    <h1>Blog</h1>
+    <p class="hook">{copy.hook}</p>
+  </section>
+
+  <section class="wrap" aria-label={copy.list}>
+    <ul class="rows">
+      {
+        POSTS.map((p) => (
+          <li class="row reveal">
+            <a href={postPath(lang, p.slug)}>
+              <span class="row-name">{p.title}</span>
+              <span class="row-text">{p.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(48px, 8vw, 112px) clamp(40px, 6vw, 72px);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .hook {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+</style>

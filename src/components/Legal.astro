@@ -1,20 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import { r, other, fmtDate, type Lang, type RouteKey } from '../i18n';
 
 interface Props {
   title: string;
   description: string;
-  slug: string;
+  page: RouteKey;
   updated: string;
+  lang?: Lang;
 }
 
-const { title, description, slug, updated } = Astro.props;
+const { title, description, page, updated, lang = 'es' } = Astro.props;
+const label = lang === 'en' ? 'Last updated' : 'Última actualización';
 ---
 
-<Base title={title} description={description} crumbs={[{ name: title, path: `/legal/${slug}` }]}>
+<Base title={title} description={description} crumbs={[{ name: title, path: r(lang, page) }]} lang={lang} alt={r(other(lang), page)}>
   <article class="wrap legal">
     <h1>{title}</h1>
-    <p class="muted small">Última actualización: <time datetime={updated}>{new Date(updated).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+    <p class="muted small">{label}: <time datetime={updated}>{fmtDate(lang, updated)}</time></p>
     <div class="prose">
       <slot />
     </div>

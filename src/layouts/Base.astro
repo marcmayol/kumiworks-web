@@ -4,7 +4,8 @@ import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
-import { SITE } from '../data/site';
+import { SITE, data } from '../data';
+import { UI, r, packPath, other, OG_LOCALE, type Lang } from '../i18n';
 
 interface Crumb {
   name: string;
@@ -18,9 +19,16 @@ interface Props {
   schema?: Record<string, unknown>[];
   markdown?: string;
   noindex?: boolean;
+  lang?: Lang;
+  /** Path of this page in the other language. */
+  alt?: string;
 }
 
-const { title, description, crumbs = [], schema = [], markdown, noindex = false } = Astro.props;
+const { title, description, crumbs = [], schema = [], markdown, noindex = false, lang = 'es', alt } = Astro.props;
+const t = UI[lang];
+const d = data(lang);
+const altLang = other(lang);
+const altHref = alt ? new URL(alt, SITE.url).href : null;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/?index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, SITE.url).href;
 const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
@@ -35,14 +43,14 @@ const org = {
   email: SITE.email,
   logo: `${SITE.url}/logo.png`,
   image: ogImage,
-  description: SITE.description,
+  description: d.DESCRIPTION,
   founder: { '@id': `${SITE.url}/sobre#marc` },
   address: { '@type': 'PostalAddress', addressRegion: 'Illes Balears', addressLocality: 'Artà', postalCode: '07570', addressCountry: 'ES' },
-  areaServed: [
-    { '@type': 'Place', name: 'Mallorca' },
-    { '@type': 'Country', name: 'España' },
-  ],
-  knowsAbout: ['Inteligencia artificial', 'Desarrollo de software a medida', 'Desarrollo web', 'Apps Android e iOS', 'Automatización'],
+  availableLanguage: ['es', 'en'],
+  knowsAbout:
+    lang === 'en'
+      ? ['Artificial intelligence', 'Custom software development', 'Web development', 'Android and iOS apps', 'Automation']
+      : ['Inteligencia artificial', 'Desarrollo de software a medida', 'Desarrollo web', 'Apps Android e iOS', 'Automatización'],
   sameAs: [SITE.github, SITE.linkedin],
 };
 
@@ -51,7 +59,7 @@ const breadcrumb =
     ? {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: [{ name: 'Inicio', path: '/' }, ...crumbs].map((c, i) => ({
+        itemListElement: [{ name: t.home, path: r(lang, 'home') }, ...crumbs].map((c, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: c.name,
@@ -63,16 +71,16 @@ const breadcrumb =
 const graphs = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
 
 const nav = [
-  { href: '/servicios', label: 'Servicios' },
-  { href: '/metodo', label: 'Método' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/sobre', label: 'Sobre nosotros' },
+  { href: r(lang, 'services'), label: t.nav.services },
+  { href: r(lang, 'method'), label: t.nav.method },
+  { href: r(lang, 'blog'), label: t.nav.blog },
+  { href: r(lang, 'about'), label: t.nav.about },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -83,13 +91,23 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {
+      altHref && (
+        <>
+          <link rel="alternate" hreflang={lang} href={canonical} />
+          <link rel="alternate" hreflang={altLang} href={altHref} />
+          <link rel="alternate" hreflang="x-default" href={lang === 'es' ? canonical : altHref} />
+        </>
+      )
+    }
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta name="theme-color" content="#0f0f10" />
     <meta name="author" content="Marc Mayol" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {altHref && <meta property="og:locale:alternate" content={OG_LOCALE[altLang]} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -105,10 +123,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     {graphs.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{t.skip}</a>
 
     <header class="site-header wrap">
-      <a class="brand" href="/" aria-label="Kumi Works, inicio">
+      <a class="brand" href={r(lang, 'home')} aria-label={t.brandLabel}>
         <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
           <path class="logo" fill-rule="evenodd" d="M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0ZM13 12H22V52H13ZM26 32L46 12H56L31 37ZM32 39L37 34L55 52H45Z"></path>
         </svg>
@@ -116,9 +134,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
         <span class="menu-icon" aria-hidden="true"></span>
-        <span class="menu-label">Menú</span>
+        <span class="menu-label" data-menu={t.menu} data-close={t.close}>{t.menu}</span>
       </button>
-      <nav id="menu" aria-label="Principal">
+      <nav id="menu" aria-label={t.navLabel}>
         <ul>
           {
             nav.map((item) => (
@@ -129,7 +147,16 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
               </li>
             ))
           }
-          <li><a class="btn nav-cta" href="/contacto">Contacto</a></li>
+          {
+            altHref && (
+              <li>
+                <a class="lang-switch" href={alt} hreflang={altLang} lang={altLang} title={t.switchTitle}>
+                  {t.switchLabel}
+                </a>
+              </li>
+            )
+          }
+          <li><a class="btn nav-cta" href={r(lang, 'contact')}>{t.nav.contact}</a></li>
         </ul>
       </nav>
     </header>
@@ -137,11 +164,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <script>
       const header = document.querySelector('.site-header');
       const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
-      const label = toggle?.querySelector('.menu-label');
+      const label = toggle?.querySelector<HTMLElement>('.menu-label');
       const setOpen = (open: boolean) => {
         header?.toggleAttribute('data-open', open);
         toggle?.setAttribute('aria-expanded', String(open));
-        if (label) label.textContent = open ? 'Cerrar' : 'Menú';
+        if (label) label.textContent = (open ? label.dataset.close : label.dataset.menu) ?? '';
       };
       toggle?.addEventListener('click', () => setOpen(!header?.hasAttribute('data-open')));
       document.addEventListener('keydown', (e) => {
@@ -161,44 +188,39 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       <div class="wrap footer-grid">
         <div class="footer-brand">
           <p class="footer-name">Kumi Works</p>
-          <p class="muted">Software e IA para empresas, desde Mallorca y en remoto.</p>
+          <p class="muted">{t.tagline}</p>
           <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>
-        <nav aria-label="Secciones">
-          <p class="footer-title">Secciones</p>
+        <nav aria-label={t.sections}>
+          <p class="footer-title">{t.sections}</p>
           <ul>
-            <li><a href="/servicios">Servicios</a></li>
-            <li><a href="/metodo">Método</a></li>
-            <li><a href="/blog">Blog</a></li>
-            <li><a href="/sobre">Sobre nosotros</a></li>
-            <li><a href="/contacto">Contacto</a></li>
+            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            <li><a href={r(lang, 'contact')}>{t.nav.contact}</a></li>
           </ul>
         </nav>
-        <nav aria-label="Packs">
-          <p class="footer-title">Packs</p>
+        <nav aria-label={t.packs}>
+          <p class="footer-title">{t.packs}</p>
           <ul>
-            <li><a href="/servicios/insight">Pack Insight</a></li>
-            <li><a href="/servicios/launch">Pack Launch</a></li>
-            <li><a href="/servicios/build">Pack Build</a></li>
-            <li><a href="/servicios/ai">Pack AI</a></li>
+            {d.PACKS.map((p) => <li><a href={packPath(lang, p.slug)}>{p.name}</a></li>)}
           </ul>
         </nav>
-        <nav aria-label="Legal y redes">
-          <p class="footer-title">Legal y redes</p>
+        <nav aria-label={t.legalTitle}>
+          <p class="footer-title">{t.legalTitle}</p>
           <ul>
-            <li><a href="/legal/aviso-legal">Aviso legal</a></li>
-            <li><a href="/legal/privacidad">Privacidad</a></li>
-            <li><a href="/legal/cookies">Cookies</a></li>
-            <li><a href="/software-libre">Software libre</a></li>
+            <li><a href={r(lang, 'legalNotice')}>{t.legal.legalNotice}</a></li>
+            <li><a href={r(lang, 'privacy')}>{t.legal.privacy}</a></li>
+            <li><a href={r(lang, 'cookies')}>{t.legal.cookies}</a></li>
+            <li><a href={r(lang, 'openSource')}>{t.legal.openSource}</a></li>
+            {altHref && <li><a href={alt} hreflang={altLang} lang={altLang}>{t.switchLabel}</a></li>}
             <li><a href={SITE.github} rel="me">GitHub</a></li>
             <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
           </ul>
         </nav>
       </div>
       <p class="wrap credits">
-        Fotografías: <a href="https://commons.wikimedia.org/wiki/File:Fleurs_sauvages_et_paysage_c%C3%B4tier_de_la_Serra_de_Tramuntana,_Majorque,_Espagne.jpg">Cesiyaj</a> (CC0),{' '}
-        <a href="https://commons.wikimedia.org/wiki/File:Art%C3%A0_Sant_Salvador_01.jpg">Olaf Tausch</a> (CC BY-SA 3.0) y{' '}
-        <a href="https://commons.wikimedia.org/wiki/File:Mallorca;_Nordostk%C3%BCste.jpg">Rosa-Maria Rinkl</a> (CC BY-SA 4.0), en Wikimedia Commons.
+        {t.photos}: <a href="https://commons.wikimedia.org/wiki/File:Fleurs_sauvages_et_paysage_c%C3%B4tier_de_la_Serra_de_Tramuntana,_Majorque,_Espagne.jpg">Cesiyaj</a> (CC0),{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Art%C3%A0_Sant_Salvador_01.jpg">Olaf Tausch</a> (CC BY-SA 3.0) {t.and}{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Mallorca;_Nordostk%C3%BCste.jpg">Rosa-Maria Rinkl</a> (CC BY-SA 4.0), {t.onCommons}
       </p>
       <div class="wrap footer-base mono">
         <span>kumiworks.dev</span>

@@ -1,0 +1,29 @@
+---
+import Legal from '../../../components/Legal.astro';
+import { SITE } from '../../../data';
+---
+
+<Legal title="Legal notice" description="Details of the owner of kumiworks.dev and terms of use of the website." page="legalNotice" updated="2026-12-08" lang="en">
+  <p>This is a translation for information only. The <a href="/legal/aviso-legal">Spanish version</a> is the legally binding one.</p>
+
+  <h2>Owner</h2>
+  <ul>
+    <li>Owner: Marc Mayol Orell, trading as Kumi Works.</li>
+    <li>Tax ID (NIF): 41536542Z</li>
+    <li>Address: calle Gran Vía 70, 1.º D1, 07570 Artà, Mallorca (Illes Balears), Spain.</li>
+    <li>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+  </ul>
+  <p>These details are published in compliance with article 10 of Spanish Law 34/2002 on information society services and electronic commerce (LSSI).</p>
+
+  <h2>Use of the website</h2>
+  <p>kumiworks.dev provides information about the services of Kumi Works. Visitors agree to use it lawfully and not to interfere with how it works.</p>
+
+  <h2>Intellectual property</h2>
+  <p>The text, design and logo of this website belong to its owner. KUMI is a trademark registered in the European Union. The code of the open-source projects is governed by the licence stated in each repository.</p>
+
+  <h2>Links</h2>
+  <p>The website links to third-party sites, such as GitHub or LinkedIn. The owner is not responsible for their content.</p>
+
+  <h2>Applicable law</h2>
+  <p>This notice is governed by Spanish law.</p>
+</Legal>

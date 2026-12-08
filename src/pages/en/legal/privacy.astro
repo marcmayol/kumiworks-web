@@ -1,0 +1,26 @@
+---
+import Legal from '../../../components/Legal.astro';
+import { SITE } from '../../../data';
+---
+
+<Legal title="Privacy policy" description="What personal data Kumi Works processes, why, and how to exercise your rights." page="privacy" updated="2026-12-08" lang="en">
+  <p>This is a translation for information only. The <a href="/legal/privacidad">Spanish version</a> is the legally binding one.</p>
+
+  <h2>Controller</h2>
+  <p>Marc Mayol Orell (Kumi Works), tax ID (NIF) 41536542Z. Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>What data we process</h2>
+  <p>Only what you send us when you write to us: name, company, email address and whatever you tell us in the message. The contact form does not store anything on the website; it opens your email app with the message ready.</p>
+
+  <h2>What for</h2>
+  <p>To reply to you and, if you ask, to prepare a proposal. The legal basis is your consent when you write to us and, if we end up working together, the performance of the contract.</p>
+
+  <h2>How long</h2>
+  <p>We keep emails while there is a business relationship or until you ask us to delete them, and afterwards for as long as the law requires.</p>
+
+  <h2>Who we share it with</h2>
+  <p>Nobody, for commercial purposes. Email is hosted by DonDominio (servers in Spain) and the website by GitHub Pages, which logs technical visit data, such as the IP address, for security.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask for access, rectification, erasure, objection, restriction and portability of your data by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you think we are not handling it properly, you can complain to the Spanish Data Protection Agency (aepd.es).</p>
+</Legal>

@@ -1,0 +1,376 @@
+---
+import Base from '../layouts/Base.astro';
+import PackVisual from '../components/PackVisual.astro';
+import { SITE, data } from '../data';
+import { UI, r, packPath, postPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, HOME_FAQ, DESCRIPTION, POSTS } = data(lang);
+const t = UI[lang];
+
+const copy = {
+  es: {
+    title: 'Kumi Works: software a medida y consultoría de IA para empresas',
+    status: 'Abiertos a proyectos nuevos, en remoto.',
+    h1: ['Software e ', 'IA', ' para empresas.'],
+    lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
+    alt: 'Olivos y flores silvestres en la Serra de Tramuntana, con el mar al fondo',
+    caption: 'Serra de Tramuntana, Mallorca, donde está el estudio. Trabajamos en remoto con empresas de cualquier país.',
+    packs: 'Cuatro packs, según dónde estés.',
+    brainH: 'Tu empresa responde con sus propios documentos.',
+    brainP:
+      'El cerebro de empresa contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada respuesta y espera tu aprobación antes de actuar.',
+    brainLink: 'Qué es un cerebro de empresa',
+    faq: 'Preguntas frecuentes.',
+    method: 'Cómo trabajamos.',
+    kumi: 'Kumi (組) es «equipo» en japonés. En cada proyecto trabajan tres partes: tu empresa, nosotros y la IA. Tú pones las reglas, nosotros construimos y la IA trabaja dentro de ellas.',
+    methodMore: 'Más sobre cómo trabajamos',
+    portraitAlt: 'Marc Mayol, fundador de Kumi Works',
+    aboutH: 'Hablas con quien hace el trabajo.',
+    aboutP: 'Soy Marc Mayol. Trabajo con inteligencia artificial desde 2019 y antes ayudé a entre 30 y 40 empresas a medir su negocio digital.',
+    aboutMore: 'Más sobre nosotros',
+  },
+  en: {
+    title: 'Kumi Works: custom software and AI consulting for businesses',
+    status: 'Taking on new projects, working remotely.',
+    h1: ['Software and ', 'AI', ' for businesses.'],
+    lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
+    alt: 'Olive trees and wild flowers in the Serra de Tramuntana, with the sea in the background',
+    caption: 'Serra de Tramuntana, Mallorca, where the studio is. We work remotely with businesses in any country.',
+    packs: 'Four packs, depending on where you are.',
+    brainH: 'Your business answers from its own documents.',
+    brainP:
+      'The company brain answers your team using your manuals, price lists and procedures, shows where each answer comes from and waits for your approval before it acts.',
+    brainLink: 'What a company brain is',
+    faq: 'Frequently asked questions.',
+    method: 'How we work.',
+    kumi: 'Kumi (組) means “team” in Japanese. Three parties work on every project: your business, us and the AI. You set the rules, we build, and the AI works within them.',
+    methodMore: 'More about how we work',
+    portraitAlt: 'Marc Mayol, founder of Kumi Works',
+    aboutH: 'You talk to the person who does the work.',
+    aboutP: 'I’m Marc Mayol. I have worked with artificial intelligence since 2019, and before that I helped 30 to 40 businesses measure their digital performance.',
+    aboutMore: 'More about us',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={DESCRIPTION}
+  schema={schema}
+  markdown={lang === 'en' ? '/en/index.md' : '/index.md'}
+  lang={lang}
+  alt={r(other(lang), 'home')}
+>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="status">{copy.status}</p>
+    <h1 id="hero-title">{copy.h1[0]}<span class="accent">{copy.h1[1]}</span>{copy.h1[2]}</h1>
+    <p class="lead">{copy.lead}</p>
+    <div class="actions">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+      <a class="link" href={r(lang, 'services')}>{t.seePacks}</a>
+    </div>
+  </section>
+
+  <figure class="place">
+    <img
+      src="/img/tramuntana-1920.webp"
+      srcset="/img/tramuntana-960.webp 960w, /img/tramuntana-1920.webp 1920w"
+      sizes="100vw"
+      width="1920"
+      height="1280"
+      alt={copy.alt}
+      decoding="async"
+      class="parallax"
+    />
+    <figcaption class="wrap">{copy.caption}</figcaption>
+  </figure>
+
+  <section class="section wrap" aria-labelledby="packs-title">
+    <div class="section-head reveal">
+      <h2 id="packs-title">{copy.packs}</h2>
+    </div>
+    <ul class="rows">
+      {
+        PACKS.map((p) => (
+          <li class="row reveal">
+            <a href={packPath(lang, p.slug)}>
+              <span class="row-name">{p.name}</span>
+              <span class="row-text">{p.row}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{MAINTENANCE}</p>
+  </section>
+
+  <section class="section wrap brain" aria-labelledby="brain-title">
+    <div class="brain-text reveal">
+      <h2 id="brain-title">{copy.brainH}</h2>
+      <p class="lead">{copy.brainP}</p>
+      <a class="link" href={postPath(lang, POSTS[0].slug)}>{copy.brainLink}</a>
+    </div>
+    <div class="reveal"><PackVisual slug="ai" lang={lang} /></div>
+  </section>
+
+  <section class="section wrap faq-home" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="reveal">{copy.faq}</h2>
+    <div class="faq reveal">
+      {
+        HOME_FAQ.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap method" aria-labelledby="method-title">
+    <div class="method-intro reveal">
+      <h2 id="method-title">{copy.method}</h2>
+      <p class="lead">{copy.kumi}</p>
+    </div>
+    <ol class="steps">
+      {
+        STEPS.map((s) => (
+          <li class="reveal">
+            <h3>{s.name}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="method-more reveal"><a class="link" href={r(lang, 'method')}>{copy.methodMore}</a></p>
+  </section>
+
+  <section class="section wrap about" aria-labelledby="about-title">
+    <div class="about-head reveal">
+      <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} loading="lazy" decoding="async" />
+      <h2 id="about-title">{copy.aboutH}</h2>
+    </div>
+    <div class="about-text reveal">
+      <p class="lead">{copy.aboutP}</p>
+      <a class="link" href={r(lang, 'about')}>{copy.aboutMore}</a>
+    </div>
+  </section>
+
+  <section class="section wrap closing" aria-labelledby="closing-title">
+    <h2 id="closing-title" class="reveal">{t.tellUs}</h2>
+    <p class="lead reveal">{SCOPE_LINE} {t.reply}</p>
+    <div class="actions reveal">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+      <a class="link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 28px;
+    align-content: center;
+    min-height: min(calc(100svh - 104px), 880px);
+    padding-block: 48px;
+  }
+
+  .status {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8.6vw, 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    max-width: 13ch;
+  }
+
+  .place {
+    position: relative;
+    margin: 0;
+    height: clamp(360px, 56vw, 640px);
+    overflow: hidden;
+  }
+
+  .place img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    filter: saturate(0.85) brightness(0.8);
+  }
+
+  .place::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--scrim), transparent 45%);
+    pointer-events: none;
+  }
+
+  .place figcaption {
+    z-index: 1;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    color: var(--fg);
+    font-size: var(--step--1);
+  }
+
+  .brain {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: center;
+  }
+
+  .brain-text {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .brain h2 {
+    font-size: var(--step-3);
+  }
+
+  .faq-home {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .faq-home h2 {
+    font-size: var(--step-3);
+  }
+
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .method-intro {
+    display: grid;
+    gap: 20px;
+    position: sticky;
+    top: 32px;
+  }
+
+  .method-intro h2 {
+    font-size: var(--step-3);
+  }
+
+  .method-more {
+    grid-column: 2;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    border-top: 1px solid var(--line);
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 4px 16px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    grid-row: span 2;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    padding-top: 8px;
+  }
+
+  .steps h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--gap);
+    align-items: end;
+  }
+
+  .about-head {
+    display: grid;
+    gap: 32px;
+  }
+
+  .about .portrait {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .about h2 {
+    font-size: var(--step-3);
+  }
+
+  .about-text {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .closing {
+    display: grid;
+    gap: 28px;
+    border-top: 1px solid var(--line);
+    margin-top: var(--section);
+  }
+
+  .closing h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+
+  @media (max-width: 860px) {
+    .brain,
+    .faq-home,
+    .method,
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .method-intro {
+      position: static;
+    }
+
+    .method-more {
+      grid-column: 1;
+    }
+  }
+</style>

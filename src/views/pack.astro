@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import PackVisual from '../components/PackVisual.astro';
+import { SITE, data, type Pack } from '../data';
+import { UI, r, packPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  pack: Pack;
+}
+
+const { lang, pack } = Astro.props;
+const { PACKS, SCOPE_LINE } = data(lang);
+const t = UI[lang];
+const path = packPath(lang, pack.slug);
+const url = `${SITE.url}${path}`;
+const others = PACKS.filter((p) => p.slug !== pack.slug);
+const contact = `${r(lang, 'contact')}?pack=${pack.slug}`;
+
+const copy = {
+  es: {
+    want: `Quiero el ${pack.name}`,
+    forWho: 'Para quién',
+    control: 'Con control',
+    how: 'Cómo trabajamos',
+    howEnd:
+      pack.slug === 'insight'
+        ? 'Al terminar, te explicamos el plan en una sesión, y es tuyo.'
+        : 'Te enseñamos el avance en cada fase y, al terminar, seguimos con mantenimiento y soporte.',
+    questions: 'Preguntas',
+    cta: 'Hablemos de tu proyecto.',
+    others: 'Otros packs',
+  },
+  en: {
+    want: `I want ${pack.name}`,
+    forWho: 'Who it is for',
+    control: 'Under control',
+    how: 'How we work',
+    howEnd:
+      pack.slug === 'insight'
+        ? 'When it is finished, we walk you through the plan in a session, and it is yours.'
+        : 'We show you progress in each phase and, when it is finished, we stay on for maintenance and support.',
+    questions: 'Questions',
+    cta: 'Let’s talk about your project.',
+    others: 'Other packs',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: pack.name,
+    serviceType: pack.title.split(': ')[1],
+    description: pack.description,
+    url,
+    inLanguage: lang,
+    provider: { '@id': `${SITE.url}/#kumiworks` },
+    audience: { '@type': 'BusinessAudience', name: pack.forWho },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pack.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base
+  title={pack.title}
+  description={pack.description}
+  crumbs={[
+    { name: t.nav.services, path: r(lang, 'services') },
+    { name: pack.name, path },
+  ]}
+  schema={schema}
+  markdown={`${path}.md`}
+  lang={lang}
+  alt={packPath(other(lang), pack.slug)}
+>
+  <section class="wrap page-head">
+    <div class="head-text">
+      <nav aria-label={t.crumbs} class="crumbs"><a href={r(lang, 'services')}>{t.nav.services}</a></nav>
+      <h1>{pack.name}</h1>
+      <p class="hook">{pack.hook}</p>
+      {pack.intro && <p class="lead">{pack.intro}</p>}
+      <div class="actions">
+        <a class="btn" href={contact}>{copy.want}</a>
+      </div>
+    </div>
+    <PackVisual slug={pack.slug} lang={lang} />
+  </section>
+
+  <div class="wrap pack-body">
+    <section class="block reveal" aria-labelledby="para-quien">
+      <h2 id="para-quien">{copy.forWho}</h2>
+      <p class="lead">{pack.forWho}</p>
+    </section>
+
+    <section class="block reveal" aria-labelledby="incluye">
+      <h2 id="incluye">{pack.includesLabel}</h2>
+      <ul class="includes">
+        {pack.includes.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    {
+      pack.control && (
+        <section class="block reveal" aria-labelledby="control">
+          <h2 id="control">{copy.control}</h2>
+          <p class="lead">{pack.control}</p>
+        </section>
+      )
+    }
+
+    <section class="block reveal" aria-labelledby="como">
+      <h2 id="como">{copy.how}</h2>
+      <p class="lead">{SCOPE_LINE} {copy.howEnd}</p>
+    </section>
+
+    <section class="block reveal" aria-labelledby="preguntas">
+      <h2 id="preguntas">{copy.questions}</h2>
+      <div class="faq">
+        {
+          pack.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap cta reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title">{copy.cta}</h2>
+    <p class="lead">{t.reply}</p>
+    <div class="actions">
+      <a class="btn" href={contact}>{copy.want}</a>
+    </div>
+  </section>
+
+  <nav class="wrap others" aria-label={copy.others}>
+    <ul class="rows">
+      {
+        others.map((p) => (
+          <li class="row">
+            <a href={packPath(lang, p.slug)}>
+              <span class="row-name">{p.name}</span>
+              <span class="row-text">{p.hook}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--gap);
+    align-items: center;
+    padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px);
+  }
+
+  .head-text {
+    display: grid;
+    gap: 24px;
+    align-content: center;
+  }
+
+  @media (max-width: 960px) {
+    .page-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .crumbs a {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .hook {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  .block:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    padding-block: clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block h2 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    font-size: var(--step-2);
+  }
+
+  .includes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  .includes li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-1);
+  }
+
+  .includes li:first-child {
+    padding-top: 0;
+  }
+
+  .includes li:last-child {
+    border-bottom: 0;
+  }
+
+  .cta {
+    display: grid;
+    gap: 24px;
+    padding-block: var(--section) 0;
+  }
+
+  .cta h2 {
+    font-size: var(--step-3);
+  }
+
+  .others {
+    margin-top: var(--section);
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

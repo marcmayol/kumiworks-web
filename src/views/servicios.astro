@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, data } from '../data';
+import { UI, r, packPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { PACKS, MAINTENANCE, SCOPE_LINE } = data(lang);
+const t = UI[lang];
+
+const copy = {
+  es: {
+    title: 'Servicios: webs, apps, software a medida e IA para empresas',
+    description:
+      'Cuatro packs: diagnóstico y plan de IA, webs y apps, software a medida y cerebro de empresa con IA. Alcance y presupuesto por escrito antes de empezar.',
+    list: 'Packs de Kumi Works',
+    lead: 'Cuatro packs, según dónde estés.',
+  },
+  en: {
+    title: 'Services: websites, apps, custom software and AI for businesses',
+    description:
+      'Four packs: audit and AI roadmap, websites and apps, custom software and an AI company brain. Written scope and quote before we start.',
+    list: 'Kumi Works packs',
+    lead: 'Four packs, depending on where you are.',
+  },
+}[lang];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: copy.list,
+    itemListElement: PACKS.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE.url}${packPath(lang, p.slug)}`,
+      name: p.name,
+    })),
+  },
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  crumbs={[{ name: t.nav.services, path: r(lang, 'services') }]}
+  schema={schema}
+  markdown={`${r(lang, 'services')}.md`}
+  lang={lang}
+  alt={r(other(lang), 'services')}
+>
+  <section class="wrap page-head">
+    <h1>{t.nav.services}</h1>
+    <p class="lead">{copy.lead} {SCOPE_LINE}</p>
+  </section>
+
+  <section class="wrap" aria-label={t.packs}>
+    <ul class="rows">
+      {
+        PACKS.map((p) => (
+          <li class="row reveal">
+            <a href={packPath(lang, p.slug)}>
+              <span class="row-name">{p.name}</span>
+              <span class="row-text">
+                <strong class="hook">{p.hook}</strong> {p.row}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{MAINTENANCE}</p>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(48px, 8vw, 112px) clamp(40px, 6vw, 72px);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .hook {
+    display: block;
+    color: var(--fg);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+</style>

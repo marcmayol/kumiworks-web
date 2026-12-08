@@ -1,7 +1,53 @@
-import { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, SITE, HOME_FAQ, type Pack } from './site';
+import { r, packPath, postPath, type Lang } from '../i18n';
+import { data, SITE, type Pack, type Post } from './index';
 
-export const packMd = (p: Pack) =>
-  [
+const T = {
+  es: {
+    forWho: 'Para quién',
+    control: 'Con control',
+    questions: 'Preguntas',
+    order: 'Pedir este pack',
+    or: 'o',
+    services: '# Servicios de Kumi Works',
+    home: '# Kumi Works: software e IA para empresas',
+    packs: '## Packs',
+    how: '## Cómo trabajamos',
+    faq: '## Preguntas frecuentes',
+    contact: '## Contacto',
+    reply: 'Respondemos en menos de 48 horas',
+    method: '# Cómo trabajamos',
+    ai: '## Cómo usamos la IA',
+    after: '## Después de la entrega',
+    contactLine: 'Contacto',
+    by: (d: string) => `Por Marc Mayol. Publicado el ${d}.`,
+  },
+  en: {
+    forWho: 'Who it is for',
+    control: 'Under control',
+    questions: 'Questions',
+    order: 'Ask for this pack',
+    or: 'or',
+    services: '# Kumi Works services',
+    home: '# Kumi Works: software and AI for businesses',
+    packs: '## Packs',
+    how: '## How we work',
+    faq: '## Frequently asked questions',
+    contact: '## Contact',
+    reply: 'We reply within 48 hours',
+    method: '# How we work',
+    ai: '## How we use AI',
+    after: '## After delivery',
+    contactLine: 'Contact',
+    by: (d: string) => `By Marc Mayol. Published on ${d}.`,
+  },
+};
+
+const md = (path: string) => `${SITE.url}${path === '/' ? '/index' : path}.md`;
+const contact = (lang: Lang) => `${SITE.url}${r(lang, 'contact')}`;
+
+export const packMd = (lang: Lang, p: Pack) => {
+  const t = T[lang];
+  return [
     `# ${p.name}`,
     '',
     `> ${p.hook}`,
@@ -9,7 +55,7 @@ export const packMd = (p: Pack) =>
     p.description,
     '',
     ...(p.intro ? [p.intro, ''] : []),
-    '## Para quién',
+    `## ${t.forWho}`,
     '',
     p.forWho,
     '',
@@ -17,47 +63,101 @@ export const packMd = (p: Pack) =>
     '',
     ...p.includes.map((i) => `- ${i}`),
     '',
-    ...(p.control ? ['## Con control', '', p.control, ''] : []),
-    '## Preguntas',
+    ...(p.control ? [`## ${t.control}`, '', p.control, ''] : []),
+    `## ${t.questions}`,
     '',
     ...p.faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
-    `Pedir este pack: ${SITE.url}/contacto?pack=${p.slug} o ${SITE.email}`,
+    `${t.order}: ${contact(lang)}?pack=${p.slug} ${t.or} ${SITE.email}`,
+    '',
+  ].join('\n');
+};
+
+const packList = (lang: Lang) => data(lang).PACKS.map((p) => `- [${p.name}](${md(packPath(lang, p.slug))}): ${p.row}`);
+
+export const servicesMd = (lang: Lang) => {
+  const d = data(lang);
+  return [T[lang].services, '', d.SCOPE_LINE, '', ...packList(lang), '', d.MAINTENANCE, ''].join('\n');
+};
+
+export const homeMd = (lang: Lang) => {
+  const d = data(lang);
+  const t = T[lang];
+  return [
+    t.home,
+    '',
+    `> ${d.DESCRIPTION}`,
+    '',
+    t.packs,
+    '',
+    ...packList(lang),
+    '',
+    d.MAINTENANCE,
+    '',
+    t.how,
+    '',
+    ...d.STEPS.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`),
+    '',
+    t.faq,
+    '',
+    ...d.HOME_FAQ.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    t.contact,
+    '',
+    `${d.SCOPE_LINE} ${t.reply}: ${SITE.email} ${t.or} ${contact(lang)}`,
+    '',
+  ].join('\n');
+};
+
+export const methodMd = (lang: Lang) => {
+  const { METHOD } = data(lang);
+  const t = T[lang];
+  return [
+    t.method,
+    '',
+    `> ${METHOD.hook}`,
+    '',
+    ...METHOD.steps.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`),
+    '',
+    t.ai,
+    '',
+    ...METHOD.ai.flatMap((p) => [p, '']),
+    t.after,
+    '',
+    ...METHOD.after.flatMap((p) => [p, '']),
+    `${t.contactLine}: ${contact(lang)} ${t.or} ${SITE.email}`,
+    '',
+  ].join('\n');
+};
+
+export const postMd = (lang: Lang, p: Post) =>
+  [
+    `# ${p.title}`,
+    '',
+    T[lang].by(p.published),
+    '',
+    p.lead,
+    '',
+    ...p.sections.flatMap((s) => [
+      `## ${s.h}`,
+      '',
+      ...(s.p ?? []).flatMap((x) => [x, '']),
+      ...(s.list ? [...s.list.map((x) => `- ${x}`), ''] : []),
+    ]),
+    `${p.cta.text} ${SITE.url}${p.cta.href}`,
     '',
   ].join('\n');
 
-export const servicesMd = () =>
-  [
-    '# Servicios de Kumi Works',
-    '',
-    SCOPE_LINE,
-    '',
-    ...PACKS.map((p) => `- [${p.name}](${SITE.url}/servicios/${p.slug}.md): ${p.row}`),
-    '',
-    MAINTENANCE,
-    '',
-  ].join('\n');
+export const fullText = (lang: Lang) => {
+  const d = data(lang);
+  return [
+    homeMd(lang),
+    servicesMd(lang),
+    ...d.PACKS.map((p) => packMd(lang, p)),
+    methodMd(lang),
+    ...d.POSTS.map((p) => postMd(lang, p)),
+  ].join('\n---\n\n');
+};
 
-export const homeMd = () =>
-  [
-    '# Kumi Works: software e IA para empresas, desde Mallorca',
-    '',
-    `> ${SITE.description}`,
-    '',
-    '## Packs',
-    '',
-    ...PACKS.map((p) => `- [${p.name}](${SITE.url}/servicios/${p.slug}.md): ${p.row}`),
-    '',
-    MAINTENANCE,
-    '',
-    '## Cómo trabajamos',
-    '',
-    ...STEPS.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`),
-    '',
-    '## Preguntas frecuentes',
-    '',
-    ...HOME_FAQ.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
-    '## Contacto',
-    '',
-    `${SCOPE_LINE} Respondemos en menos de 48 horas: ${SITE.email} o ${SITE.url}/contacto`,
-    '',
-  ].join('\n');
+export const mdResponse = (body: string, type = 'text/markdown') =>
+  new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
+
+export { postPath };

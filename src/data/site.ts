@@ -4,10 +4,10 @@ export const SITE = {
   email: 'hola@kumiworks.dev',
   github: 'https://github.com/marcmayol',
   linkedin: 'https://www.linkedin.com/in/marc-mayol-orell',
-  area: 'Mallorca, España y en remoto',
-  description:
-    'Hacemos webs, apps, herramientas internas y sistemas de IA para empresas. Desde Mallorca y en remoto. Alcance y presupuesto por escrito antes de empezar.',
 };
+
+export const DESCRIPTION =
+  'Hacemos webs, apps, herramientas internas y sistemas de IA para empresas. Trabajamos en remoto, en español o en inglés, y te damos el alcance y el presupuesto por escrito antes de empezar.';
 
 export type Faq = { q: string; a: string };
 
@@ -53,7 +53,7 @@ export const PACKS: Pack[] = [
   {
     slug: 'launch',
     name: 'Pack Launch',
-    title: 'Pack Launch: diseño web, WordPress y apps para empresas en Mallorca',
+    title: 'Pack Launch: diseño web, WordPress y apps para empresas',
     description:
       'Webs a medida, WordPress y apps sencillas para Android e iOS. Rápidas, adaptadas al móvil, con SEO básico y formación para que las gestiones tú.',
     hook: 'Una web o una app que puedes gestionar tú.',
@@ -158,8 +158,8 @@ export const HOME_FAQ: Faq[] = [
     a: 'No publicamos precios porque cada empresa es distinta. Te damos el alcance y el presupuesto por escrito antes de empezar.',
   },
   {
-    q: '¿Trabajáis solo en Mallorca?',
-    a: 'No. Estamos en Mallorca y trabajamos en remoto con empresas de cualquier parte de España.',
+    q: '¿Trabajáis en remoto?',
+    a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
   },
   {
     q: '¿Qué es un cerebro de empresa?',
