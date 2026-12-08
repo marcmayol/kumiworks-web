@@ -105,7 +105,10 @@ const schema = [
   </section>
 
   <section class="section wrap about" aria-labelledby="about-title">
-    <h2 id="about-title" class="reveal">Hablas con quien hace el trabajo.</h2>
+    <div class="about-head reveal">
+      <img class="portrait" src="/img/marc.webp" width="738" height="738" alt="Marc Mayol, fundador de Kumi Works" loading="lazy" decoding="async" />
+      <h2 id="about-title">Hablas con quien hace el trabajo.</h2>
+    </div>
     <div class="about-text reveal">
       <p class="lead">
         Soy Marc Mayol. Trabajo con inteligencia artificial desde 2019 y antes ayudé a entre 30 y 40 empresas a medir su
@@ -266,6 +269,18 @@ const schema = [
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: var(--gap);
     align-items: end;
+  }
+
+  .about-head {
+    display: grid;
+    gap: 32px;
+  }
+
+  .about .portrait {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
   }
 
   .about h2 {

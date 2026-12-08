@@ -9,6 +9,7 @@ const schema = [
     '@id': `${SITE.url}/sobre#marc`,
     name: 'Marc Mayol',
     jobTitle: 'Ingeniero de IA',
+    image: `${SITE.url}/img/marc.webp`,
     worksFor: { '@id': `${SITE.url}/#kumiworks` },
     url: `${SITE.url}/sobre`,
     sameAs: [SITE.github, SITE.linkedin],
@@ -30,7 +31,10 @@ const schema = [
 
   <div class="wrap body">
     <section class="block reveal" aria-labelledby="quien">
-      <h2 id="quien">Quién hay detrás</h2>
+      <div class="who">
+        <h2 id="quien">Quién hay detrás</h2>
+        <img class="portrait" src="/img/marc.webp" width="738" height="738" alt="Marc Mayol, fundador de Kumi Works" decoding="async" />
+      </div>
       <div class="prose">
         <p class="lead">
           Soy Marc Mayol, ingeniero de IA. Trabajo con inteligencia artificial desde 2019 y hoy me dedico a la IA
@@ -115,12 +119,30 @@ const schema = [
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 16px var(--gap);
+    align-items: start;
     padding-block: clamp(40px, 6vw, 72px);
     border-bottom: 1px solid var(--line);
   }
 
+  .block .prose {
+    align-content: start;
+  }
+
   .block h2 {
     font-size: var(--step-2);
+  }
+
+  .who {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .portrait {
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
   }
 
   .photo {
