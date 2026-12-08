@@ -13,6 +13,7 @@ export type Faq = { q: string; a: string };
 
 export type Pack = {
   slug: 'insight' | 'launch' | 'build' | 'ai';
+  photoAlt: string;
   name: string;
   title: string;
   description: string;
@@ -29,6 +30,7 @@ export type Pack = {
 export const PACKS: Pack[] = [
   {
     slug: 'insight',
+    photoAlt: 'Un microscopio antiguo de latón sobre fondo negro',
     name: 'Pack Insight',
     title: 'Pack Insight: diagnóstico tecnológico y plan de IA para tu empresa',
     description:
@@ -52,6 +54,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'launch',
+    photoAlt: 'Una mano sujeta un móvil sobre una libreta, con un portátil abierto al lado',
     name: 'Pack Launch',
     title: 'Pack Launch: diseño web, WordPress y apps para empresas',
     description:
@@ -82,6 +85,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'build',
+    photoAlt: 'Cables de red azules y grises conectados a un switch',
     name: 'Pack Build',
     title: 'Pack Build: desarrollo de software a medida para empresas',
     description:
@@ -109,6 +113,7 @@ export const PACKS: Pack[] = [
   },
   {
     slug: 'ai',
+    photoAlt: 'Armarios de servidores en la oscuridad, con luces azules, verdes y rojas',
     name: 'Pack AI',
     title: 'Pack AI: consultoría de IA y asistentes con los documentos de tu empresa',
     description:

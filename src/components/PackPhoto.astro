@@ -1,0 +1,24 @@
+---
+import type { Pack } from '../data';
+
+interface Props {
+  pack: Pack;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { pack, sizes, class: cls, eager = false } = Astro.props;
+---
+
+<img
+  class={cls}
+  src={`/img/pack-${pack.slug}-960.webp`}
+  srcset={`/img/pack-${pack.slug}-960.webp 960w, /img/pack-${pack.slug}-1920.webp 1920w`}
+  sizes={sizes}
+  width="1920"
+  height="1280"
+  alt={pack.photoAlt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

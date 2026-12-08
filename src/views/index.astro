@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PackVisual from '../components/PackVisual.astro';
+import PackPhoto from '../components/PackPhoto.astro';
 import { SITE, data } from '../data';
 import { UI, r, packPath, postPath, other, type Lang } from '../i18n';
 
@@ -18,8 +19,8 @@ const copy = {
     status: 'Abiertos a proyectos nuevos, en remoto.',
     h1: ['Software e ', 'IA', ' para empresas.'],
     lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
-    alt: 'Olivos y flores silvestres en la Serra de Tramuntana, con el mar al fondo',
-    caption: 'Serra de Tramuntana, Mallorca, donde está el estudio. Trabajamos en remoto con empresas de cualquier país.',
+    alt: 'Superficie de un chip de silicio vista al microscopio, con pistas doradas, violetas y verdes',
+    caption: 'Un chip de silicio visto al microscopio, a 50 aumentos.',
     packs: 'Cuatro packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
@@ -39,8 +40,8 @@ const copy = {
     status: 'Taking on new projects, working remotely.',
     h1: ['Software and ', 'AI', ' for businesses.'],
     lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
-    alt: 'Olive trees and wild flowers in the Serra de Tramuntana, with the sea in the background',
-    caption: 'Serra de Tramuntana, Mallorca, where the studio is. We work remotely with businesses in any country.',
+    alt: 'The surface of a silicon chip under a microscope, with gold, violet and green traces',
+    caption: 'A silicon chip under a microscope, magnified 50 times.',
     packs: 'Four packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
@@ -86,11 +87,11 @@ const schema = [
 
   <figure class="place">
     <img
-      src="/img/tramuntana-1920.webp"
-      srcset="/img/tramuntana-960.webp 960w, /img/tramuntana-1920.webp 1920w"
+      src="/img/chip-1600.webp"
+      srcset="/img/chip-960.webp 960w, /img/chip-1600.webp 1600w"
       sizes="100vw"
-      width="1920"
-      height="1280"
+      width="1600"
+      height="1065"
       alt={copy.alt}
       decoding="async"
       class="parallax"
@@ -102,11 +103,12 @@ const schema = [
     <div class="section-head reveal">
       <h2 id="packs-title">{copy.packs}</h2>
     </div>
-    <ul class="rows">
+    <ul class="rows rows-media">
       {
         PACKS.map((p) => (
           <li class="row reveal">
             <a href={packPath(lang, p.slug)}>
+              <PackPhoto pack={p} class="row-img" sizes="(max-width: 720px) 30vw, 240px" />
               <span class="row-name">{p.name}</span>
               <span class="row-text">{p.row}</span>
             </a>
@@ -212,8 +214,8 @@ const schema = [
     width: 100%;
     height: 118%;
     object-fit: cover;
-    object-position: 50% 60%;
-    filter: saturate(0.85) brightness(0.8);
+    object-position: 50% 50%;
+    filter: saturate(0.9) brightness(0.75);
   }
 
   .place::after {

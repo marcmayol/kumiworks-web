@@ -272,6 +272,28 @@ a:active {
   color: var(--accent-hover);
 }
 
+/* Filas con foto (packs) */
+.rows-media .row a {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 15rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.row-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  filter: saturate(0.85) brightness(0.85);
+  transition: filter 0.2s var(--ease);
+}
+
+.row a:hover .row-img,
+.row a:focus-visible .row-img {
+  filter: none;
+}
+
 .note {
   margin-top: 24px;
   color: var(--faint);
@@ -399,9 +421,26 @@ a:active {
   }
 }
 
+@media (max-width: 960px) {
+  .rows-media .row a {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rows-media .row-img {
+    grid-row: span 2;
+  }
+}
+
 @media (max-width: 720px) {
-  .row a {
+  .row a,
+  .rows-media .row a {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows-media .row-img {
+    grid-row: auto;
+    aspect-ratio: 2 / 1;
   }
 
   .row a {
