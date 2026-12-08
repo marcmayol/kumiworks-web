@@ -145,9 +145,11 @@ const schema = [
     </div>
     <ol class="steps">
       {
-        STEPS.map((s) => (
+        STEPS.map((s, i) => (
           <li class="reveal">
-            <h3>{s.name}</h3>
+            <h3>
+              <a href={`${r(lang, 'method')}#${lang === 'en' ? 'step' : 'paso'}-${i + 1}`}>{s.name}</a>
+            </h3>
             <p class="muted">{s.text}</p>
           </li>
         ))
@@ -310,6 +312,17 @@ const schema = [
     gap: 4px 16px;
     padding-block: 28px;
     border-bottom: 1px solid var(--line);
+  }
+
+  .steps h3 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .steps h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
   }
 
   .steps li::before {
