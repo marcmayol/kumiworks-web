@@ -1,8 +1,9 @@
 /* Hallmark · redesign: full (custom, brand kept) · genre: modern-minimal · built: the project */
 /* critique: casi negro y un solo ámbar; titulares grandes en Space Grotesk; filas, no tarjetas; las imágenes son producto real */
-/* waive F8: el brief pide aparición al hacer scroll y parallax en las imágenes; el parallax solo va en la imagen grande */
+/* waive F8: el brief pide aparición al hacer scroll y parallax; la cuadrícula del fondo queda fija y el sello de la portada flota al salir */
 /* waive 78: los h2 de las páginas de pack son etiquetas de columna, no cabeceras de sección */
-/* waive 44c, 44a, 79: las páginas interiores abren con un título corto a propósito; la portada lleva la foto */
+/* waive 44c, 44a, 79: las páginas interiores abren con un título corto a propósito; la portada deja ver el inicio de los packs */
+/* waive 81: el sello de la portada es el kanji 組 en texto, no un degradado vacío */
 /* waive 77, 59: artículos y bloques de cierre son texto; su sitio está en la columna de lectura */
 
 :root {
@@ -19,12 +20,14 @@
   --accent-soft: rgba(242, 179, 61, 0.08);
   --accent-line: rgba(242, 179, 61, 0.35);
   --accent-glow: rgba(242, 179, 61, 0.12);
+  --ai: #7fc8dc;
   --device: #1d1d20;
   --ink-soft: rgba(15, 15, 16, 0.15);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   --scrim: rgba(15, 15, 16, 0.85);
 
   --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --kanji: 'Kumi Brush', serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   --step--1: 0.875rem;
@@ -42,6 +45,12 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
+}
+
+@font-face {
+  font-family: 'Kumi Brush';
+  src: url('/fonts/kumi.woff2') format('woff2');
+  font-display: block;
 }
 
 *,
@@ -71,12 +80,21 @@ html {
   animation-duration: 0.25s;
 }
 
-body {
-  margin: 0;
-  background-color: var(--bg);
+/* La cuadrícula del fondo se queda quieta y la página se mueve por encima */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font);
   font-size: var(--step-0);
