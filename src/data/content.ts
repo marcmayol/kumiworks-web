@@ -58,9 +58,153 @@ export type Post = {
   sections: Section[];
   faq: Faq[];
   cta: { text: string; href: string; label: string };
+  /** Enlace a la tienda, para los artículos de nuestras apps. */
+  app?: { href: string; label: string };
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: 'cronicas-del-apetito',
+    title: 'Crónicas del Apetito: un diario de comidas que te pregunta',
+    description:
+      'Crónicas del Apetito es nuestra app gratuita para Android: un diario de comidas con recordatorios que se contestan desde el propio aviso. Qué hace, qué no hace y cómo la hicimos.',
+    image: 'cronicas',
+    imageAlt: 'Tres pantallas de Crónicas del Apetito: un aviso, el diario del día y la vista semanal',
+    summary: [
+      'Crónicas del Apetito es un diario de comidas para Android, gratis y sin anuncios, publicado en Google Play.',
+      'En vez de esperar a que te acuerdes, te pregunta a las horas que eliges, y contestas desde el propio aviso.',
+      'Lleva comidas, caminatas, estado de ánimo y gimnasio, y lo exporta a PDF o imagen.',
+      'No tiene cuenta ni servidor: lo que anotas se queda en tu móvil.',
+    ],
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    lead: 'Apuntar lo que comes funciona, pero cuesta acordarse de apuntarlo. Crónicas del Apetito le da la vuelta: la app te pregunta a las horas que eliges y tú contestas desde el propio aviso, sin abrir nada. La hemos diseñado, programado y publicado nosotros, y es gratis en Google Play.',
+    app: { href: 'https://play.google.com/store/apps/details?id=com.marcm.cronicasapetito.play&hl=es', label: 'Descargar en Google Play' },
+    sections: [
+      {
+        h: 'Cómo funciona',
+        p: [
+          'Eliges a qué hora empiezan los recordatorios, a qué hora terminan y cada cuánto llegan, desde cada media hora hasta cada seis horas. Cuando llega el aviso, tocas «Sí» y escribes lo que has comido, o tocas «No» y ya está.',
+          'Un botón de «me voy a dormir» calla los avisos hasta la mañana siguiente. El del gimnasio va aparte, con su hora, sus días y un tope de veces por semana.',
+        ],
+      },
+      {
+        h: 'Qué puedes anotar',
+        p: ['Hay cuatro tipos de registro, y cada uno se activa o se apaga por separado:'],
+        list: [
+          'Comida: lo que has comido y cuánto, con foto del plato si quieres.',
+          'Caminatas: los minutos que has andado.',
+          'Estado de ánimo: cómo te sientes, cuando quieras apuntarlo.',
+          'Gimnasio: si has ido y cuántas veces por semana.',
+        ],
+      },
+      {
+        h: 'Para enseñarlo, no solo para guardarlo',
+        p: [
+          'Ves tu diario por día, por semana o por mes, y lo filtras por fechas. Lo que tienes en pantalla se comparte como imagen o como PDF, listo para mandarlo o imprimirlo, y cada tipo de registro lleva un símbolo además de su color para que se entienda también en blanco y negro.',
+        ],
+      },
+      {
+        h: 'Tus datos se quedan en tu móvil',
+        p: [
+          'No hay cuenta, ni registro, ni servidor. La versión de Google Play ni siquiera pide permiso de internet. Para cambiar de móvil, la app guarda una copia de seguridad en un archivo que eliges tú, y la recuperas desde ese archivo.',
+        ],
+      },
+      {
+        h: 'Lo que no hace',
+        p: ['No cuenta calorías, no te dice qué comer, no puntúa lo que anotas y no da consejos. Solo se acuerda de preguntarte.'],
+      },
+      {
+        h: 'Cómo la hicimos',
+        p: [
+          'Es una app nativa de Android, escrita en Kotlin con Jetpack Compose y Material 3. Está en español y en inglés, tiene tema claro y oscuro, y funciona sin conexión.',
+          'Antes de publicarla, un grupo de testers la probó dos semanas en sus móviles. Con sus informes cambiamos la ficha y varias pantallas, y en septiembre de 2026 llegó a producción en Google Play. Con las apps de nuestros clientes seguimos el mismo camino: fases cortas, pruebas en móviles reales y publicación en la tienda.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Crónicas del Apetito es gratis?', a: 'Sí. No tiene anuncios ni compras dentro de la app.' },
+      { q: '¿Dónde se guardan mis datos?', a: 'En tu móvil. La app no tiene servidor y la versión de Google Play no pide permiso de internet.' },
+      { q: '¿Podéis hacer una app así para mi empresa?', a: 'Sí. Hacemos apps a medida para Android e iOS dentro del Pack Build.' },
+    ],
+    cta: { text: 'Si quieres una app para tu empresa, la hacemos con el Pack Build.', href: '/servicios/build', label: 'Ver el Pack Build' },
+  },
+  {
+    slug: 'building-my-future',
+    title: 'Building My Future: la app de gimnasio que te dice cuándo subir el peso',
+    description:
+      'Building My Future es nuestra app gratuita de gimnasio para Android: te guía la rutina, apunta tus pesos y series, y te dice cuándo subir el peso. Qué hace y cómo la hicimos.',
+    image: 'bmf',
+    imageAlt: 'Tres pantallas de Building My Future: el día del plan, una serie en curso y las estadísticas',
+    summary: [
+      'Building My Future es una app de gimnasio para Android, gratis y sin anuncios, publicada en Google Play.',
+      'Te guía la sesión mientras entrenas, con descansos que avisan aunque tengas la pantalla apagada.',
+      'Te propone subir el peso cuando cierras las series por encima del rango, y bajarlo si llevas tres sesiones atascado.',
+      'Funciona sin cuenta, sin servidor y sin conexión, y se conecta con Wear OS y Health Connect.',
+    ],
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    lead: 'Building My Future es un entrenador de gimnasio en el bolsillo: te guía la rutina mientras entrenas, apunta tus pesos y series, y te dice cuándo subir el peso y por qué. La hemos diseñado, programado y publicado nosotros, y es gratis en Google Play.',
+    app: { href: 'https://play.google.com/store/apps/details?id=com.marcmayol.buildingmyfuture&hl=es', label: 'Descargar en Google Play' },
+    sections: [
+      {
+        h: 'Te guía mientras entrenas',
+        list: [
+          'El descanso suena y vibra aunque el móvil esté en el bolsillo, y la cuenta atrás se ve en la pantalla de bloqueo.',
+          'Cada serie trae su peso y sus repeticiones desde el plan: solo las cambias el día que no salen.',
+          'En las superseries y los circuitos, los ejercicios van seguidos y el descanso llega al acabar la vuelta.',
+          'Si una máquina está ocupada, mandas ese ejercicio al final y sigues con el siguiente.',
+        ],
+      },
+      {
+        h: 'Cuándo subir el peso, y cuándo bajarlo',
+        p: [
+          'Cuando cierras todas las series por encima del rango, la app te propone más carga, con el salto que de verdad tiene la máquina, y te escribe el motivo.',
+          'Si llevas tres sesiones atascado en un ejercicio, te propone bajar un 10 % para volver a subir desde ahí. Las series de calentamiento se apuntan, pero no cuentan.',
+        ],
+      },
+      {
+        h: 'Tu registro, sin escribirlo',
+        list: [
+          'Cada sesión queda guardada serie a serie, con sus pesos y repeticiones.',
+          'Un mapa muscular te enseña cuánto ha trabajado cada músculo esta semana.',
+          'La fuerza estimada (1RM) compara series distintas: 40 kg × 12 y 50 kg × 5 son casi el mismo esfuerzo.',
+          'Rachas, récords, kilos movidos y un mapa de calor de tu constancia.',
+        ],
+      },
+      {
+        h: 'El plan es tuyo',
+        p: [
+          'Trae un reto de 100 días y once rutinas más: fuerza, hipertrofia, cuerpo entero, torso y pierna, y en casa. También puedes crear tu rutina dentro de la app o importarla en Markdown o JSON. Cada plan guarda su progreso por separado.',
+        ],
+      },
+      {
+        h: 'En el reloj y en Health Connect',
+        p: [
+          'Con Wear OS marcas la serie desde el reloj, con el móvil en la taquilla. Cada entreno se guarda en Health Connect con su duración y el detalle de ejercicios y pesos.',
+        ],
+      },
+      {
+        h: 'Tus datos son tuyos',
+        p: [
+          'No hay cuentas, servidor, anuncios ni analítica, y la versión de Google Play no pide permiso de internet. La copia de seguridad es un archivo que guardas donde quieras y restauras en otro móvil.',
+        ],
+      },
+      {
+        h: 'Cómo la hicimos',
+        p: [
+          'Es una app nativa de Android, escrita en Kotlin con Jetpack Compose, con su propia versión para el reloj. En Google Play, la del móvil y la del reloj se publican por separado.',
+          'Antes de llegar a producción, un grupo de testers la probó en sus móviles y con sus informes cambiamos la ficha y varias pantallas. Con las apps de nuestros clientes seguimos el mismo camino: fases cortas, pruebas en móviles reales y publicación en la tienda.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Building My Future es gratis?', a: 'Sí. No tiene anuncios ni compras dentro de la app.' },
+      { q: '¿Sirve si empiezo de cero?', a: 'Sí. El reto de 100 días te lleva paso a paso. Si ya entrenas, puedes usar solo el registro de pesas.' },
+      { q: '¿Podéis hacer una app así para mi empresa?', a: 'Sí. Hacemos apps a medida para Android e iOS dentro del Pack Build.' },
+    ],
+    cta: { text: 'Si quieres una app para tu empresa, la hacemos con el Pack Build.', href: '/servicios/build', label: 'Ver el Pack Build' },
+  },
   {
     slug: 'ai-brain',
     title: 'IA con los documentos de tu empresa: qué es AI Brain',

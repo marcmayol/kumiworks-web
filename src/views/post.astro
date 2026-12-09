@@ -76,6 +76,7 @@ const schema = [
         {by} <a href={r(lang, 'about')}>Marc Mayol</a>, <time datetime={post.published}>{fmtDate(lang, post.published)}</time>
       </p>
       <p class="lead">{post.lead}</p>
+      {post.app && <p><a class="btn" href={post.app.href} rel="noopener">{post.app.label}</a></p>}
     </header>
 
     <section class="post-summary" aria-labelledby="resumen">
