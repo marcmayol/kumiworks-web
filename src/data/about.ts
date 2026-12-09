@@ -37,7 +37,7 @@ export const ABOUT = {
     reason: 'Why Kumi Works exists',
     reason1: 'Businesses have to transform with artificial intelligence, but their needs are still the same as always.',
     reason2: 'Kumi Works was born to make that change together, as its name says. Using AI well means learning to work with it and also understanding how it works inside, and we help you with both.',
-    reason3: 'Because we understand how AI works and use it in our own work, we move faster and more effectively. We pass that saved time on to the quote, which is why our prices are tight.',
+    reason3: 'Because we understand how AI works and use it in our own work, we move faster and more effectively. We pass that saved time on to the quote, which keeps our prices competitive.',
     why: 'Why Kumi',
     kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
     where: 'Where',
