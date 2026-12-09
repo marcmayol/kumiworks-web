@@ -20,7 +20,8 @@ const copy = {
     status: 'Abiertos a proyectos nuevos, en remoto.',
     h1: ['Software e ', 'IA', ' para empresas.'],
     lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
-    alt: 'Mesa de trabajo con dos monitores con código, un teclado y unos cascos, con poca luz',
+    sealLabel: 'El kanji 組 (kumi), «equipo», escrito a pincel en tres colores superpuestos',
+    seal: ['Kumi (組) es «equipo» en japonés: ', 'tu empresa', ', ', 'nosotros', ' y ', 'la IA', '.'],
     packs: 'Tres packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
@@ -40,7 +41,8 @@ const copy = {
     status: 'Taking on new projects, working remotely.',
     h1: ['Software and ', 'AI', ' for businesses.'],
     lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
-    alt: 'A desk with two monitors showing code, a keyboard and headphones, in low light',
+    sealLabel: 'The kanji 組 (kumi), “team”, brush-written in three overlapping colours',
+    seal: ['Kumi (組) means “team” in Japanese: ', 'your business', ', ', 'us', ' and ', 'the AI', '.'],
     packs: 'Three packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
@@ -85,21 +87,16 @@ const schema = [
         <a class="link" href="#ai-brain">{t.meetBrain}</a>
       </div>
     </div>
-    <div class="hero-photo">
-      <div class="frame">
-        <img
-          src="/img/hero-1600.webp"
-          srcset="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1280.webp 1280w, /img/hero-1600.webp 1600w"
-          sizes="(max-width: 860px) 100vw, 820px"
-          width="1600"
-          height="1066"
-          alt={copy.alt}
-          decoding="async"
-          fetchpriority="high"
-          class="parallax"
-        />
+    <figure class="hero-seal">
+      <div class="seal" role="img" aria-label={copy.sealLabel}>
+        <span class="seal-k k-client" aria-hidden="true">組</span>
+        <span class="seal-k k-ai" aria-hidden="true">組</span>
+        <span class="seal-k k-us" aria-hidden="true">組</span>
       </div>
-    </div>
+      <figcaption>
+        {copy.seal[0]}<span class="c-client">{copy.seal[1]}</span>{copy.seal[2]}<span class="c-us">{copy.seal[3]}</span>{copy.seal[4]}<span class="c-ai">{copy.seal[5]}</span>{copy.seal[6]}
+      </figcaption>
+    </figure>
   </section>
 
   <section class="section wrap" id="packs" aria-labelledby="packs-title">
@@ -208,26 +205,112 @@ const schema = [
     min-width: 0;
   }
 
-  .hero-photo {
+  .hero-seal {
     margin: 0;
     display: grid;
-    gap: 12px;
+    gap: 16px;
   }
 
-  .hero-photo .frame {
+  .seal {
+    container-type: inline-size;
+    display: grid;
+    place-items: center;
     aspect-ratio: 4 / 5;
     max-height: 640px;
-    overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: radial-gradient(circle at 50% 45%, var(--accent-glow), transparent 65%);
+    overflow: hidden;
   }
 
-  .hero-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 12% 50%;
-    filter: saturate(0.9) brightness(0.85);
+  .seal-k {
+    grid-area: 1 / 1;
+    font-family: var(--kanji);
+    font-size: 74cqi;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .k-client {
+    color: var(--fg);
+    opacity: 0.22;
+    translate: -2.5cqi -2cqi;
+  }
+
+  .k-ai {
+    color: var(--ai);
+    opacity: 0.55;
+    translate: 2.5cqi 2cqi;
+  }
+
+  .k-us {
+    color: var(--accent);
+  }
+
+  .hero-seal figcaption {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .c-client {
+    color: var(--fg);
+  }
+
+  .c-us {
+    color: var(--accent);
+  }
+
+  .c-ai {
+    color: var(--ai);
+  }
+
+  /* Los tres trazos llegan cada uno por su lado y se juntan; sin animación ya están en su sitio */
+  .k-client {
+    animation: join-client 1.6s var(--ease) both;
+  }
+
+  .k-ai {
+    animation: join-ai 1.6s 0.15s var(--ease) both;
+  }
+
+  .k-us {
+    animation: join-us 1.6s 0.3s var(--ease) both;
+  }
+
+  @keyframes join-client {
+    from {
+      opacity: 0;
+      translate: -22cqi -14cqi;
+    }
+  }
+
+  @keyframes join-ai {
+    from {
+      opacity: 0;
+      translate: 22cqi 16cqi;
+    }
+  }
+
+  @keyframes join-us {
+    from {
+      opacity: 0;
+      scale: 1.15;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .seal {
+      animation: seal-float linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+  }
+
+  @keyframes seal-float {
+    to {
+      transform: translateY(18%);
+      opacity: 0.4;
+    }
   }
 
   .brain {
@@ -370,8 +453,9 @@ const schema = [
       min-height: 0;
     }
 
-    .hero-photo .frame {
-      aspect-ratio: 3 / 2;
+    .seal {
+      aspect-ratio: 1;
+      max-height: 420px;
     }
 
     .brain,
