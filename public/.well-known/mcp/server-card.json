@@ -5,24 +5,50 @@
   "serverInfo": {
     "name": "kumiworks",
     "title": "Kumi Works",
-    "version": "1.0.1"
+    "version": "1.1.0"
   },
-  "description": "Read-only tools about Kumi Works, a software and AI studio: services and packs, how we work, articles and how to ask for a quote. Spanish and English.",
+  "description": "Read-only tools about Kumi Works, a software and AI studio: services and packs, how we work, articles, site search and how to ask for a quote. Spanish and English.",
   "documentationUrl": "https://kumiworks.dev/llms.txt",
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://kumiworks.dev/mcp"
   },
   "capabilities": {
-    "tools": { "listChanged": false }
+    "tools": {
+      "listChanged": false
+    }
   },
-  "authentication": { "required": false },
+  "authentication": {
+    "required": false
+  },
   "tools": [
-    { "name": "list_services", "description": "Packs and service areas of Kumi Works." },
-    { "name": "get_pack", "description": "Full details of one pack: diagnosis, build or ai." },
-    { "name": "how_we_work", "description": "The six steps of every project and how AI is used." },
-    { "name": "list_articles", "description": "Blog articles with summaries." },
-    { "name": "get_article", "description": "Full text of one article in Markdown." },
-    { "name": "get_contact", "description": "How to contact Kumi Works and ask for a quote." }
+    {
+      "name": "list_services",
+      "description": "Packs and service areas of Kumi Works."
+    },
+    {
+      "name": "get_pack",
+      "description": "Full details of one pack: diagnosis, build or ai."
+    },
+    {
+      "name": "how_we_work",
+      "description": "The six steps of every project and how AI is used."
+    },
+    {
+      "name": "list_articles",
+      "description": "Blog articles with summaries."
+    },
+    {
+      "name": "get_article",
+      "description": "Full text of one article in Markdown."
+    },
+    {
+      "name": "search_site",
+      "description": "Search every page and article of the site."
+    },
+    {
+      "name": "get_contact",
+      "description": "How to contact Kumi Works and ask for a quote."
+    }
   ]
 }

@@ -369,7 +369,19 @@ export const fullText = (lang: Lang) => {
   ].join('\n---\n\n');
 };
 
+/** Anuncio de la búsqueda para agentes: va en las <meta> del HTML y en la cabecera YAML de cada Markdown. */
+export const AGENT_SEARCH = {
+  instructions:
+    'Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.',
+  endpoint: `${SITE.url}/.well-known/search?q={query}`,
+  method: 'GET',
+  documentation: `${SITE.url}/openapi.json`,
+};
+
+const agentFrontMatter = () =>
+  ['---', 'agent:', ...Object.entries(AGENT_SEARCH).map(([k, v]) => `  ${k}: ${JSON.stringify(v)}`), '---', ''].join('\n');
+
 export const mdResponse = (body: string, type = 'text/markdown') =>
-  new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
+  new Response(type === 'text/markdown' ? agentFrontMatter() + body : body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
 
 export { postPath };
