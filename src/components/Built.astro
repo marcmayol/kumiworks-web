@@ -4,10 +4,12 @@ import type { Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  /** Paneles de nuestras apps debajo de la tabla (solo en la portada). */
+  apps?: boolean;
 }
 
-const { lang } = Astro.props;
-const { BUILT } = data(lang);
+const { lang, apps = false } = Astro.props;
+const { BUILT, APPS } = data(lang);
 ---
 
 <section class="section wrap built" id="built" aria-labelledby="built-title">
@@ -27,6 +29,48 @@ const { BUILT } = data(lang);
     }
   </ul>
 </section>
+
+{
+  apps && (
+    <section class="section wrap apps" id="apps" aria-labelledby="apps-title">
+      <div class="built-head reveal">
+        <h2 id="apps-title">{APPS.title}</h2>
+        <p class="lead">{APPS.intro}</p>
+      </div>
+      <ul class="apps-grid">
+        {APPS.items.map((a) => (
+          <li class="app reveal">
+            <img
+              class="app-shot"
+              src={`/img/${a.image}-360.webp`}
+              srcset={`/img/${a.image}-360.webp 360w, /img/${a.image}-720.webp 720w`}
+              sizes="(max-width: 600px) 60vw, 280px"
+              width="360"
+              height="540"
+              alt={a.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="app-body">
+              <h3>{a.name}</h3>
+              <p class="built-tag">{a.tag}</p>
+              <p class="app-text">{a.text}</p>
+              <ul class="app-points">
+                {a.points.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              <div class="app-actions">
+                <a class="btn" href={a.play} rel="noopener">{APPS.playLabel}</a>
+                <a class="link" href={a.post}>{APPS.postLabel}</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 <style>
   .built-head {
@@ -85,6 +129,88 @@ const { BUILT } = data(lang);
   .built-text {
     margin: 0;
     color: var(--muted);
+  }
+
+  .apps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .app-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .app-body {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    max-width: 60ch;
+  }
+
+  .app-actions .btn {
+    white-space: nowrap;
+  }
+
+  .app-body h3 {
+    margin: 0;
+    font-size: var(--step-2);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  .app-body .built-tag {
+    margin: 0;
+  }
+
+  .app-text {
+    margin: 8px 0 0;
+  }
+
+  .app-points {
+    margin: 0;
+    padding-left: 1.1em;
+    color: var(--muted);
+    display: grid;
+    gap: 8px;
+  }
+
+  .app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .app {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px 20px;
+    }
+
+    .app-shot {
+      max-width: 240px;
+    }
   }
 
   @media (max-width: 960px) {

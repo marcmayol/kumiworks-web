@@ -19,7 +19,7 @@ export const ABOUT = {
     why: 'Por qué Kumi',
     kumi: 'Kumi (組) es «equipo» en japonés. Somos tres en cada proyecto: tu empresa, nosotros y la IA, que trabaja dentro de las reglas que pones tú mientras nosotros construimos.',
     where: 'Dónde',
-    whereP: 'El estudio está en Artà, en Mallorca. Trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
+    whereP: 'El estudio está en Artà, en Mallorca. Trabajamos en remoto con empresas de cualquier país.',
   },
   en: {
     title: 'About Kumi Works: the team and its track record',
@@ -41,6 +41,6 @@ export const ABOUT = {
     why: 'Why Kumi',
     kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
     where: 'Where',
-    whereP: 'The studio is in Artà, on the island of Mallorca, Spain. We work remotely with businesses in any country, in English or Spanish.',
+    whereP: 'The studio is in Artà, on the island of Mallorca, Spain. We work remotely with businesses in any country.',
   },
 };

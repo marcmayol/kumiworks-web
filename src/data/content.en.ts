@@ -46,6 +46,148 @@ export const METHOD = {
 
 export const POSTS: Post[] = [
   {
+    slug: 'appetite-chronicles',
+    title: 'Appetite Chronicles: a food journal that asks you',
+    description:
+      'Appetite Chronicles is our free Android app: a food journal with reminders you answer from the notification itself. What it does, what it does not do and how we built it.',
+    image: 'cronicas-en',
+    imageAlt: 'Three Appetite Chronicles screens: a reminder, the day journal and the weekly view',
+    summary: [
+      'Appetite Chronicles is a food journal for Android, free and ad-free, published on Google Play.',
+      'Instead of waiting for you to remember, it asks at the hours you choose, and you answer from the reminder itself.',
+      'It tracks meals, walks, mood and gym, and exports them as a PDF or an image.',
+      'There is no account and no server: what you log stays on your phone.',
+    ],
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    lead: 'Keeping a food journal works, but remembering to write in it is hard. Appetite Chronicles turns that around: the app asks you at the hours you choose and you answer from the reminder, without opening anything. We designed, built and published it, and it is free on Google Play.',
+    app: { href: 'https://play.google.com/store/apps/details?id=com.marcm.cronicasapetito.play&hl=en', label: 'Get it on Google Play' },
+    sections: [
+      {
+        h: 'How it works',
+        p: [
+          'You choose when the reminders start, when they stop and how often they come, from every half hour to every six hours. When one arrives, you tap “Yes” and write what you ate, or tap “No” and that is it.',
+          'A “going to sleep” button silences the reminders until the next morning. The gym reminder is separate, with its own time, days and a weekly limit.',
+        ],
+      },
+      {
+        h: 'What you can log',
+        p: ['There are four kinds of entry, and each one switches on or off separately:'],
+        list: [
+          'Meals: what you ate and how much, with a photo of the plate if you like.',
+          'Walks: the minutes you walked.',
+          'Mood: how you feel, whenever you want to note it.',
+          'Gym: whether you went, and how many times a week.',
+        ],
+      },
+      {
+        h: 'Made to be shown, not just stored',
+        p: [
+          'You see your journal by day, week or month, and filter it by dates. Whatever is on screen can be shared as an image or a PDF, ready to send or print, and each kind of entry has a symbol as well as a colour so it still reads in black and white.',
+        ],
+      },
+      {
+        h: 'Your data stays on your phone',
+        p: [
+          'There is no account, no sign-up and no server. The Google Play version does not even ask for internet permission. To move to a new phone, the app saves a backup to a file you choose, and you restore it from that file.',
+        ],
+      },
+      {
+        h: 'What it does not do',
+        p: ['It does not count calories, tell you what to eat, score what you log or give advice. It only remembers to ask.'],
+      },
+      {
+        h: 'How we built it',
+        p: [
+          'It is a native Android app, written in Kotlin with Jetpack Compose and Material 3. It comes in Spanish and English, has light and dark themes, and works offline.',
+          'Before release, a group of testers used it on their phones for two weeks. Their reports changed the store listing and several screens, and in September 2026 it went live on Google Play. We follow the same path with our clients’ apps: short phases, testing on real phones and publishing to the store.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Is Appetite Chronicles free?', a: 'Yes. It has no ads and no in-app purchases.' },
+      { q: 'Where is my data stored?', a: 'On your phone. The app has no server and the Google Play version does not ask for internet permission.' },
+      { q: 'Can you build an app like this for my business?', a: 'Yes. We build custom Android and iOS apps as part of Pack Build.' },
+    ],
+    cta: { text: 'If you want an app for your business, we build it with Pack Build.', href: '/en/services/build', label: 'See Pack Build' },
+  },
+  {
+    slug: 'building-my-future',
+    title: 'Building My Future: the gym app that tells you when to add weight',
+    description:
+      'Building My Future is our free gym app for Android: it guides your workout, logs your weights and sets, and tells you when to add weight. What it does and how we built it.',
+    image: 'bmf',
+    imageAlt: 'Three Building My Future screens: the day of the plan, a set in progress and the statistics',
+    summary: [
+      'Building My Future is a gym app for Android, free and ad-free, published on Google Play.',
+      'It guides your session as you train, with rest timers that alert you even with the screen off.',
+      'It suggests more weight when you finish your sets above the range, and less if you have been stuck for three sessions.',
+      'It works without an account, a server or a connection, and connects to Wear OS and Health Connect.',
+    ],
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    lead: 'Building My Future is a gym coach in your pocket: it guides your workout as you train, logs your weights and sets, and tells you when to add weight and why. We designed, built and published it, and it is free on Google Play.',
+    app: { href: 'https://play.google.com/store/apps/details?id=com.marcmayol.buildingmyfuture&hl=en', label: 'Get it on Google Play' },
+    sections: [
+      {
+        h: 'It guides you as you train',
+        list: [
+          'The rest timer rings and vibrates even with the phone in your pocket, and the countdown shows on the lock screen.',
+          'Each set comes with its weight and reps from the plan: you only change them on the days they do not go to plan.',
+          'In supersets and circuits, the exercises run back to back and the rest comes at the end of the round.',
+          'If a machine is taken, you send that exercise to the end and carry on with the next one.',
+        ],
+      },
+      {
+        h: 'When to add weight, and when to drop it',
+        p: [
+          'When you finish every set above the range, the app suggests more load, using the step the machine really has, and writes down why.',
+          'If you have been stuck on an exercise for three sessions, it suggests dropping 10% and building back up from there. Warm-up sets are logged but do not count.',
+        ],
+      },
+      {
+        h: 'Your log, without writing it',
+        list: [
+          'Every session is saved set by set, with its weights and reps.',
+          'A muscle map shows how much each muscle has worked this week.',
+          'Estimated strength (1RM) compares different sets: 40 kg × 12 and 50 kg × 5 are almost the same effort.',
+          'Streaks, records, kilos lifted and a heat map of your consistency.',
+        ],
+      },
+      {
+        h: 'The plan is yours',
+        p: [
+          'It comes with a 100-day challenge and eleven more routines: strength, hypertrophy, full body, upper and lower, and at home. You can also create your own routine in the app or import it in Markdown or JSON. Each plan keeps its own progress.',
+        ],
+      },
+      {
+        h: 'On your watch and in Health Connect',
+        p: [
+          'With Wear OS you tick off each set from your watch, with your phone in the locker. Every workout is saved to Health Connect with its duration and the detail of exercises and weights.',
+        ],
+      },
+      {
+        h: 'Your data is yours',
+        p: [
+          'There are no accounts, servers, ads or analytics, and the Google Play version does not ask for internet permission. The backup is a file you keep wherever you like and restore on another phone.',
+        ],
+      },
+      {
+        h: 'How we built it',
+        p: [
+          'It is a native Android app, written in Kotlin with Jetpack Compose, with its own version for the watch. On Google Play, the phone app and the watch app are published separately.',
+          'Before going live, a group of testers used it on their phones, and their reports changed the store listing and several screens. We follow the same path with our clients’ apps: short phases, testing on real phones and publishing to the store.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Is Building My Future free?', a: 'Yes. It has no ads and no in-app purchases.' },
+      { q: 'Does it work if I am starting from zero?', a: 'Yes. The 100-day challenge takes you step by step. If you already train, you can use just the weight log.' },
+      { q: 'Can you build an app like this for my business?', a: 'Yes. We build custom Android and iOS apps as part of Pack Build.' },
+    ],
+    cta: { text: 'If you want an app for your business, we build it with Pack Build.', href: '/en/services/build', label: 'See Pack Build' },
+  },
+  {
     slug: 'ai-brain',
     title: 'AI that answers from your company’s documents: AI Brain',
     description:

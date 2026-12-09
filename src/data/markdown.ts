@@ -126,6 +126,12 @@ export const homeMd = (lang: Lang) => {
     '',
     ...d.STEPS.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`),
     '',
+    `## ${d.APPS.title.replace(/\.$/, '')}`,
+    '',
+    d.APPS.intro,
+    '',
+    ...d.APPS.items.map((a) => `- **${a.name}** (${a.tag}). ${a.text} ${a.play} · ${SITE.url}${a.post}`),
+    '',
     t.faq,
     '',
     ...d.HOME_FAQ.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
@@ -165,6 +171,7 @@ export const postMd = (lang: Lang, p: Post) =>
     '',
     p.lead,
     '',
+    ...(p.app ? [`${p.app.label}: ${p.app.href}`, ''] : []),
     `## ${lang === 'en' ? 'In short' : 'En resumen'}`,
     '',
     ...p.summary.map((x) => `- ${x}`),
@@ -189,7 +196,7 @@ export const postMd = (lang: Lang, p: Post) =>
 
 const L = {
   es: {
-    intro: 'Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto, en español y en inglés, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev',
+    intro: 'Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto con empresas de cualquier país, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev',
     who: 'Kumi Works lo fundó Marc Mayol, ingeniero de IA. Su producto estrella es AI Brain, un sistema de IA que responde con los documentos y procesos de la empresa.',
     services: 'Servicios',
     overview: 'Servicios',
@@ -215,7 +222,7 @@ const L = {
     form: 'Formulario',
   },
   en: {
-    intro: 'Studio that builds websites, apps, internal tools and AI systems for businesses. Works remotely, in English and Spanish, from Mallorca (Spain). No public prices: written scope and quote before starting. Contact: hola@kumiworks.dev',
+    intro: 'Studio that builds websites, apps, internal tools and AI systems for businesses. Works remotely with businesses in any country, from Mallorca (Spain). No public prices: written scope and quote before starting. Contact: hola@kumiworks.dev',
     who: 'Kumi Works was founded by Marc Mayol, AI engineer. Its flagship product is AI Brain, an AI system that answers from the company’s documents and processes.',
     services: 'Services',
     overview: 'Services',

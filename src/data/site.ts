@@ -9,7 +9,7 @@ export const SITE = {
 };
 
 export const DESCRIPTION =
-  'Webs, apps, herramientas internas y sistemas de IA para empresas. En remoto, en español o en inglés, con alcance y presupuesto por escrito antes de empezar.';
+  'Webs, apps, herramientas internas y sistemas de IA para empresas de cualquier país. En remoto, con alcance y presupuesto por escrito antes de empezar.';
 
 export type Faq = { q: string; a: string };
 
@@ -139,7 +139,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: '¿Trabajáis en remoto?',
-    a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país, en español o en inglés.',
+    a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país.',
   },
   {
     q: '¿Qué es AI Brain?',
@@ -171,6 +171,37 @@ export const BUILT = {
     { tag: 'Software libre', title: 'Omoikane', text: 'Memoria a largo plazo para agentes de código. Un binario en Rust y un fichero SQLite, sin servidor.', href: '/software-libre/omoikane' },
     { tag: 'Herramientas', title: 'drac-plugins', text: 'Plugins para Claude Code que se instalan con un comando: memoria, voz, SEO para agentes y más.', href: 'https://github.com/marcmayol/drac-plugins' },
   ] as Work[],
+};
+
+export type App = { name: string; tag: string; text: string; points: string[]; image: string; imageAlt: string; play: string; post: string };
+
+export const APPS = {
+  title: 'Nuestras apps gratuitas.',
+  intro: 'Dos apps para Android que hemos diseñado, programado y publicado en Google Play. Son gratis, sin anuncios y sin cuentas. Instálalas y verás cómo trabajamos.',
+  playLabel: 'Descargar en Google Play',
+  postLabel: 'Leer el artículo',
+  items: [
+    {
+      name: 'Crónicas del Apetito',
+      tag: 'Diario de comidas',
+      text: 'Un diario de comidas que te pregunta a ti: eliges las horas y cada cuánto, y anotas desde el propio aviso, sin abrir la app.',
+      points: ['Comidas, caminatas, ánimo y gimnasio, y cada uno se activa por separado.', 'Tu diario por día, semana o mes, y en PDF o imagen para compartirlo.', 'Sin cuenta ni servidor: todo se queda en tu móvil.'],
+      image: 'app-cronicas-es',
+      imageAlt: 'Vista semanal de Crónicas del Apetito, con las comidas, los minutos andados y las notas de cada día',
+      play: 'https://play.google.com/store/apps/details?id=com.marcm.cronicasapetito.play&hl=es',
+      post: '/blog/cronicas-del-apetito',
+    },
+    {
+      name: 'Building My Future',
+      tag: 'Gimnasio',
+      text: 'Te guía la rutina mientras entrenas, apunta tus pesos y series, y te dice cuándo subir el peso y por qué.',
+      points: ['El descanso avisa aunque tengas la pantalla apagada.', 'Un reto de 100 días y once rutinas más, o la tuya.', 'Funciona con Wear OS y Health Connect, sin cuentas ni anuncios.'],
+      image: 'app-bmf',
+      imageAlt: 'Pantalla de inicio de Building My Future con el día 27 del plan de 100 días',
+      play: 'https://play.google.com/store/apps/details?id=com.marcmayol.buildingmyfuture&hl=es',
+      post: '/blog/building-my-future',
+    },
+  ] as App[],
 };
 
 export type Area = { name: string; text: string; list: string[] };

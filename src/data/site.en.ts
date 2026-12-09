@@ -1,7 +1,7 @@
 import type { Faq, Pack } from './site';
 
 export const DESCRIPTION =
-  'Websites, apps, internal tools and AI systems for businesses. Remote, in English or Spanish, with a written scope and quote before we start.';
+  'Websites, apps, internal tools and AI systems for businesses in any country. Remote, with a written scope and quote before we start.';
 
 export const PACKS: Pack[] = [
   {
@@ -113,7 +113,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: 'Do you work remotely?',
-    a: 'Yes. The studio is in Mallorca, Spain, and we work remotely with businesses in any country, in English or Spanish.',
+    a: 'Yes. The studio is in Mallorca, Spain, and we work remotely with businesses in any country.',
   },
   {
     q: 'What is AI Brain?',
@@ -194,4 +194,33 @@ export const SERVICES = {
     { name: 'AI with rules', text: 'AI acts within the rules you set, and anything that matters goes through a person.' },
     { name: 'We stay on afterwards', text: 'The first months of maintenance and support are included. After that, a monthly fee if it suits you.' },
   ],
+};
+
+export const APPS = {
+  title: 'Our free apps.',
+  intro: 'Two Android apps we designed, built and published on Google Play. They are free, with no ads and no accounts. Install them and see how we work.',
+  playLabel: 'Get it on Google Play',
+  postLabel: 'Read the article',
+  items: [
+    {
+      name: 'Appetite Chronicles',
+      tag: 'Food journal',
+      text: 'A food journal that asks you: pick the hours and how often, and log a meal from the reminder itself, without opening the app.',
+      points: ['Meals, walks, mood and gym, each switched on separately.', 'Your journal by day, week or month, as a PDF or image to share.', 'No account and no server: everything stays on your phone.'],
+      image: 'app-cronicas-en',
+      imageAlt: 'Weekly view of Appetite Chronicles, with the meals, minutes walked and notes for each day',
+      play: 'https://play.google.com/store/apps/details?id=com.marcm.cronicasapetito.play&hl=en',
+      post: '/en/blog/appetite-chronicles',
+    },
+    {
+      name: 'Building My Future',
+      tag: 'Gym',
+      text: 'It guides your workout as you train, logs your weights and sets, and tells you when to add weight and why.',
+      points: ['The rest timer alerts you even with the screen off.', 'A 100-day challenge and eleven more routines, or your own.', 'Works with Wear OS and Health Connect, with no accounts or ads.'],
+      image: 'app-bmf',
+      imageAlt: 'Building My Future home screen on day 27 of the 100-day plan',
+      play: 'https://play.google.com/store/apps/details?id=com.marcmayol.buildingmyfuture&hl=en',
+      post: '/en/blog/building-my-future',
+    },
+  ] as import('./site').App[],
 };

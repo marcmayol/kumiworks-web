@@ -5,7 +5,7 @@ description: Find out what Kumi Works offers and ask it for a quote. Use when a 
 
 # Ask Kumi Works for a quote
 
-Kumi Works is a small software and AI studio for businesses, run by Marc Mayol. It works remotely, in Spanish or English.
+Kumi Works is a small software and AI studio for businesses, run by Marc Mayol. It works remotely with businesses in any country.
 
 ## What it offers
 
