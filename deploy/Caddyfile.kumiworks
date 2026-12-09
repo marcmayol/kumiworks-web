@@ -24,6 +24,11 @@
 	@txt path *.txt
 	header @txt Content-Type "text/plain; charset=utf-8"
 
+	# Búsqueda para agentes: la sirve el contenedor MCP
+	handle /.well-known/search {
+		reverse_proxy kumiworks-mcp:3000
+	}
+
 	handle /mcp {
 		reverse_proxy kumiworks-mcp:3000
 	}

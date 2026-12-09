@@ -5,6 +5,7 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import { SITE, data } from '../data';
+import { AGENT_SEARCH } from '../data/markdown';
 import { UI, r, packPath, other, OG_LOCALE, type Lang } from '../i18n';
 
 interface Crumb {
@@ -87,6 +88,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="msvalidate.01" content="5068A70A015343E3C4DA059B3839B4D9" />
+    <meta name="agent:instructions" content={AGENT_SEARCH.instructions} />
+    <meta name="agent:endpoint" content={AGENT_SEARCH.endpoint} />
+    <meta name="agent:method" content={AGENT_SEARCH.method} />
+    <meta name="agent:documentation" content={AGENT_SEARCH.documentation} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
