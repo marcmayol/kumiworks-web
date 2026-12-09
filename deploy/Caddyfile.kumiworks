@@ -1,0 +1,59 @@
+# kumiworks.dev servido desde el VPS. La web la sube GitHub Actions a /opt/kumiworks/site.
+(kumiworks) {
+	encode zstd gzip
+	root * /srv/kumiworks
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Recursos para agentes, anunciados en todas las respuestas HTML (RFC 8288)
+	@html not path *.md *.txt *.json *.xml *.webp *.jpg *.png *.svg *.ico *.woff2 *.js /mcp /.well-known/*
+	header @html Link "</.well-known/api-catalog>; rel=\"api-catalog\", </openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </llms.txt>; rel=\"service-doc\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\""
+	header @html Vary Accept
+
+	@linkset path /.well-known/api-catalog
+	header @linkset Content-Type application/linkset+json
+
+	@mdext path *.md
+	header @mdext Content-Type "text/markdown; charset=utf-8"
+
+	@txt path *.txt
+	header @txt Content-Type "text/plain; charset=utf-8"
+
+	handle /mcp {
+		reverse_proxy kumiworks-mcp:3000
+	}
+
+	# Markdown para agentes: con Accept: text/markdown se sirve la versión .md de la página
+	@markdown {
+		header Accept *text/markdown*
+		file {path}.md {path}index.md {path}/index.md
+	}
+	handle @markdown {
+		rewrite * {file_match.relative}
+		header Content-Type "text/markdown; charset=utf-8"
+		file_server
+	}
+
+	handle {
+		try_files {path} {path}.html {path}/index.html
+		file_server
+	}
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+www.kumiworks.dev {
+	redir https://kumiworks.dev{uri} permanent
+}
+
+kumiworks.dev {
+	import kumiworks
+}

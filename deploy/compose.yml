@@ -1,0 +1,16 @@
+# Servidor MCP de kumiworks.dev. Caddy (en /opt/n8n) lo llama por la red n8n_default.
+services:
+  kumiworks-mcp:
+    build: ./mcp
+    container_name: kumiworks-mcp
+    restart: unless-stopped
+    mem_limit: 256m
+    read_only: true
+    volumes:
+      - /opt/kumiworks/site:/site:ro
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true
