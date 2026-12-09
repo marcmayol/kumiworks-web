@@ -20,13 +20,12 @@ const copy = {
     status: 'Abiertos a proyectos nuevos, en remoto.',
     h1: ['Software e ', 'IA', ' para empresas.'],
     lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
-    sealLabel: 'El kanji 組 (kumi), «equipo», escrito a pincel en tres colores superpuestos',
-    seal: ['Kumi (組) es «equipo» en japonés: ', 'tu empresa', ', ', 'nosotros', ' y ', 'la IA', '.'],
     packs: 'Tres packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
       'Nuestro producto estrella contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada respuesta y espera tu aprobación antes de actuar.',
     brainLink: 'Qué es AI Brain',
+    band: 'Kumi (組) significa «equipo» en japonés. En cada proyecto lo formamos tu empresa, nosotros y la IA.',
     faq: 'Preguntas frecuentes.',
     method: 'Cómo trabajamos.',
     kumi: 'Kumi (組) es «equipo» en japonés. Somos tres en cada proyecto: tu empresa, nosotros y la IA, que trabaja dentro de las reglas que pones tú mientras nosotros construimos.',
@@ -41,13 +40,12 @@ const copy = {
     status: 'Taking on new projects, working remotely.',
     h1: ['Software and ', 'AI', ' for businesses.'],
     lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
-    sealLabel: 'The kanji 組 (kumi), “team”, brush-written in three overlapping colours',
-    seal: ['Kumi (組) means “team” in Japanese: ', 'your business', ', ', 'us', ' and ', 'the AI', '.'],
     packs: 'Three packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
       'Our flagship product answers your team using your manuals, price lists and procedures, shows where each answer comes from and waits for your approval before it acts.',
     brainLink: 'What AI Brain is',
+    band: 'Kumi (組) means “team” in Japanese. On every project the team is your business, us and the AI.',
     faq: 'Frequently asked questions.',
     method: 'How we work.',
     kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
@@ -76,27 +74,31 @@ const schema = [
   lang={lang}
   alt={r(other(lang), 'home')}
 >
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <p class="status">{copy.status}</p>
-      <h1 id="hero-title">{copy.h1[0]}<span class="accent">{copy.h1[1]}</span>{copy.h1[2]}</h1>
-      <p class="lead">{copy.lead}</p>
-      <div class="actions">
-        <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
-        <a class="btn btn-ghost" href="#packs">{t.seePacks}</a>
-        <a class="link" href="#ai-brain">{t.meetBrain}</a>
+  <section class="hero band" aria-labelledby="hero-title">
+    <div class="band-bg" aria-hidden="true">
+      <img
+        src="/img/bridge-1600.webp"
+        srcset="/img/bridge-960.webp 960w, /img/bridge-1600.webp 1600w, /img/bridge-2560.webp 2560w"
+        sizes="100vw"
+        width="1600"
+        height="1067"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="status">{copy.status}</p>
+        <h1 id="hero-title">{copy.h1[0]}<span class="accent">{copy.h1[1]}</span>{copy.h1[2]}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="actions">
+          <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+          <a class="btn btn-ghost" href="#packs">{t.seePacks}</a>
+          <a class="link" href="#ai-brain">{t.meetBrain}</a>
+        </div>
       </div>
     </div>
-    <figure class="hero-seal">
-      <div class="seal" role="img" aria-label={copy.sealLabel}>
-        <span class="seal-k k-client" aria-hidden="true">組</span>
-        <span class="seal-k k-ai" aria-hidden="true">組</span>
-        <span class="seal-k k-us" aria-hidden="true">組</span>
-      </div>
-      <figcaption>
-        {copy.seal[0]}<span class="c-client">{copy.seal[1]}</span>{copy.seal[2]}<span class="c-us">{copy.seal[3]}</span>{copy.seal[4]}<span class="c-ai">{copy.seal[5]}</span>{copy.seal[6]}
-      </figcaption>
-    </figure>
   </section>
 
   <section class="section wrap" id="packs" aria-labelledby="packs-title">
@@ -108,6 +110,24 @@ const schema = [
   </section>
 
   <Built lang={lang} />
+
+  <section class="band band-quote" aria-label="Kumi">
+    <div class="band-bg" aria-hidden="true">
+      <img
+        src="/img/bridge-1600.webp"
+        srcset="/img/bridge-960.webp 960w, /img/bridge-1600.webp 1600w, /img/bridge-2560.webp 2560w"
+        sizes="100vw"
+        width="1600"
+        height="1067"
+        alt=""
+        decoding="async"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap">
+      <p class="band-text reveal">{copy.band}</p>
+    </div>
+  </section>
 
   <section class="section wrap brain" id="ai-brain" aria-labelledby="brain-title">
     <div class="brain-text reveal">
@@ -164,30 +184,79 @@ const schema = [
     </div>
   </section>
 
-  <section class="section wrap closing" aria-labelledby="closing-title">
+  <section class="band closing" aria-labelledby="closing-title">
+    <div class="band-bg" aria-hidden="true">
+      <img
+        src="/img/bridge-1600.webp"
+        srcset="/img/bridge-960.webp 960w, /img/bridge-1600.webp 1600w, /img/bridge-2560.webp 2560w"
+        sizes="100vw"
+        width="1600"
+        height="1067"
+        alt=""
+        decoding="async"
+        loading="lazy"
+      />
+    </div>
+    <div class="wrap closing-inner">
     <h2 id="closing-title" class="reveal">{t.tellUs}</h2>
     <p class="lead reveal">{SCOPE_LINE} {t.reply}</p>
     <div class="actions reveal">
       <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
       <a class="link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
+    </div>
   </section>
 </Base>
 
 <style>
+  /* Bandas a todo lo ancho: la foto se queda fija y la página pasa por encima */
+  .band {
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(0);
+  }
+
+  .band-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .band-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) brightness(0.78);
+  }
+
+  .band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 55%, transparent 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 22%);
+  }
+
   .hero {
+    margin-top: calc(-1 * var(--header));
+    padding-top: var(--header);
+    min-height: min(100svh, 960px);
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--gap);
     align-items: center;
-    min-height: min(calc(100svh - 104px), 820px);
-    padding-block: 48px;
+  }
+
+  .hero-inner {
+    width: 100%;
+    padding-block: 48px 96px;
   }
 
   .hero-text {
     display: grid;
     gap: 28px;
     justify-items: start;
+    max-width: 720px;
   }
 
   .status {
@@ -197,7 +266,7 @@ const schema = [
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 6.4vw, 6.4rem);
+    font-size: clamp(3rem, 7.4vw, 7.2rem);
     line-height: 0.96;
     letter-spacing: -0.04em;
     max-width: 12ch;
@@ -205,112 +274,25 @@ const schema = [
     min-width: 0;
   }
 
-  .hero-seal {
-    margin: 0;
+  .band-quote {
+    margin-top: var(--section);
+    min-height: 64svh;
     display: grid;
-    gap: 16px;
+    align-items: center;
   }
 
-  .seal {
-    container-type: inline-size;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
-    max-height: 640px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: radial-gradient(circle at 50% 45%, var(--accent-glow), transparent 65%);
-    overflow: hidden;
+  .band-quote::after {
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 25%, transparent 75%, var(--bg) 100%),
+      linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 60%, transparent 100%);
   }
 
-  .seal-k {
-    grid-area: 1 / 1;
-    font-family: var(--kanji);
-    font-size: 74cqi;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .k-client {
+  .band-text {
+    max-width: 22ch;
+    font-size: var(--step-3);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--fg);
-    opacity: 0.22;
-    translate: -2.5cqi -2cqi;
-  }
-
-  .k-ai {
-    color: var(--ai);
-    opacity: 0.55;
-    translate: 2.5cqi 2cqi;
-  }
-
-  .k-us {
-    color: var(--accent);
-  }
-
-  .hero-seal figcaption {
-    color: var(--muted);
-    font-size: var(--step--1);
-  }
-
-  .c-client {
-    color: var(--fg);
-  }
-
-  .c-us {
-    color: var(--accent);
-  }
-
-  .c-ai {
-    color: var(--ai);
-  }
-
-  /* Los tres trazos llegan cada uno por su lado y se juntan; sin animación ya están en su sitio */
-  .k-client {
-    animation: join-client 1.6s var(--ease) both;
-  }
-
-  .k-ai {
-    animation: join-ai 1.6s 0.15s var(--ease) both;
-  }
-
-  .k-us {
-    animation: join-us 1.6s 0.3s var(--ease) both;
-  }
-
-  @keyframes join-client {
-    from {
-      opacity: 0;
-      translate: -22cqi -14cqi;
-    }
-  }
-
-  @keyframes join-ai {
-    from {
-      opacity: 0;
-      translate: 22cqi 16cqi;
-    }
-  }
-
-  @keyframes join-us {
-    from {
-      opacity: 0;
-      scale: 1.15;
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    .seal {
-      animation: seal-float linear both;
-      animation-timeline: view();
-      animation-range: exit;
-    }
-  }
-
-  @keyframes seal-float {
-    to {
-      transform: translateY(18%);
-      opacity: 0.4;
-    }
+    text-wrap: balance;
   }
 
   .brain {
@@ -435,10 +417,22 @@ const schema = [
   }
 
   .closing {
+    margin-top: var(--section);
+    min-height: 80svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .closing::after {
+    background: linear-gradient(180deg, var(--bg) 0%, transparent 25%),
+      linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 60%, transparent 100%);
+  }
+
+  .closing-inner {
     display: grid;
     gap: 28px;
-    border-top: 1px solid var(--line);
-    margin-top: var(--section);
+    justify-items: start;
+    padding-block: 96px;
   }
 
   .closing h2 {
@@ -449,13 +443,7 @@ const schema = [
 
   @media (max-width: 860px) {
     .hero {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-    }
-
-    .seal {
-      aspect-ratio: 1;
-      max-height: 420px;
+      min-height: 88svh;
     }
 
     .brain,
