@@ -239,6 +239,13 @@ const schema = [
       linear-gradient(0deg, var(--bg) 0%, transparent 22%);
   }
 
+  /* Oscurece la franja del menú para que se lea sobre la foto */
+  .hero::after {
+    background: linear-gradient(180deg, var(--scrim) 0%, transparent calc(var(--header) * 2)),
+      linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 55%, transparent 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 22%);
+  }
+
   .hero {
     margin-top: calc(-1 * var(--header));
     padding-top: var(--header);
