@@ -1,0 +1,14 @@
+{
+  "name": "kumiworks-mcp",
+  "description": "Servidor MCP de Kumi Works",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}

@@ -1,4 +1,4 @@
-name: Publicar en GitHub Pages
+name: Publicar en el VPS
 
 on:
   push:
@@ -7,15 +7,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,18 +23,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Subir la web y el servidor MCP al VPS
+        env:
+          KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+          KNOWN: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          SSH="ssh -i $HOME/.ssh/deploy -o IdentitiesOnly=yes"
+          rsync -rlz --delete --delay-updates -e "$SSH" dist/ root@194.26.100.79:site/
+          rsync -rlz -e "$SSH" mcp/server.mjs mcp/package.json mcp/package-lock.json mcp/Dockerfile root@194.26.100.79:mcp/
+          curl -fsS -o /dev/null -w 'kumiworks.dev: HTTP %{http_code}\n' https://kumiworks.dev/
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest

@@ -1,6 +1,9 @@
 {
   "specVersion": "1.0",
-  "host": { "displayName": "Kumi Works", "identifier": "did:web:kumiworks.dev" },
+  "host": {
+    "displayName": "Kumi Works",
+    "identifier": "did:web:kumiworks.dev"
+  },
   "entries": [
     {
       "identifier": "urn:air:kumiworks.dev:skill:kumiworks-quote",
@@ -19,6 +22,18 @@
       "displayName": "Kumi Works agent skills index",
       "type": "application/json",
       "url": "https://kumiworks.dev/.well-known/agent-skills/index.json"
+    },
+    {
+      "identifier": "urn:air:kumiworks.dev:mcp",
+      "displayName": "Kumi Works MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://kumiworks.dev/.well-known/mcp/server-card.json"
+    },
+    {
+      "identifier": "urn:air:kumiworks.dev:api",
+      "displayName": "Kumi Works public API (OpenAPI)",
+      "type": "application/openapi+json",
+      "url": "https://kumiworks.dev/openapi.json"
     }
   ]
 }
