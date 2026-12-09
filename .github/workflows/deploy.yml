@@ -37,3 +37,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Avisar a Bing y Yandex por IndexNow
+        env:
+          KEY: 1b66180363407a925a97e9d77a6acd6d
+        run: |
+          urls=$(curl -fsS https://kumiworks.dev/sitemap-0.xml | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##' | jq -R . | jq -sc .)
+          echo "$urls" | jq length
+          jq -n --arg key "$KEY" --argjson urls "$urls" \
+            '{host: "kumiworks.dev", key: $key, keyLocation: ("https://kumiworks.dev/" + $key + ".txt"), urlList: $urls}' \
+          | curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @-
