@@ -190,7 +190,7 @@ export const postMd = (lang: Lang, p: Post) =>
 const L = {
   es: {
     intro: 'Estudio que hace webs, apps, herramientas internas y sistemas de IA para empresas. Trabaja en remoto, en español y en inglés, desde Mallorca (España). Sin precios públicos: alcance y presupuesto por escrito antes de empezar. Contacto: hola@kumiworks.dev',
-    who: 'Kumi Works lo lleva Marc Mayol, ingeniero de IA. Su producto estrella es AI Brain, un sistema de IA que responde con los documentos y procesos de la empresa.',
+    who: 'Kumi Works lo fundó Marc Mayol, ingeniero de IA. Su producto estrella es AI Brain, un sistema de IA que responde con los documentos y procesos de la empresa.',
     services: 'Servicios',
     overview: 'Servicios',
     overviewText: 'qué hacemos, lo que hemos construido, con qué trabajamos y qué incluye cada proyecto.',
@@ -201,7 +201,7 @@ const L = {
     blogText: 'todos los artículos.',
     company: 'Empresa y contacto',
     about: 'Sobre nosotros',
-    aboutText: 'quién hay detrás de Kumi Works.',
+    aboutText: 'el equipo de Kumi Works.',
     contact: 'Contacto',
     contactText: 'formulario y correo hola@kumiworks.dev. Respuesta en menos de 48 horas.',
     oss: 'Omoikane',
@@ -216,7 +216,7 @@ const L = {
   },
   en: {
     intro: 'Studio that builds websites, apps, internal tools and AI systems for businesses. Works remotely, in English and Spanish, from Mallorca (Spain). No public prices: written scope and quote before starting. Contact: hola@kumiworks.dev',
-    who: 'Kumi Works is run by Marc Mayol, AI engineer. Its flagship product is AI Brain, an AI system that answers from the company’s documents and processes.',
+    who: 'Kumi Works was founded by Marc Mayol, AI engineer. Its flagship product is AI Brain, an AI system that answers from the company’s documents and processes.',
     services: 'Services',
     overview: 'Services',
     overviewText: 'what we do, what we have built, what we work with and what every project includes.',

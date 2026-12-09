@@ -159,7 +159,7 @@ export type Work = { tag: string; title: string; text: string; href?: string };
 
 export const BUILT = {
   title: 'Lo que hemos construido.',
-  intro: 'Una selección de la trayectoria de Marc Mayol y de proyectos propios.',
+  intro: 'Una selección de nuestra trayectoria y de proyectos propios.',
   items: [
     { tag: 'IA aplicada', title: 'Asistente con varios modelos de IA', text: 'Para clientes de Alemania, Austria y Suiza: responde en su idioma, en tiempo real, y cambia de modelo si uno falla.' },
     { tag: 'IA aplicada', title: 'Automatizaciones con IA generativa', text: 'Proyectos para clientes de una gran consultora, como responsable técnico.' },
