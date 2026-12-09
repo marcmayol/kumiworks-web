@@ -132,7 +132,7 @@ export const HOME_FAQ: Faq[] = [
 
 export const BUILT = {
   title: 'What we have built.',
-  intro: 'A selection from Marc Mayol’s track record and our own projects.',
+  intro: 'A selection from our track record and our own projects.',
   items: [
     { tag: 'Applied AI', title: 'An assistant running several AI models', text: 'For clients in Germany, Austria and Switzerland: it answers in their language, in real time, and switches model if one fails.' },
     { tag: 'Applied AI', title: 'Generative AI automations', text: 'Projects for the clients of a large consultancy, as technical lead.' },

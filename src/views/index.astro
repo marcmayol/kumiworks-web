@@ -30,10 +30,9 @@ const copy = {
     method: 'Cómo trabajamos.',
     kumi: 'Kumi (組) es «equipo» en japonés. Somos tres en cada proyecto: tu empresa, nosotros y la IA, que trabaja dentro de las reglas que pones tú mientras nosotros construimos.',
     methodMore: 'Más sobre cómo trabajamos',
-    portraitAlt: 'Marc Mayol, fundador de Kumi Works',
     aboutH: 'Hablas con quien hace el trabajo.',
-    aboutP: 'Soy Marc Mayol. Desarrollo tecnología y asesoro a empresas en el mundo digital desde 2011, y trabajo con inteligencia artificial desde 2019, mucho antes de que se hiciera popular.',
-    aboutP2: 'Quien te escucha en la primera reunión es quien diseña, programa y te entrega el proyecto, sin comerciales por medio. Las dudas y los cambios los hablas conmigo, y la IA me ayuda a ir más rápido sin que cambie la persona que tienes delante.',
+    aboutP: 'Llevamos desde 2011 desarrollando tecnología y asesorando a empresas en lo digital, y trabajamos con inteligencia artificial desde 2019, mucho antes de que se hiciera popular.',
+    aboutP2: 'Quien te escucha en la primera reunión es quien diseña, programa y te entrega el proyecto, sin comerciales por medio. La IA nos ayuda a ir más rápido sin que cambie la persona que tienes delante.',
     aboutMore: 'Más sobre nosotros',
   },
   en: {
@@ -51,10 +50,9 @@ const copy = {
     method: 'How we work.',
     kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
     methodMore: 'More about how we work',
-    portraitAlt: 'Marc Mayol, founder of Kumi Works',
     aboutH: 'You talk to the person who does the work.',
-    aboutP: 'I’m Marc Mayol. I have been building technology and advising businesses on digital since 2011, and I have worked with artificial intelligence since 2019, long before it became popular.',
-    aboutP2: 'The person who listens to you in the first meeting is the one who designs, builds and delivers your project, with no salespeople in between. You talk questions and changes through with me, and AI helps me work faster without changing who you deal with.',
+    aboutP: 'We have been building technology and advising businesses on digital since 2011, and we have worked with artificial intelligence since 2019, long before it became popular.',
+    aboutP2: 'The person who listens to you in the first meeting is the one who designs, builds and delivers your project, with no salespeople in between. AI helps us work faster without changing who you deal with.',
     aboutMore: 'More about us',
   },
 }[lang];
@@ -160,10 +158,6 @@ const schema = [
 
   <section class="section wrap about" aria-labelledby="about-title">
     <div class="about-head reveal">
-      <figure class="founder">
-        <img class="portrait" src="/img/marc.webp" width="738" height="738" alt={copy.portraitAlt} loading="lazy" decoding="async" />
-        <figcaption><a href={SITE.personal} rel="me">Marc Mayol</a>, {t.founder}</figcaption>
-      </figure>
       <h2 id="about-title">{copy.aboutH}</h2>
     </div>
     <div class="about-text reveal">
@@ -338,19 +332,12 @@ const schema = [
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: var(--gap);
-    align-items: end;
+    align-items: start;
   }
 
   .about-head {
     display: grid;
     gap: 32px;
-  }
-
-  .about .portrait {
-    width: min(100%, 360px);
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
   }
 
   .about h2 {

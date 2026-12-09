@@ -121,7 +121,7 @@ export const POSTS: Post[] = [
     faq: [
       { q: '¿Qué documentos puede usar AI Brain?', a: 'Los que elijas: manuales, procedimientos, tarifas, contratos, preguntas frecuentes o respuestas que ya se han dado a clientes. Tú decides cuáles entran y quién puede consultar cada uno.' },
       { q: '¿Dónde lo usa mi equipo?', a: 'Donde ya trabaja: el correo, el chat de la empresa o la intranet.' },
-      { q: '¿Quién monta AI Brain?', a: 'Kumi Works, el estudio de Marc Mayol. Lo montamos dentro del Pack AI y formamos a tu equipo para usarlo.' },
+      { q: '¿Quién monta AI Brain?', a: 'Lo montamos en Kumi Works, dentro del Pack AI, y formamos a tu equipo para usarlo.' },
     ],
     cta: { text: 'AI Brain es nuestro producto estrella y va dentro del Pack AI.', href: '/servicios/ai', label: 'Ver el Pack AI' },
   },
