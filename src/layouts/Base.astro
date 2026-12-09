@@ -309,13 +309,21 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--muted);
+    color: var(--fg);
+    font-weight: 500;
     text-decoration: none;
+    transition: color 0.15s ease;
   }
 
-  .site-header nav a:not(.btn):hover,
-  .site-header nav a[aria-current='page'] {
-    color: var(--fg);
+  .site-header nav a:not(.btn):hover {
+    color: var(--accent);
+  }
+
+  .site-header nav a:not(.btn):focus-visible {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    transition: none;
   }
 
   .site-header nav a[aria-current='page'] {
@@ -403,6 +411,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       display: block;
     }
 
+    .site-header[data-open] {
+      background: var(--bg);
+      padding-bottom: 32px;
+    }
+
     .site-header nav ul {
       flex-direction: column;
       align-items: stretch;
@@ -433,6 +446,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .site-header nav a:not(.btn),
     .menu-toggle,
     .menu-icon,
     .menu-icon::before {
