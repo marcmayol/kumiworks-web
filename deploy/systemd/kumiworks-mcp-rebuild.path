@@ -1,0 +1,10 @@
+[Unit]
+Description=Vigilar el código del MCP de kumiworks.dev
+[Path]
+PathChanged=/opt/kumiworks/mcp
+PathChanged=/opt/kumiworks/mcp/server.mjs
+PathChanged=/opt/kumiworks/mcp/package.json
+PathChanged=/opt/kumiworks/mcp/package-lock.json
+PathChanged=/opt/kumiworks/mcp/Dockerfile
+[Install]
+WantedBy=multi-user.target
