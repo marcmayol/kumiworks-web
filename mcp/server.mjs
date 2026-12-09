@@ -23,7 +23,7 @@ const Lang = z.enum(['es', 'en']).default('es').describe('Language of the answer
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] });
 
 function build() {
-  const server = new McpServer({ name: 'kumiworks', title: 'Kumi Works', version: '1.0.0' });
+  const server = new McpServer({ name: 'kumiworks', title: 'Kumi Works', version: '1.0.1' });
 
   server.registerTool(
     'list_services',

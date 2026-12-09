@@ -1,0 +1,5 @@
+[Unit]
+Description=Reconstruir el MCP de kumiworks.dev si cambió su código
+[Service]
+Type=oneshot
+ExecStart=/opt/kumiworks/mcp-rebuild.sh
