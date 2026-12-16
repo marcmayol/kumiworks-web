@@ -310,7 +310,7 @@ export const POSTS: Post[] = [
         h: 'Qué te entregamos en el Pack Diagnóstico',
         list: [
           'Una reunión inicial para entender tu negocio y lo que quieres conseguir.',
-          'La revisión de tu web, tu posicionamiento en Google, tus herramientas y tus procesos.',
+          'La revisión de lo que tengas: tu web y su posicionamiento en Google, tu app, tus herramientas y tus procesos.',
           'Las tareas que se pueden automatizar, con IA o sin ella.',
           'Un plan por fases, ordenado por impacto y por escrito.',
           'Una sesión final para explicarte el plan y resolver dudas.',
