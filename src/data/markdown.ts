@@ -2,6 +2,7 @@ import { r, packPath, postPath, type Lang } from '../i18n';
 import { data, SITE, type Pack, type Post } from './index';
 import { ABOUT } from './about';
 import { CONTACT } from './contact';
+import { MALLORCA } from './mallorca';
 
 const T = {
   es: {
@@ -287,6 +288,33 @@ export const aboutMd = (lang: Lang) => {
   ].join('\n');
 };
 
+export const mallorcaMd = (lang: Lang) => {
+  const c = MALLORCA[lang];
+  return [
+    `# ${c.title}`,
+    '',
+    `> ${c.hook}`,
+    '',
+    c.lead,
+    '',
+    `## ${c.stepsTitle}`,
+    '',
+    ...c.steps.map((s, i) => `${i + 1}. ${s}`),
+    '',
+    `## ${c.helpTitle}`,
+    '',
+    ...c.help.map((h) => `- ${h}`),
+    '',
+    `${c.diagnosis} ${md(packPath(lang, 'diagnosis'))}`,
+    '',
+    `## ${c.faqTitle}`,
+    '',
+    ...c.faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    `${T[lang].contactLine}: ${contact(lang)} ${T[lang].or} ${SITE.email}`,
+    '',
+  ].join('\n');
+};
+
 export const contactMd = (lang: Lang) => {
   const c = CONTACT[lang];
   const d = data(lang);
@@ -342,6 +370,7 @@ export const llmsTxt = (lang: Lang) => {
     '',
     link(l.about, md(r(lang, 'about')), l.aboutText),
     link(l.contact, md(r(lang, 'contact')), l.contactText),
+    link(MALLORCA[lang].title, md(r(lang, 'mallorca')), MALLORCA[lang].description),
     link(l.oss, `${SITE.url}${r(lang, 'omoikane')}`, l.ossText),
     '',
     `## ${l.other}`,
@@ -365,6 +394,7 @@ export const fullText = (lang: Lang) => {
     methodMd(lang),
     ...d.POSTS.map((p) => postMd(lang, p)),
     aboutMd(lang),
+    mallorcaMd(lang),
     contactMd(lang),
   ].join('\n---\n\n');
 };

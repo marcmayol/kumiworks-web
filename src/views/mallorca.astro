@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data';
+import { MALLORCA } from '../data/mallorca';
+import { UI, r, packPath, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = MALLORCA[lang];
+const t = UI[lang];
+const path = r(lang, 'mallorca');
+const url = `${SITE.url}${path}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: c.title,
+    serviceType: c.service,
+    description: c.description,
+    url,
+    inLanguage: lang,
+    provider: { '@id': `${SITE.url}/#kumiworks` },
+    areaServed: c.areas.map((name) => ({ '@type': 'AdministrativeArea', name })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Base
+  title={c.title}
+  description={c.description}
+  crumbs={[{ name: c.crumb, path }]}
+  schema={schema}
+  markdown={`${path}.md`}
+  lang={lang}
+  alt={r(other(lang), 'mallorca')}
+>
+  <section class="wrap page-head">
+    <h1>{c.title}</h1>
+    <p class="hook">{c.hook}</p>
+    <p class="lead">{c.lead}</p>
+    <div class="actions">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+      <a class="link" href={r(lang, 'services')}>{t.seePacks}</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block reveal" aria-labelledby="empezar">
+      <h2 id="empezar">{c.stepsTitle}</h2>
+      <ol class="items steps">
+        {c.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </section>
+
+    <section class="block reveal" aria-labelledby="ayuda">
+      <h2 id="ayuda">{c.helpTitle}</h2>
+      <div class="help">
+        <ul class="items">
+          {c.help.map((h) => <li>{h}</li>)}
+        </ul>
+        <p class="lead">{c.diagnosis} <a href={packPath(lang, 'diagnosis')}>{c.diagnosisLink}</a></p>
+      </div>
+    </section>
+
+    <section class="block reveal" aria-labelledby="preguntas">
+      <h2 id="preguntas">{c.faqTitle}</h2>
+      <div class="faq">
+        {
+          c.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap cta reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title">{t.tellUs}</h2>
+    <p class="lead">{t.reply}</p>
+    <div class="actions">
+      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(48px, 8vw, 112px) clamp(48px, 7vw, 96px);
+  }
+
+  .page-head h1 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    max-width: 16ch;
+  }
+
+  .hook {
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 30ch;
+  }
+
+  .block:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    padding-block: clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block h2 {
+    font-size: var(--step-2);
+  }
+
+  .help {
+    display: grid;
+    gap: 24px;
+  }
+
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+
+  .items li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-1);
+  }
+
+  .items li:first-child {
+    padding-top: 0;
+  }
+
+  .steps {
+    counter-reset: paso;
+  }
+
+  .steps li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .steps li::before {
+    content: counter(paso);
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+
+  .steps li:last-child {
+    border-bottom: 0;
+  }
+
+  .cta {
+    display: grid;
+    gap: 24px;
+    padding-top: var(--section);
+  }
+
+  .cta h2 {
+    font-size: var(--step-3);
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
