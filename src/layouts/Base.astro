@@ -237,6 +237,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <p class="footer-title">{t.sections}</p>
           <ul>
             {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            <li><a href={r(lang, 'mallorca')}>{t.mallorca}</a></li>
             <li><a href={r(lang, 'contact')}>{t.nav.contact}</a></li>
           </ul>
         </nav>

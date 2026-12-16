@@ -119,7 +119,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: 'Do you work remotely?',
-    a: 'Yes. The studio is in Mallorca, Spain, and we work remotely with businesses in any country.',
+    a: 'Yes. The studio is in Mallorca, Spain, and we work remotely with businesses in any country. If your business is in the Balearic Islands, we can also come to see you.',
   },
   {
     q: 'What is AI Brain?',

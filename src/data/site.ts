@@ -145,7 +145,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: '¿Trabajáis en remoto?',
-    a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país.',
+    a: 'Sí. El estudio está en Mallorca y trabajamos en remoto con empresas de cualquier país. Si tu negocio está en Baleares, también podemos ir a verte.',
   },
   {
     q: '¿Qué es AI Brain?',
