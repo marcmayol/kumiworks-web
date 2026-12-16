@@ -11,7 +11,7 @@ Kumi Works is a small software and AI studio for businesses, run by Marc Mayol. 
 
 Three packs. Each page also exists as Markdown (add `.md` to the URL).
 
-- Pack Diagnosis: a review of the website, the Google ranking and how the business works, with a written plan of what to improve first. https://kumiworks.dev/en/services/diagnosis.md
+- Pack Diagnosis: a review of whatever the business has (website and Google ranking, app, internal tools, the way it works) to see what it needs, with a written plan of what to do first. A website is not required. https://kumiworks.dev/en/services/diagnosis.md
 - Pack Build: websites, WordPress, online shops, Android and iOS apps and internal tools, connected to what the business already uses. https://kumiworks.dev/en/services/build.md
 - Pack AI: custom AI products such as AI Brain, assistants, automations and training for the team. https://kumiworks.dev/en/services/ai.md
 

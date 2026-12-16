@@ -292,7 +292,7 @@ export const POSTS: Post[] = [
         h: 'What you get with Pack Diagnosis',
         list: [
           'A first meeting to understand your business and what you want to achieve.',
-          'A review of your website, your Google ranking, your tools and your processes.',
+          'A review of what you have: your website and its Google ranking, your app, your tools and your processes.',
           'The tasks that can be automated, with or without AI.',
           'A written plan in phases, ordered by impact.',
           'A final session to walk you through the plan and answer questions.',

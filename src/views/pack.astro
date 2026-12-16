@@ -198,6 +198,7 @@ const schema = [
   }
 
   .head-text {
+    container-type: inline-size;
     display: grid;
     gap: 24px;
     align-content: center;
@@ -215,7 +216,7 @@ const schema = [
   }
 
   .page-head h1 {
-    font-size: var(--step-4);
+    font-size: min(var(--step-4), 17cqi);
     letter-spacing: -0.04em;
   }
 
