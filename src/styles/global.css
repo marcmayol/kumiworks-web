@@ -599,5 +599,6 @@ a:active {
 @media (max-width: 340px) {
   .btn {
     padding-inline: 14px;
+    font-size: 0.94rem;
   }
 }
