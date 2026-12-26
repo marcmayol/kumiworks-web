@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import { SITE } from '../data';
+import { TOOLS, TOOLS_PAGE } from '../data/tools';
+import { r, toolPath, other, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = TOOLS_PAGE[lang];
+const path = r(lang, 'tools');
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: c.title,
+    itemListElement: TOOLS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${SITE.url}${toolPath(lang, x.slug)}` })),
+  },
+];
+---
+
+<Base title={c.title} description={c.description} crumbs={[{ name: c.crumb, path }]} schema={schema} markdown={`${path}.md`} lang={lang} alt={r(other(lang), 'tools')}>
+  <section class="wrap head">
+    <h1>{c.h1}</h1>
+    <p class="lead">{c.lead}</p>
+  </section>
+  <div class="wrap">
+    <ul class="rows">
+      {
+        TOOLS.map((x) => (
+          <li class="row reveal">
+            <a href={toolPath(lang, x.slug)}>
+              <span class="name">
+                <ToolLogo slug={x.slug} size={32} travel />
+                <h2 class="row-name">{x.name}</h2>
+              </span>
+              <p class="row-text">{x[lang].lead}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(40px, 6vw, 80px) clamp(40px, 6vw, 72px);
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .row a {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: center;
+    padding-block: 24px;
+  }
+
+  .row a:hover :global(svg) {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .row a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

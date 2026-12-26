@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PackCards from '../components/PackCards.astro';
+import ToolDock from '../components/ToolDock.astro';
 import Built from '../components/Built.astro';
 import { SITE, data } from '../data';
 import { UI, r, packPath, other, type Lang } from '../i18n';
@@ -86,11 +87,10 @@ const schema = [
 
   <Built lang={lang} />
 
-  <section class="section wrap tech" aria-labelledby="tech-title">
-    <div class="tech-head reveal">
-      <h2 id="tech-title">{SERVICES.techTitle}</h2>
-      <p class="lead">{SERVICES.techIntro}</p>
-    </div>
+  <ToolDock lang={lang} />
+
+  <section class="wrap tech" aria-labelledby="tech-title">
+    <h2 id="tech-title" class="sr-only">{SERVICES.techTitle}</h2>
     <dl class="tech-list reveal">
       {
         SERVICES.tech.map((g) => (

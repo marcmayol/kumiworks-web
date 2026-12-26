@@ -1,0 +1,9 @@
+---
+import View from '../../views/tool.astro';
+import { toolPaths, type Tool } from '../../data/tools';
+
+export const getStaticPaths = toolPaths;
+const { tool } = Astro.props as { tool: Tool };
+---
+
+<View lang="es" tool={tool} />

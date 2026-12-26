@@ -1,0 +1,188 @@
+---
+import type { Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+// Sin JavaScript: radios nativos y :has(). Si el navegador no lo admite, se ven las tres respuestas.
+const t = {
+  es: {
+    legend: 'Elige una pregunta',
+    tag: 'Simulación con documentos inventados',
+    items: [
+      { q: '¿Cuántos días hay para devolver un pedido?', a: 'Treinta días desde la entrega, con el tique o la factura.', source: 'Política de devoluciones, página 2', quote: '«El cliente dispone de treinta días desde la entrega. Debe presentar el tique o la factura».' },
+      { q: '¿Abrimos el 6 de enero?', a: 'No lo encuentro en los documentos. Pregunta a quien lleva el calendario.' },
+      { q: 'Contesta a Laura sobre su devolución', a: 'Borrador: «Hola, Laura. Puedes devolverlo hasta treinta días después de la entrega. Solo necesitas el tique o la factura».', source: 'Política de devoluciones, página 2', quote: '«El cliente dispone de treinta días desde la entrega».', wait: 'El correo espera a que lo apruebe una persona.' },
+    ],
+  },
+  en: {
+    legend: 'Choose a question',
+    tag: 'Simulation with made-up documents',
+    items: [
+      { q: 'How many days are there to return an order?', a: 'Thirty days from delivery, with the receipt or invoice.', source: 'Returns policy, page 2', quote: '“Customers have thirty days from delivery. They must present the receipt or invoice.”' },
+      { q: 'Are we open on 6 January?', a: 'I cannot find it in the documents. Ask whoever manages the calendar.' },
+      { q: 'Reply to Laura about her return', a: 'Draft: “Hi Laura, you can return it up to thirty days after delivery. You only need the receipt or invoice.”', source: 'Returns policy, page 2', quote: '“Customers have thirty days from delivery.”', wait: 'The email waits for a person to approve it.' },
+    ],
+  },
+}[lang] as { legend: string; tag: string; items: { q: string; a: string; source?: string; quote?: string; wait?: string }[] };
+---
+
+<div class="demo">
+  <fieldset>
+    <legend>{t.legend}</legend>
+    {
+      t.items.map((x, i) => (
+        <label>
+          <input type="radio" name="brain" value={i} checked={i === 0} />
+          <span>{x.q}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="panel" aria-live="polite">
+    <p class="muted small">{t.tag}</p>
+    {
+      t.items.map((x, i) => (
+        <div class={`answer answer-${i}`}>
+          <p class="q">{x.q}</p>
+          <p class="a">{x.a}</p>
+          {x.source && (
+            <div class="source">
+              <p>{x.source}</p>
+              <p class="muted">{x.quote}</p>
+            </div>
+          )}
+          {x.wait && <p class="wait">{x.wait}</p>}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .demo {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  label:hover {
+    border-color: var(--faint);
+  }
+
+  label:has(:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .small {
+    font-size: var(--step--1);
+  }
+
+  .answer {
+    display: grid;
+    gap: 16px;
+  }
+
+  @supports selector(:has(a)) {
+    /* Las tres respuestas ocupan el mismo hueco: una se apaga mientras entra la otra */
+    .answer {
+      grid-area: 2 / 1;
+      align-content: start;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.35s var(--ease),
+        visibility 0.35s;
+    }
+
+    .demo:has([value='0']:checked) .answer-0,
+    .demo:has([value='1']:checked) .answer-1,
+    .demo:has([value='2']:checked) .answer-2 {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .q {
+    justify-self: end;
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--line);
+  }
+
+  .a {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .source {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+  }
+
+  .source p:first-child {
+    font-weight: 600;
+  }
+
+  .wait {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+  }
+</style>

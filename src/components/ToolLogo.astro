@@ -1,0 +1,24 @@
+---
+import { LOGOS } from '../data/logos';
+
+const { slug, size = 40, travel = false } = Astro.props as { slug: string; size?: number; travel?: boolean };
+const logo = LOGOS[slug];
+---
+
+<svg
+  viewBox={logo.box}
+  width={size}
+  height={size}
+  fill="currentColor"
+  fill-rule="evenodd"
+  aria-hidden="true"
+  style={travel ? `view-transition-name: tool-${slug}` : undefined}
+  set:html={logo.body}
+/>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+  }
+</style>

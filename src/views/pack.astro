@@ -88,7 +88,7 @@ const schema = [
   <section class="wrap page-head">
     <div class="head-text">
       <nav aria-label={t.crumbs} class="crumbs"><a href={r(lang, 'services')}>{t.nav.services}</a></nav>
-      <h1>{pack.name}</h1>
+      <h1><span class="travel" style={`view-transition-name: pack-${pack.slug}`}>{pack.name}</span></h1>
       <p class="hook">{pack.hook}</p>
       {pack.intro && <p class="lead">{pack.intro}</p>}
       <div class="actions">

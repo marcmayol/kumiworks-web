@@ -9,6 +9,8 @@ export const ROUTES = {
   blog: { es: '/blog', en: '/en/blog' },
   about: { es: '/sobre', en: '/en/about' },
   contact: { es: '/contacto', en: '/en/contact' },
+  tools: { es: '/herramientas', en: '/en/tools' },
+  bookings: { es: '/reservas', en: '/en/bookings' },
   mallorca: { es: '/mallorca', en: '/en/mallorca' },
   legalNotice: { es: '/legal/aviso-legal', en: '/en/legal/legal-notice' },
   privacy: { es: '/legal/privacidad', en: '/en/legal/privacy' },
@@ -21,6 +23,7 @@ export type RouteKey = keyof typeof ROUTES;
 
 export const r = (lang: Lang, key: RouteKey) => ROUTES[key][lang];
 export const packPath = (lang: Lang, slug: string) => `${r(lang, 'services')}/${slug}`;
+export const toolPath = (lang: Lang, slug: string) => `${r(lang, 'tools')}/${slug}`;
 export const postPath = (lang: Lang, slug: string) => `${r(lang, 'blog')}/${slug}`;
 export const other = (lang: Lang): Lang => (lang === 'es' ? 'en' : 'es');
 
@@ -42,6 +45,11 @@ export const UI = {
     switchTitle: 'Read this page in English',
     home: 'Inicio',
     mallorca: 'Negocios de Mallorca',
+    bookings: 'Reservas y citas',
+    tools: 'Herramientas',
+    askMeeting: 'Pide una primera reunión gratis',
+    freeMeeting: 'La primera reunión es gratis. Hablas con quien hará el proyecto.',
+    seeWork: 'Ver trabajos reales',
     tagline: 'Software e IA para empresas, en remoto.',
     sections: 'Secciones',
     packs: 'Packs',
@@ -73,6 +81,11 @@ export const UI = {
     switchTitle: 'Leer esta página en español',
     home: 'Home',
     mallorca: 'Mallorca businesses',
+    bookings: 'Bookings',
+    tools: 'Tools',
+    askMeeting: 'Ask for a free first meeting',
+    freeMeeting: 'The first meeting is free. You talk to the person who will do the project.',
+    seeWork: 'See real work',
     tagline: 'Software and AI for businesses, working remotely.',
     sections: 'Sections',
     packs: 'Packs',

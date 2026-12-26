@@ -1,8 +1,10 @@
-import { r, packPath, postPath, type Lang } from '../i18n';
+import { UI, r, packPath, toolPath, postPath, type Lang } from '../i18n';
 import { data, SITE, type Pack, type Post } from './index';
 import { ABOUT } from './about';
 import { CONTACT } from './contact';
+import { BOOKINGS, EXAMPLES } from './bookings';
 import { MALLORCA } from './mallorca';
+import { TOOLS, TOOLS_PAGE, type Tool } from './tools';
 
 const T = {
   es: {
@@ -109,6 +111,17 @@ export const servicesMd = (lang: Lang) => {
   ].join('\n');
 };
 
+const examplesMd = (lang: Lang) => {
+  const e = EXAMPLES[lang];
+  return [
+    `## ${e.title.replace(/\.$/, '')}`,
+    '',
+    e.intro,
+    '',
+    ...e.items.flatMap((x) => [`### ${x.title}`, '', ...x.cells.map((c, i) => `- **${e.cols[i]}:** ${c}`), '']),
+  ];
+};
+
 export const homeMd = (lang: Lang) => {
   const d = data(lang);
   const t = T[lang];
@@ -117,6 +130,9 @@ export const homeMd = (lang: Lang) => {
     '',
     `> ${d.DESCRIPTION}`,
     '',
+    UI[lang].freeMeeting,
+    '',
+    ...examplesMd(lang),
     t.packs,
     '',
     ...packList(lang),
@@ -315,6 +331,71 @@ export const mallorcaMd = (lang: Lang) => {
   ].join('\n');
 };
 
+export const bookingsMd = (lang: Lang) => {
+  const c = BOOKINGS[lang];
+  return [
+    `# ${c.title}`,
+    '',
+    `> ${c.lead}`,
+    '',
+    `## ${c.problemsTitle.replace(/\.$/, '')}`,
+    '',
+    ...c.problems.map((x) => `- ${x}`),
+    '',
+    `## ${c.canTitle.replace(/\.$/, '')}`,
+    '',
+    c.canIntro,
+    '',
+    ...c.groups.flatMap((g) => [`### ${g.name}`, '', ...g.items.map((x) => `- ${x}`), '']),
+    `## ${c.rulesTitle.replace(/\.$/, '')}`,
+    '',
+    ...c.rules.map((x) => `- ${x}`),
+    '',
+    `## ${c.faqTitle.replace(/\.$/, '')}`,
+    '',
+    ...c.faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    `${T[lang].contactLine}: ${contact(lang)} ${T[lang].or} ${SITE.email}`,
+    '',
+  ].join('\n');
+};
+
+export const toolMd = (lang: Lang, tool: Tool) => {
+  const c = tool[lang];
+  const p = TOOLS_PAGE[lang];
+  return [
+    `# ${c.title}`,
+    '',
+    `> ${c.lead}`,
+    '',
+    `## ${p.used(tool.name).replace(/\.$/, '')}`,
+    '',
+    ...c.used.flatMap((x) => [x, '']),
+    ...(c.link ? [`${c.link.label}: ${c.link.href}`, ''] : []),
+    `## ${p.can(tool.name).replace(/\.$/, '')}`,
+    '',
+    ...c.can.map((x) => `- ${x}`),
+    '',
+    `## ${p.check(tool.name).replace(/\.$/, '')}`,
+    '',
+    c.check,
+    '',
+    `## ${p.faq.replace(/\.$/, '')}`,
+    '',
+    ...c.faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    `${T[lang].contactLine}: ${contact(lang)} ${T[lang].or} ${SITE.email}`,
+    '',
+    p.trademark(tool.name),
+    '',
+  ].join('\n');
+};
+
+const toolList = (lang: Lang) => TOOLS.map((x) => `- [${x.name}](${md(toolPath(lang, x.slug))}): ${x[lang].description}`);
+
+export const toolsMd = (lang: Lang) => {
+  const p = TOOLS_PAGE[lang];
+  return [`# ${p.title}`, '', `> ${p.description}`, '', ...toolList(lang), ''].join('\n');
+};
+
 export const contactMd = (lang: Lang) => {
   const c = CONTACT[lang];
   const d = data(lang);
@@ -325,6 +406,7 @@ export const contactMd = (lang: Lang) => {
     c.description,
     '',
     `- Email: ${SITE.email}`,
+    `- ${c.phone}: ${SITE.phoneLabel}`,
     `- ${L[lang].form}: ${contact(lang)} (${d.PACKS.map((p) => `?pack=${p.slug}`).join(', ')})`,
     '',
     `${d.SCOPE_LINE} ${t.reply}.`,
@@ -360,6 +442,10 @@ export const llmsTxt = (lang: Lang) => {
     link(l.overview, md(r(lang, 'services')), l.overviewText),
     ...d.PACKS.map((p) => link(p.name, md(packPath(lang, p.slug)), p.description)),
     '',
+    `## ${UI[lang].tools}`,
+    '',
+    ...toolList(lang),
+    '',
     `## ${l.methodBlog}`,
     '',
     link(l.method, md(r(lang, 'method')), l.methodText),
@@ -370,6 +456,7 @@ export const llmsTxt = (lang: Lang) => {
     '',
     link(l.about, md(r(lang, 'about')), l.aboutText),
     link(l.contact, md(r(lang, 'contact')), l.contactText),
+    link(BOOKINGS[lang].title, md(r(lang, 'bookings')), BOOKINGS[lang].description),
     link(MALLORCA[lang].title, md(r(lang, 'mallorca')), MALLORCA[lang].description),
     link(l.oss, `${SITE.url}${r(lang, 'omoikane')}`, l.ossText),
     '',
@@ -394,6 +481,8 @@ export const fullText = (lang: Lang) => {
     methodMd(lang),
     ...d.POSTS.map((p) => postMd(lang, p)),
     aboutMd(lang),
+    ...TOOLS.map((x) => toolMd(lang, x)),
+    bookingsMd(lang),
     mallorcaMd(lang),
     contactMd(lang),
   ].join('\n---\n\n');

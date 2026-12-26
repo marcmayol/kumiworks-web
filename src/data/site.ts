@@ -2,6 +2,8 @@ export const SITE = {
   name: 'Kumi Works',
   url: 'https://kumiworks.dev',
   email: 'hola@kumiworks.dev',
+  phone: '+34616369902',
+  phoneLabel: '+34 616 369 902',
   github: 'https://github.com/marcmayol',
   linkedin: 'https://www.linkedin.com/in/marc-mayol-orell',
   personal: 'https://marcmayol.com',
@@ -244,10 +246,12 @@ export const SERVICES = {
   techTitle: 'Con qué trabajamos.',
   techIntro: 'Las herramientas que usamos en el día a día. Elegimos en cada proyecto lo que mejor encaja con lo que ya tienes.',
   tech: [
-    { name: 'IA', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Anthropic', 'Google Gemini'] },
+    { name: 'IA', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Claude', 'Gemini', 'Azure Foundry', 'Hugging Face'] },
+    { name: 'Automatización y nube', items: ['n8n', 'Power Automate', 'Azure', 'AWS'] },
+    { name: 'Voz y vídeo', items: ['ElevenLabs', 'HeyGen'] },
     { name: 'Web', items: ['Astro', 'WordPress', 'PrestaShop', 'PHP', 'JavaScript'] },
     { name: 'Apps', items: ['Kotlin', 'Kotlin Multiplatform', 'Android', 'iOS'] },
-    { name: 'Datos', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio'] },
+    { name: 'Datos', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio', 'Power BI'] },
   ],
   promisesTitle: 'En todos los proyectos.',
   promises: [

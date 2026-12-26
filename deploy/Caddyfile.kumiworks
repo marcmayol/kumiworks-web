@@ -29,6 +29,13 @@
 		reverse_proxy kumiworks-mcp:3000
 	}
 
+	# Formulario de contacto. X-Real-IP se sobrescribe para que nadie falsee el límite por visitante
+	handle /api/contact {
+		reverse_proxy kumiworks-mcp:3000 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
 	handle /mcp {
 		reverse_proxy kumiworks-mcp:3000
 	}

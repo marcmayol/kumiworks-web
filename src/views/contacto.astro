@@ -37,77 +37,163 @@ const schema = [
     <div class="contact-head">
       <h1>{t.tellUs}</h1>
       <p class="lead">{SCOPE_LINE} {t.reply}</p>
+      <div class="next">
+        <h2>{copy.nextTitle}</h2>
+        <ol>{copy.next.map((x) => <li>{x}</li>)}</ol>
+      </div>
+      <p class="muted">{copy.nda}</p>
       <p class="direct">
         <span class="muted">{copy.direct}</span>
-        <a class="mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="link" href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a>
       </p>
     </div>
 
-    <form
-      class="form"
-      id="contacto-form"
-      action={`mailto:${SITE.email}`}
-      method="post"
-      enctype="text/plain"
-      data-email={SITE.email}
-      toolname="request_quote"
-      tooldescription={copy.toolDesc}
-      data-labels={JSON.stringify([copy.subject, copy.of, copy.name, copy.company, copy.email, copy.pack])}
-    >
-      <div class="field">
-        <label for="nombre">{copy.name}</label>
-        <input id="nombre" name="nombre" toolparamdescription={lang === 'en' ? 'Name of the person' : 'Nombre de la persona'} type="text" autocomplete="name" required />
+    <div>
+      <form
+        class="form"
+        id="contacto-form"
+        action={`mailto:${SITE.email}`}
+        method="post"
+        enctype="text/plain"
+        data-email={SITE.email}
+        data-lang={lang}
+        data-copy={JSON.stringify({ subject: copy.subject, send: copy.send, sending: copy.sending, badFields: copy.badFields, failed: copy.failed })}
+        toolname="request_quote"
+        tooldescription={copy.toolDesc}
+      >
+        <div class="field">
+          <label for="nombre">{copy.name}</label>
+          <input id="nombre" name="nombre" toolparamdescription={lang === 'en' ? 'Name of the person' : 'Nombre de la persona'} type="text" autocomplete="name" maxlength="100" required />
+        </div>
+        <div class="field">
+          <label for="correo">{copy.email}</label>
+          <input id="correo" name="correo" toolparamdescription={lang === 'en' ? 'Email address for the reply' : 'Correo para la respuesta'} type="email" autocomplete="email" maxlength="200" required />
+        </div>
+        <div class="field">
+          <label for="empresa">{copy.company} ({copy.optional})</label>
+          <input id="empresa" name="empresa" toolparamdescription={lang === 'en' ? 'Company name (optional)' : 'Nombre de la empresa (opcional)'} type="text" autocomplete="organization" maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="pack">{copy.pack} ({copy.optional})</label>
+          <select id="pack" name="pack" toolparamdescription={lang === 'en' ? 'Pack of interest: diagnosis, build or ai (optional)' : 'Pack que interesa: diagnosis, build o ai (opcional)'}>
+            <option value="">{copy.unsure}</option>
+            {PACKS.map((p) => <option value={p.slug}>{p.name}</option>)}
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="mensaje">{copy.message}</label>
+          <textarea id="mensaje" name="mensaje" aria-describedby="mensaje-hint" toolparamdescription={lang === 'en' ? 'What the business needs' : 'Qué necesita la empresa'} rows="6" maxlength="5000" required></textarea>
+          <p class="muted small" id="mensaje-hint">{copy.hint}</p>
+        </div>
+        <fieldset class="field-wide">
+          <legend>{copy.way}</legend>
+          <div class="ways">
+            {
+              Object.entries(copy.ways).map(([value, label], i) => (
+                <label>
+                  <input type="radio" name="preferencia" value={value} checked={i === 0} />
+                  {label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <div class="field phone">
+          <label for="telefono">{copy.phone}</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" pattern={String.raw`[\d+ .\(\)\-]{6,30}`} title={copy.phoneHint} />
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="web">Web</label>
+          <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" toolparamdescription="Leave empty" />
+        </div>
+        <div class="field-wide submit">
+          <button class="btn" type="submit">{copy.send}</button>
+          <p class="muted small">{copy.help} <a href={r(lang, 'privacy')}>{copy.privacy}</a></p>
+        </div>
+        <div class="field-wide error" role="alert">
+          <p></p>
+          <a class="link" hidden>{copy.fallback}</a>
+        </div>
+      </form>
+      <div class="done" id="contacto-ok" tabindex="-1" hidden>
+        <h2>{copy.okTitle}</h2>
+        <p class="lead">{copy.okText}</p>
       </div>
-      <div class="field">
-        <label for="empresa">{copy.company}</label>
-        <input id="empresa" name="empresa" toolparamdescription={lang === 'en' ? 'Company name (optional)' : 'Nombre de la empresa (opcional)'} type="text" autocomplete="organization" />
-      </div>
-      <div class="field">
-        <label for="correo">{copy.email}</label>
-        <input id="correo" name="correo" toolparamdescription={lang === 'en' ? 'Email address for the reply' : 'Correo para la respuesta'} type="email" autocomplete="email" required />
-      </div>
-      <div class="field">
-        <label for="pack">{copy.pack}</label>
-        <select id="pack" name="pack" toolparamdescription={lang === 'en' ? 'Pack of interest: diagnosis, build or ai (optional)' : 'Pack que interesa: diagnosis, build o ai (opcional)'}>
-          <option value="">{copy.unsure}</option>
-          {PACKS.map((p) => <option value={p.slug}>{p.name}</option>)}
-        </select>
-      </div>
-      <div class="field field-wide">
-        <label for="mensaje">{copy.message}</label>
-        <textarea id="mensaje" name="mensaje" toolparamdescription={lang === 'en' ? 'What the business needs' : 'Qué necesita la empresa'} rows="6" required></textarea>
-      </div>
-      <div class="field-wide submit">
-        <button class="btn" type="submit">{copy.send}</button>
-        <p class="muted small" id="form-help">{copy.help}</p>
-      </div>
-    </form>
+    </div>
   </section>
 </Base>
 
 <script>
   const form = document.getElementById('contacto-form') as HTMLFormElement | null;
   if (form) {
-    const pack = new URLSearchParams(location.search).get('pack');
-    const select = form.querySelector<HTMLSelectElement>('#pack');
-    if (pack && select && [...select.options].some((o) => o.value === pack)) select.value = pack;
-    const [project, of, name, company, email, packLabel] = JSON.parse(form.dataset.labels ?? '[]') as string[];
+    const copy = JSON.parse(form.dataset.copy ?? '{}') as Record<string, string>;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const phone = form.querySelector<HTMLInputElement>('#telefono')!;
+    const select = form.querySelector<HTMLSelectElement>('#pack')!;
+    const error = form.querySelector<HTMLElement>('.error p')!;
+    const fallback = form.querySelector<HTMLAnchorElement>('.error a')!;
 
-    form.addEventListener('submit', (event) => {
+    const pack = new URLSearchParams(location.search).get('pack');
+    if (pack && [...select.options].some((o) => o.value === pack)) select.value = pack;
+
+    const phonePattern = phone.pattern;
+    const syncPhone = () => {
+      const call = new FormData(form).get('preferencia') === 'llamada';
+      phone.required = call;
+      // Oculto no debe validar: un teléfono a medias bloquearía el envío sin que se vea por qué
+      phone.pattern = call ? phonePattern : '.*';
+    };
+    form.addEventListener('change', syncPhone);
+    syncPhone();
+    form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const packName = select?.selectedOptions[0]?.text ?? '';
-      const subject = `${project}${data.get('empresa') ? ` ${of} ${data.get('empresa')}` : ''}: ${packName}`;
-      const body = [
-        `${name}: ${data.get('nombre')}`,
-        `${company}: ${data.get('empresa') || '-'}`,
-        `${email}: ${data.get('correo')}`,
-        `${packLabel}: ${packName}`,
-        '',
-        String(data.get('mensaje') ?? ''),
-      ].join('\n');
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (data.preferencia !== 'llamada') data.telefono = '';
+      error.textContent = '';
+      fallback.hidden = true;
+      // aria-disabled y no disabled: el botón conserva el foco del teclado
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = copy.sending;
+      let status = 0;
+      let fields: string[] = [];
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, lang: form.dataset.lang }),
+          signal: AbortSignal.timeout(40000),
+        });
+        status = res.status;
+        const body = await res.json();
+        if (body.ok !== true) fields = body.fields ?? [];
+        else {
+          form.hidden = true;
+          const done = document.getElementById('contacto-ok')!;
+          done.hidden = false;
+          done.focus();
+          return;
+        }
+      } catch {
+        // sin red, sin respuesta a tiempo o respuesta que no es JSON: se ofrece el correo
+      } finally {
+        button.removeAttribute('aria-disabled');
+        button.textContent = copy.send;
+      }
+      if (status === 422 && fields.length) {
+        const bad = fields.map((f) => form.querySelector<HTMLElement>(`#${CSS.escape(f)}`)).filter((x) => x !== null);
+        bad.forEach((x) => x.setAttribute('aria-invalid', 'true'));
+        error.textContent = copy.badFields;
+        bad[0]?.focus();
+        return;
+      }
+      error.textContent = copy.failed;
+      const text = [data.nombre, data.empresa, data.correo, data.telefono, '', data.mensaje].filter((x, i) => x || i === 4).join('\n');
+      fallback.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${copy.subject}: ${data.empresa || data.nombre}`)}&body=${encodeURIComponent(text)}`;
+      fallback.hidden = false;
     });
   }
 </script>
@@ -130,9 +216,109 @@ const schema = [
     font-size: var(--step-3);
   }
 
+  .next h2 {
+    font-size: var(--step-1);
+  }
+
+  .next ol {
+    margin: 12px 0 0;
+    padding-left: 1.3em;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+  }
+
   .direct {
     display: grid;
-    gap: 4px;
+    justify-items: start;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ways label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--faint);
+    border-radius: 6px;
+    font-size: inherit;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  .ways label:has(:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .ways input {
+    flex: none;
+    width: 18px;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+
+  /* Sin :has() el teléfono se ve siempre */
+  .form:not(:has([value='llamada']:checked)) .phone {
+    display: none;
+  }
+
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .error p {
+    min-height: 1lh;
+    font-weight: 500;
+  }
+
+  .done:focus {
+    outline: none;
+  }
+
+  .done h2 {
+    margin-bottom: 16px;
+    font-size: var(--step-3);
+  }
+
+  .form[hidden] {
+    display: none;
+  }
+
+  [aria-disabled='true'] {
+    opacity: 0.6;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
   }
 
   .form {
