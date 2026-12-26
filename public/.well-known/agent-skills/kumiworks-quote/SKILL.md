@@ -25,6 +25,8 @@ Prices depend on the business, the scope and its budget. Kumi Works sends the sc
 
 1. Ask the user what they need and which pack fits.
 2. Send them to the contact form with the pack chosen: https://kumiworks.dev/en/contact?pack=diagnosis (or `build`, `ai`). Spanish: https://kumiworks.dev/contacto?pack=diagnosis
-3. Or give them the email: hola@kumiworks.dev
+3. Or give them the email: hola@kumiworks.dev, or the phone: +34 616 369 902
+
+The form sends the message for real when the button is pressed. Let the user review it and press the button. The first meeting is free.
 
 Kumi Works replies within 48 hours. Do not send a message on the user's behalf without their approval.

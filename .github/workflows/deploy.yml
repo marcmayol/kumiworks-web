@@ -23,6 +23,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Probar el servidor MCP y el formulario
+        run: |
+          npm ci --prefix mcp
+          npm test --prefix mcp
       - name: Subir la web y el servidor MCP al VPS
         env:
           KEY: ${{ secrets.VPS_DEPLOY_KEY }}
@@ -33,8 +37,17 @@ jobs:
           printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
           SSH="ssh -i $HOME/.ssh/deploy -o IdentitiesOnly=yes"
           rsync -rlzc --delete --delay-updates -e "$SSH" dist/ root@194.26.100.79:site/
-          rsync -rlzc -e "$SSH" mcp/server.mjs mcp/package.json mcp/package-lock.json mcp/Dockerfile root@194.26.100.79:mcp/
+          rsync -rlzc -e "$SSH" mcp/server.mjs mcp/contact.mjs mcp/package.json mcp/package-lock.json mcp/Dockerfile root@194.26.100.79:mcp/
           curl -fsS -o /dev/null -w 'kumiworks.dev: HTTP %{http_code}\n' https://kumiworks.dev/
+      - name: Comprobar que el formulario puede enviar
+        run: |
+          # GET no envía nada: 405 = listo, 503 = faltan credenciales, 404 = servidor o Caddy sin actualizar
+          for i in $(seq 1 24); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://kumiworks.dev/api/contact || true)
+            [ "$code" = 405 ] && echo "Formulario listo" && exit 0
+            sleep 5
+          done
+          echo "::error::/api/contact responde $code"; exit 1
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest

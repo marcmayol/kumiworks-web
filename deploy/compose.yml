@@ -6,6 +6,10 @@ services:
     restart: unless-stopped
     mem_limit: 256m
     read_only: true
+    # SMTP_USER y SMTP_PASS del formulario. Solo existe en el VPS (chmod 600).
+    env_file:
+      - path: ./smtp.env
+        required: false
     volumes:
       - /opt/kumiworks/site:/site:ro
     networks:

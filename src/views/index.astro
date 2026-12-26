@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import PackVisual from '../components/PackVisual.astro';
-import PackCards from '../components/PackCards.astro';
+import BrainDemo from '../components/BrainDemo.astro';
+import ToolDock from '../components/ToolDock.astro';
 import Built from '../components/Built.astro';
 import { SITE, data } from '../data';
+import { EXAMPLES } from '../data/bookings';
 import { UI, r, packPath, postPath, other, type Lang } from '../i18n';
 
 interface Props {
@@ -13,47 +14,38 @@ interface Props {
 const { lang } = Astro.props;
 const { PACKS, STEPS, MAINTENANCE, SCOPE_LINE, HOME_FAQ, DESCRIPTION, POSTS } = data(lang);
 const t = UI[lang];
+const ex = EXAMPLES[lang];
 
 const copy = {
   es: {
     title: 'Kumi Works: software a medida y consultoría de IA para empresas',
     status: 'Abiertos a proyectos nuevos, en remoto.',
-    h1: ['Software e ', 'IA', ' para empresas.'],
-    lead: 'Hacemos webs, apps y sistemas de IA, y seguimos contigo después.',
+    h1: ['Quitamos ', 'trabajo repetitivo', ' a tu empresa.'],
+    lead: 'Hacemos webs, apps y programas a medida, los conectamos con lo que ya usas y ponemos IA donde ayuda.',
     packs: 'Tres packs, según dónde estés.',
     brainH: 'Tu empresa responde con sus propios documentos.',
     brainP:
-      'Nuestro producto estrella contesta a tu equipo con tus manuales, tarifas y procedimientos, enseña de dónde sale cada respuesta y espera tu aprobación antes de actuar.',
+      'Contesta a tu equipo con tus manuales, tarifas y procedimientos, y enseña de dónde sale cada respuesta. Tú decides qué fuentes consulta y qué necesita tu aprobación.',
     brainLink: 'Qué es AI Brain',
-    band: 'Kumi (組) significa «equipo» en japonés. En cada proyecto lo formamos tu empresa, nosotros y la IA.',
     faq: 'Preguntas frecuentes.',
     method: 'Cómo trabajamos.',
     kumi: 'Kumi (組) es «equipo» en japonés. Somos tres en cada proyecto: tu empresa, nosotros y la IA, que trabaja dentro de las reglas que pones tú mientras nosotros construimos.',
     methodMore: 'Más sobre cómo trabajamos',
-    aboutH: 'Hablas con quien hace el trabajo.',
-    aboutP: 'Llevamos desde 2011 desarrollando tecnología y asesorando a empresas en lo digital, y trabajamos con inteligencia artificial desde 2019, mucho antes de que se hiciera popular.',
-    aboutP2: 'Quien te escucha en la primera reunión es quien diseña, programa y te entrega el proyecto, sin comerciales por medio. La IA nos ayuda a ir más rápido sin que cambie la persona que tienes delante.',
-    aboutMore: 'Más sobre nosotros',
   },
   en: {
     title: 'Kumi Works: custom software and AI consulting for businesses',
     status: 'Taking on new projects, working remotely.',
-    h1: ['Software and ', 'AI', ' for businesses.'],
-    lead: 'We build websites, apps and AI systems, and we stay with you afterwards.',
+    h1: ['We take ', 'repetitive work', ' off your team’s hands.'],
+    lead: 'We build websites, apps and custom software, connect them to what you already use and add AI where it helps.',
     packs: 'Three packs, depending on where you are.',
     brainH: 'Your business answers from its own documents.',
     brainP:
-      'Our flagship product answers your team using your manuals, price lists and procedures, shows where each answer comes from and waits for your approval before it acts.',
+      'It answers your team using your manuals, price lists and procedures, and shows where each answer comes from. You decide which sources it uses and what needs your approval.',
     brainLink: 'What AI Brain is',
-    band: 'Kumi (組) means “team” in Japanese. On every project the team is your business, us and the AI.',
     faq: 'Frequently asked questions.',
     method: 'How we work.',
     kumi: 'Kumi (組) means “team” in Japanese. There are three of us on every project: your business, us and the AI, which works within the rules you set while we build.',
     methodMore: 'More about how we work',
-    aboutH: 'You talk to the person who does the work.',
-    aboutP: 'We have been building technology and advising businesses on digital since 2011, and we have worked with artificial intelligence since 2019, long before it became popular.',
-    aboutP2: 'The person who listens to you in the first meeting is the one who designs, builds and delivers your project, with no salespeople in between. AI helps us work faster without changing who you deal with.',
-    aboutMore: 'More about us',
   },
 }[lang];
 
@@ -90,44 +82,45 @@ const schema = [
     <div class="wrap hero-inner">
       <div class="hero-text">
         <p class="status">{copy.status}</p>
-        <h1 id="hero-title">{copy.h1[0]}<span class="accent">{copy.h1[1]}</span>{copy.h1[2]}</h1>
+        <h1 id="hero-title">{copy.h1[0]}<span class="accent strike">{copy.h1[1]}</span>{copy.h1[2]}</h1>
         <p class="lead">{copy.lead}</p>
         <div class="actions">
-          <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
-          <a class="btn btn-ghost" href="#packs">{t.seePacks}</a>
-          <a class="link" href="#ai-brain">{t.meetBrain}</a>
+          <a class="btn" href={r(lang, 'contact')}>{t.askMeeting}</a>
+          <a class="link" href="#built">{t.seeWork}</a>
         </div>
+        <p>{t.freeMeeting}</p>
       </div>
     </div>
   </section>
 
-  <section class="section wrap" id="packs" aria-labelledby="packs-title">
+  <section class="section wrap" id="ejemplos" aria-labelledby="examples-title">
     <div class="section-head reveal">
-      <h2 id="packs-title">{copy.packs}</h2>
+      <h2 id="examples-title">{ex.title}</h2>
+      <p class="lead">{ex.intro}</p>
     </div>
-    <PackCards lang={lang} />
-    <p class="note">{MAINTENANCE}</p>
+    <ul class="examples">
+      {
+        ex.items.map((x) => (
+          <li class="reveal">
+            <div>
+              <h3>{x.title}</h3>
+              {x.link && <a class="link" href={r(lang, 'bookings')}>{x.link}</a>}
+            </div>
+            <dl>
+              {x.cells.map((c, i) => (
+                <div>
+                  <dt>{ex.cols[i]}</dt>
+                  <dd>{c}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <Built lang={lang} apps />
-
-  <section class="band band-quote" aria-label="Kumi">
-    <div class="band-bg" aria-hidden="true">
-      <img
-        src="/img/bridge-1600.webp"
-        srcset="/img/bridge-960.webp 960w, /img/bridge-1600.webp 1600w, /img/bridge-2560.webp 2560w"
-        sizes="100vw"
-        width="1600"
-        height="1067"
-        alt=""
-        decoding="async"
-        loading="lazy"
-      />
-    </div>
-    <div class="wrap">
-      <p class="band-text reveal">{copy.band}</p>
-    </div>
-  </section>
 
   <section class="section wrap brain" id="ai-brain" aria-labelledby="brain-title">
     <div class="brain-text reveal">
@@ -136,21 +129,28 @@ const schema = [
       <p class="lead">{copy.brainP}</p>
       <a class="link" href={postPath(lang, POSTS[0].slug)}>{copy.brainLink}</a>
     </div>
-    <div class="reveal"><PackVisual slug="ai" lang={lang} /></div>
+    <div class="reveal"><BrainDemo lang={lang} /></div>
   </section>
 
-  <section class="section wrap faq-home" aria-labelledby="faq-title">
-    <h2 id="faq-title" class="reveal">{copy.faq}</h2>
-    <div class="faq reveal">
+  <ToolDock lang={lang} />
+
+  <section class="section wrap" id="packs" aria-labelledby="packs-title">
+    <div class="section-head reveal">
+      <h2 id="packs-title">{copy.packs}</h2>
+    </div>
+    <ul class="rows">
       {
-        HOME_FAQ.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
+        PACKS.map((p) => (
+          <li class="row reveal">
+            <a href={packPath(lang, p.slug)}>
+              <h3 class="row-name"><span class="travel" style={`view-transition-name: pack-${p.slug}`}>{p.name}</span></h3>
+              <p class="row-text">{p.row}</p>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
+    <p class="note">{MAINTENANCE}</p>
   </section>
 
   <section class="section wrap method" aria-labelledby="method-title">
@@ -173,14 +173,17 @@ const schema = [
     <p class="method-more reveal"><a class="link" href={r(lang, 'method')}>{copy.methodMore}</a></p>
   </section>
 
-  <section class="section wrap about" aria-labelledby="about-title">
-    <div class="about-head reveal">
-      <h2 id="about-title">{copy.aboutH}</h2>
-    </div>
-    <div class="about-text reveal">
-      <p class="lead">{copy.aboutP}</p>
-      <p class="muted">{copy.aboutP2}</p>
-      <a class="link" href={r(lang, 'about')}>{copy.aboutMore}</a>
+  <section class="section wrap faq-home" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="reveal">{copy.faq}</h2>
+    <div class="faq reveal">
+      {
+        HOME_FAQ.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
     </div>
   </section>
 
@@ -201,7 +204,7 @@ const schema = [
     <h2 id="closing-title" class="reveal">{t.tellUs}</h2>
     <p class="lead reveal">{SCOPE_LINE} {t.reply}</p>
     <div class="actions reveal">
-      <a class="btn" href={r(lang, 'contact')}>{t.cta}</a>
+      <a class="btn" href={r(lang, 'contact')}>{t.askMeeting}</a>
       <a class="link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
     </div>
@@ -273,33 +276,138 @@ const schema = [
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 7.4vw, 7.2rem);
+    font-size: clamp(2.6rem, 6.2vw, 5.8rem);
     line-height: 0.96;
     letter-spacing: -0.04em;
-    max-width: 12ch;
+    max-width: 13ch;
     overflow-wrap: break-word;
     min-width: 0;
   }
 
-  .band-quote {
-    margin-top: var(--section);
-    min-height: 64svh;
+  /* Al abrir la página el texto entra por orden y la tarea repetitiva se tacha */
+  .hero-text > * {
+    animation: enter 0.6s var(--ease) both;
+  }
+
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .hero-text > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  .strike {
+    background: linear-gradient(var(--fg), var(--fg)) 0 58% / 100% 0.07em no-repeat;
+    animation: strike 0.7s var(--ease) 0.8s both;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes strike {
+    from {
+      background-size: 0 0.07em;
+    }
+  }
+
+  .examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .examples > li {
     display: grid;
-    align-items: center;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    padding-block: 32px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .band-quote::after {
-    background: linear-gradient(0deg, var(--bg) 0%, transparent 25%, transparent 75%, var(--bg) 100%),
-      linear-gradient(90deg, var(--scrim) 0%, var(--scrim-mid) 60%, transparent 100%);
+  .examples h3 {
+    font-size: var(--step-1);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
-  .band-text {
-    max-width: 22ch;
-    font-size: var(--step-3);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    color: var(--fg);
-    text-wrap: balance;
+  .examples dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 28px;
+    margin: 0;
+  }
+
+  .examples dl > div {
+    position: relative;
+    padding-top: 16px;
+  }
+
+  .examples dl > div::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--line);
+    transform-origin: left;
+  }
+
+  .examples dl > div:nth-child(2)::before {
+    background: var(--accent);
+  }
+
+  /* Hoy, el sistema y tú aparecen en ese orden al bajar */
+  @supports (animation-timeline: view()) {
+    .examples dl > div,
+    .examples dl > div::before {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+
+    .examples dl > div::before {
+      animation-name: draw;
+    }
+
+    .examples dl > div:nth-child(2),
+    .examples dl > div:nth-child(2)::before {
+      animation-range: entry 60% cover 26%;
+    }
+
+    .examples dl > div:nth-child(3),
+    .examples dl > div:nth-child(3)::before {
+      animation-range: entry 100% cover 36%;
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  .examples dt {
+    color: var(--faint);
+    font-size: var(--step--1);
+  }
+
+  .examples dd {
+    margin: 4px 0 0;
   }
 
   .brain {
@@ -401,28 +509,6 @@ const schema = [
     letter-spacing: -0.01em;
   }
 
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: var(--gap);
-    align-items: start;
-  }
-
-  .about-head {
-    display: grid;
-    gap: 32px;
-  }
-
-  .about h2 {
-    font-size: var(--step-3);
-  }
-
-  .about-text {
-    display: grid;
-    gap: 16px;
-    justify-items: start;
-  }
-
   .closing {
     margin-top: var(--section);
     min-height: 80svh;
@@ -456,7 +542,7 @@ const schema = [
     .brain,
     .faq-home,
     .method,
-    .about {
+    .examples > li {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -466,6 +552,12 @@ const schema = [
 
     .method-more {
       grid-column: 1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .examples dl {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

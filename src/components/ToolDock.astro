@@ -1,0 +1,95 @@
+---
+import ToolLogo from './ToolLogo.astro';
+import { data } from '../data';
+import { TOOLS, TOOLS_PAGE } from '../data/tools';
+import { r, toolPath, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const { SERVICES } = data(lang);
+const c = TOOLS_PAGE[lang];
+---
+
+<section class="section wrap" aria-labelledby="tools-title">
+  <div class="section-head reveal">
+    <h2 id="tools-title">{SERVICES.techTitle}</h2>
+    <p class="lead">{c.lead}</p>
+  </div>
+  <ul class="dock">
+    {
+      TOOLS.map((x) => (
+        <li>
+          <a href={toolPath(lang, x.slug)}>
+            <ToolLogo slug={x.slug} travel />
+            <span>{x.name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a class="link" href={r(lang, 'tools')}>{c.all}</a></p>
+</section>
+
+<style>
+  .dock {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-block: 1px solid var(--line);
+    padding-block: 16px;
+  }
+
+  a:not(.link) {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    padding: 28px 4px 20px;
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: var(--step--1);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dock :global(svg) {
+    transform-origin: bottom;
+    transition: transform 0.25s var(--ease);
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+  }
+
+  /* El logo crece y los de al lado lo acompañan */
+  @media (prefers-reduced-motion: no-preference) {
+    li:focus-within :global(svg) {
+      transform: scale(1.5);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    li:hover :global(svg) {
+      transform: scale(1.5);
+    }
+
+    li:hover + li :global(svg),
+    li:has(+ li:hover) :global(svg) {
+      transform: scale(1.2);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .dock {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .dock {
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    }
+  }
+</style>

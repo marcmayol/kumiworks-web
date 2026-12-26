@@ -21,7 +21,7 @@ const t = UI[lang];
           <PackPhoto pack={p} sizes="(max-width: 860px) 100vw, 380px" eager={eager} />
         </a>
         <h3>
-          <a href={packPath(lang, p.slug)}>{p.name}</a>
+          <a class="travel" style={`view-transition-name: pack-${p.slug}`} href={packPath(lang, p.slug)}>{p.name}</a>
         </h3>
         <p class="pack-card-hook">{p.hook}</p>
         <p class="pack-card-text">{p.row}</p>

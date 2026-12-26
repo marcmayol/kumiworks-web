@@ -1,0 +1,167 @@
+---
+import { BOOKINGS } from '../data/bookings';
+import type { Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const d = BOOKINGS[lang].demo;
+---
+
+<div class="agenda" data-steps={JSON.stringify(d.steps)}>
+  <div class="agenda-head">
+    <h2>{d.day}</h2>
+    <p class="muted">{d.tag}</p>
+  </div>
+  <ol>
+    {
+      d.slots.map(([time, name]) => (
+        <li>
+          <span class="mono">{time}</span>
+          <p class="slot" data-step={time === '11:00' ? '0' : undefined}>
+            <span class="slot-name">{name}</span> <span class="slot-note">{d.booked}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="agenda-foot" hidden>
+    <p aria-live="polite">{d.steps[0].msg}</p>
+    <button class="btn" type="button">{d.steps[0].action}</button>
+  </div>
+</div>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('.agenda')) {
+    const steps = JSON.parse(el.dataset.steps ?? '[]') as { name: string; note: string; msg: string; action: string }[];
+    const slot = el.querySelector<HTMLElement>('[data-step]')!;
+    const foot = el.querySelector<HTMLElement>('.agenda-foot')!;
+    const button = foot.querySelector('button')!;
+    let i = 0;
+    foot.hidden = false;
+    button.addEventListener('click', () => {
+      i = (i + 1) % steps.length;
+      slot.dataset.step = String(i);
+      el.classList.toggle('is-busy', i === 1 || i === 2);
+      slot.querySelector('.slot-name')!.textContent = steps[i].name;
+      slot.querySelector('.slot-note')!.textContent = steps[i].note;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (const x of slot.children) x.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 300, easing: 'ease-out' });
+      }
+      foot.querySelector('p')!.textContent = steps[i].msg;
+      button.textContent = steps[i].action;
+    });
+  }
+</script>
+
+<style>
+  .agenda {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .agenda-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+
+  .agenda-head h2 {
+    font-size: var(--step-1);
+  }
+
+  .agenda-head p {
+    font-size: var(--step--1);
+  }
+
+  ol {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  li > span {
+    color: var(--muted);
+  }
+
+  .slot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+
+  /* Mientras el hueco está sin cerrar, el resto de la agenda se desenfoca */
+  li {
+    transition:
+      filter 0.35s var(--ease),
+      opacity 0.35s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-busy li:not(:has([data-step])) {
+      filter: blur(2.5px);
+      opacity: 0.55;
+    }
+  }
+
+  .slot-name {
+    font-weight: 500;
+  }
+
+  .slot-note {
+    color: var(--muted);
+  }
+
+  .slot[data-step='1'] {
+    border: 1px dashed var(--faint);
+    background: transparent;
+  }
+
+  .slot[data-step='2'] {
+    border: 1px dashed var(--accent);
+    background: transparent;
+  }
+
+  .slot[data-step='3'] {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  .agenda-foot:not([hidden]) {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .agenda-foot p {
+    min-height: 2lh;
+  }
+
+  .agenda-foot .btn {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

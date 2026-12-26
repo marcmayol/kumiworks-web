@@ -6,6 +6,7 @@ import { join, normalize, relative } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
+import { contactHandler, smtpSender } from './contact.mjs';
 
 const SITE_DIR = process.env.SITE_DIR ?? '/site';
 const PORT = Number(process.env.PORT ?? 3000);
@@ -139,6 +140,7 @@ function build() {
         maintenance: d.maintenance,
         packs: d.packs.map(({ slug, name, description, url }) => ({ slug, name, description, url })),
         services: d.services,
+        solutions: d.solutions,
         tech: d.tech,
       });
     },
@@ -220,7 +222,7 @@ function build() {
     },
     async ({ lang }) => {
       const c = (await catalog()).contact;
-      return text({ email: c.email, form: c.form[lang], linkedin: c.linkedin, note: (await catalog()).languages[lang].scope });
+      return text({ email: c.email, phone: c.phone, form: c.form[lang], linkedin: c.linkedin, note: (await catalog()).languages[lang].scope });
     },
   );
 
@@ -243,10 +245,16 @@ const readBody = (req) =>
     });
   });
 
+const contact = contactHandler({ send: smtpSender() });
+
 createServer(async (req, res) => {
   const url = new URL(req.url, ORIGIN);
   if (url.pathname === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' }).end('ok');
+    return;
+  }
+  if (url.pathname === '/api/contact') {
+    await contact(req, res);
     return;
   }
   if (url.pathname === '/.well-known/search') {

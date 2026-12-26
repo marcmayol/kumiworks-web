@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolLogo from '../components/ToolLogo.astro';
+import { SITE, data } from '../data';
+import { TOOLS, TOOLS_PAGE, type Tool } from '../data/tools';
+import { UI, r, packPath, toolPath, other, type Lang } from '../i18n';
+
+const { lang, tool } = Astro.props as { lang: Lang; tool: Tool };
+const c = tool[lang];
+const p = TOOLS_PAGE[lang];
+const t = UI[lang];
+const path = toolPath(lang, tool.slug);
+const url = `${SITE.url}${path}`;
+const pack = data(lang).PACKS.find((x) => x.slug === tool.pack)!;
+const related = tool.related.map((s) => TOOLS.find((x) => x.slug === s)!);
+const contact = `${r(lang, 'contact')}?pack=${tool.pack}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: c.title,
+    description: c.description,
+    url,
+    inLanguage: lang,
+    provider: { '@id': `${SITE.url}/#kumiworks` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base
+  title={c.title}
+  description={c.description}
+  crumbs={[
+    { name: p.crumb, path: r(lang, 'tools') },
+    { name: tool.name, path },
+  ]}
+  schema={schema}
+  markdown={`${path}.md`}
+  lang={lang}
+  alt={toolPath(other(lang), tool.slug)}
+>
+  <section class="wrap top">
+    <nav aria-label={t.crumbs}><a class="link" href={r(lang, 'tools')}>{p.crumb}</a></nav>
+    <p class="brandmark"><ToolLogo slug={tool.slug} size={72} travel /> <span>{tool.name}</span></p>
+    <h1>{c.h1}</h1>
+    <p class="lead">{c.lead}</p>
+    <div class="actions">
+      <a class="btn" href={contact}>{t.askMeeting}</a>
+      <a class="link" href={packPath(lang, pack.slug)}>{pack.name}</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="split reveal" aria-labelledby="uso">
+      <h2 id="uso">{p.used(tool.name)}</h2>
+      <div class="used">
+        {c.used.map((x) => <p>{x}</p>)}
+        {c.link && <a class="link" href={c.link.href}>{c.link.label}</a>}
+      </div>
+    </section>
+
+    <section class="split reveal" aria-labelledby="puede">
+      <h2 id="puede">{p.can(tool.name)}</h2>
+      <ul class="split-items">{c.can.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <section class="split reveal" aria-labelledby="antes">
+      <h2 id="antes">{p.check(tool.name)}</h2>
+      <p class="lead">{c.check}</p>
+    </section>
+
+    <section class="split reveal" aria-labelledby="preguntas">
+      <h2 id="preguntas">{p.faq}</h2>
+      <div class="faq">
+        {
+          c.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="split reveal" aria-labelledby="combina">
+      <h2 id="combina">{p.related}</h2>
+      <ul class="related">
+        {
+          related.map((x) => (
+            <li>
+              <a href={toolPath(lang, x.slug)}>
+                <ToolLogo slug={x.slug} size={28} travel />
+                {x.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="wrap split-cta reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title">{p.ask(tool.name)}</h2>
+    <div class="actions">
+      <a class="btn" href={contact}>{t.askMeeting}</a>
+      <a class="link" href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a>
+    </div>
+    <p class="muted">{t.freeMeeting}</p>
+    <p class="note">{p.trademark(tool.name)}</p>
+  </section>
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    padding-block: clamp(16px, 3vw, 40px) clamp(56px, 8vw, 104px);
+  }
+
+  .brandmark {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--accent);
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+    letter-spacing: -0.04em;
+  }
+
+  .used {
+    display: grid;
+    gap: 16px;
+    max-width: 38em;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .related a:hover {
+    border-color: var(--accent);
+  }
+</style>

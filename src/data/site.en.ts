@@ -186,10 +186,12 @@ export const SERVICES = {
   techTitle: 'What we work with.',
   techIntro: 'The tools we use every day. On each project we pick what fits best with what you already have.',
   tech: [
-    { name: 'AI', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Anthropic', 'Google Gemini'] },
+    { name: 'AI', items: ['Python', 'LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'Claude', 'Gemini', 'Azure Foundry', 'Hugging Face'] },
+    { name: 'Automation and cloud', items: ['n8n', 'Power Automate', 'Azure', 'AWS'] },
+    { name: 'Voice and video', items: ['ElevenLabs', 'HeyGen'] },
     { name: 'Web', items: ['Astro', 'WordPress', 'PrestaShop', 'PHP', 'JavaScript'] },
     { name: 'Apps', items: ['Kotlin', 'Kotlin Multiplatform', 'Android', 'iOS'] },
-    { name: 'Data', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio'] },
+    { name: 'Data', items: ['GA4', 'Google Tag Manager', 'Firebase', 'Looker Studio', 'Power BI'] },
   ],
   promisesTitle: 'On every project.',
   promises: [
