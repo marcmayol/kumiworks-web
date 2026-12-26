@@ -446,13 +446,13 @@ export const TOOLS: Tool[] = [
       lead: 'ElevenLabs convierte un guion en una locución. Si cambias una frase, se genera otra vez esa parte.',
       used: [
         'La hemos usado para hacer anuncios y vídeos corporativos.',
-        'Escribimos el guion contigo y lo apruebas antes de generar la voz.',
+        'Escribimos el guion contigo. Si quieres, lo apruebas antes de que generemos la voz.',
       ],
       can: ['Locuciones para anuncios, vídeos y formación.', 'La misma pieza en varios idiomas.', 'Audio para una web o una app.', 'Montar el vídeo completo junto con HeyGen.'],
       check: 'Solo clonamos la voz de quien nos da su permiso por escrito. También revisamos si tu pieza tiene que avisar de que la voz está hecha con IA.',
       faq: [
         { q: '¿Puedo usar mi propia voz?', a: 'Sí, con tu permiso por escrito y una grabación tuya.' },
-        { q: '¿Se nota que es una IA?', a: 'Depende de la voz, el idioma y el guion. Te enseñamos una muestra antes de hacer la pieza completa.' },
+        { q: '¿Se nota que es una IA?', a: 'Depende de la voz, el idioma y el guion. Si quieres, te enseñamos una muestra antes de hacer la pieza completa.' },
       ],
     },
     en: {
@@ -462,13 +462,13 @@ export const TOOLS: Tool[] = [
       lead: 'ElevenLabs turns a script into a voice-over. If you change a sentence, only that part is generated again.',
       used: [
         'We have used it to make ads and corporate videos.',
-        'We write the script with you, and you approve it before the voice is generated.',
+        'We write the script with you. If you like, you approve it before we generate the voice.',
       ],
       can: ['Voice-overs for ads, videos and training.', 'The same piece in several languages.', 'Audio for a website or an app.', 'Producing the whole video together with HeyGen.'],
       check: 'We only clone the voice of someone who gives us written permission. We also check whether your piece has to say that the voice is made with AI.',
       faq: [
         { q: 'Can I use my own voice?', a: 'Yes, with your written permission and a recording of you.' },
-        { q: 'Can people tell it is AI?', a: 'It depends on the voice, the language and the script. We show you a sample before making the whole piece.' },
+        { q: 'Can people tell it is AI?', a: 'It depends on the voice, the language and the script. If you like, we show you a sample before making the whole piece.' },
       ],
     },
   },
@@ -484,7 +484,7 @@ export const TOOLS: Tool[] = [
       lead: 'HeyGen crea un vídeo con un avatar que habla a partir de un guion. Va bien para mensajes que cambian a menudo.',
       used: [
         'La hemos usado para hacer vídeos corporativos y anuncios.',
-        'Preparamos el guion contigo y te enseñamos una prueba con el avatar antes de hacer el vídeo completo.',
+        'Preparamos el guion contigo. Si quieres, te enseñamos una prueba con el avatar antes de hacer el vídeo completo.',
       ],
       can: ['Vídeos para presentar tu empresa o un servicio.', 'Anuncios en varias versiones para probar cuál funciona.', 'Formación interna que se actualiza cambiando el texto.', 'El mismo vídeo en varios idiomas.'],
       check: 'Para una historia personal o para enseñar tu local, conviene grabar a personas de verdad. Un avatar con la cara de alguien necesita su permiso por escrito.',
@@ -500,7 +500,7 @@ export const TOOLS: Tool[] = [
       lead: 'HeyGen creates a video with an avatar that speaks from a script. It suits messages that change often.',
       used: [
         'We have used it to make corporate videos and ads.',
-        'We prepare the script with you and show you a test with the avatar before making the whole video.',
+        'We prepare the script with you. If you like, we show you a test with the avatar before making the whole video.',
       ],
       can: ['Videos to present your company or a service.', 'Ads in several versions to test which one works.', 'Internal training you update by changing the text.', 'The same video in several languages.'],
       check: 'For a personal story, or to show your premises, it is better to film real people. An avatar with someone’s face needs their written permission.',
