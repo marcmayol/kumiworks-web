@@ -594,3 +594,10 @@ a:active {
   white-space: nowrap;
   border: 0;
 }
+
+/* En los móviles más estrechos, el texto del botón cabe en una línea */
+@media (max-width: 340px) {
+  .btn {
+    padding-inline: 14px;
+  }
+}
